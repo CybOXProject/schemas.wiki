@@ -12,13 +12,13 @@ The following is a listing of the currently available Defined Objects in CybOX, 
 * **Imported Objects**: n/a
 
 ### Address
-* **Latest Version**:
-* **Root Complex Type**:
-* **(Typical) Namespace Prefix**:
-* **Namespace**:
-* **Python binding**: 
-* **Schemalocation**: 
-* **Imported Objects**:
+* **Latest Version**: 1.2
+* **Root Complex Type**: AddressObjectType
+* **(Typical) Namespace Prefix**: AddressObj
+* **Namespace**: http://cybox.mitre.org/objects#AddressObject
+* **Python binding**: address_object_1_2.py
+* **Schemalocation**: http://cybox.mitre.org/XMLSchema/objects/Address/Address_Object_1.2.xsd
+* **Imported Objects**: n/a
 
 ### API
 * **Latest Version**:
