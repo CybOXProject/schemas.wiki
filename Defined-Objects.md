@@ -3,13 +3,13 @@ The following is a listing of the currently available Defined Objects in CybOX, 
 ***
 
 ### Account
-* Latest Version:
-* Root Complex Type:
-* (Typical) Namespace Prefix: 
-* Namespace:
-* Python binding:
-* Schemalocation: 
-* Imported Objects:
+* Latest Version: 1.2
+* Root Complex Type: AccountObjectType
+* (Typical) Namespace Prefix: AccountObj
+* Namespace: http://cybox.mitre.org/objects#AccountObject
+* Python binding: account_object_1_2.py
+* Schemalocation: http://cybox.mitre.org/XMLSchema/objects/Account/Account_Object_1.2.xsd
+* Imported Objects: n/a
 
 ### Address
 * Latest Version:
