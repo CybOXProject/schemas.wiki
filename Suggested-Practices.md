@@ -107,7 +107,3 @@ Because it doesn't make sense to mix pattern fields with instance field, if @con
 
 # Specific Objects
 
-## File Object
-
-### Hashes
-`Other_Type` should not be set unless `Type` is set to `Other`
