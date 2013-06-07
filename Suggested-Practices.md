@@ -10,6 +10,8 @@ CybOX IDs are [XML QNames](http://en.wikipedia.org/wiki/QName). Each ID includes
 
 `[ns prefix]:[construct type]-[GUID]`
 
+The "ns prefix" should be a namespace prefix bound to a namespace owned/controlled by the producer of the content.
+
 Some examples:
 ```
 acme:event-ce431003-ad07-4c96-bd7a-a50a3196e2a0
