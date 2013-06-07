@@ -101,7 +101,7 @@ To remove ambiguity regarding the timezone, all times should include an explicit
 ## Observables
 
 ### Pattern vs. Instance
-CybOX observables are capable of representing both instance observables (specific objects) or pattern observables (patterns of potential objects). This is denoted through the use of the @condition attribute. If the @condition attribute is set, that denotes that the field is a pattern.
+CybOX observables are capable of representing both instance observables (specific events or properties that were observed) or pattern observables (patterns of events or properties that may potentially be observed). The conditional nature of patterns is expressed through the use of the @condition attribute on the fields within the observable. If the @condition attribute is set, that denotes that the field is part of a pattern.
 
 Because it doesn't make sense to mix pattern fields with instance field, if @condition is set on any fields it should be set on all fields. You should not mix and match fields with @condition set and fields without @condition set.
 
