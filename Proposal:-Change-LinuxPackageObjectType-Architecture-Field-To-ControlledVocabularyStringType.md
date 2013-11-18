@@ -13,6 +13,8 @@ Change the datatype of the `Architecture` field to `ControlledVocabularyStringTy
 
 By opening the field to any user input, the Linux Package Object can support future CPU architectures (e.g., `aarch64`), or other current architectures without the needing to alter or extend an enumeration.
 
+Using `ControlledVocabularyStringType` allows CybOX authors to define and refer to a controlled vocabulary should they wish or need to.
+
 The schema changes would look like this:
 ```xml
 <xs:element name="Architecture" type="cyboxCommon:ControlledVocabularyStringType" minOccurs="0">
