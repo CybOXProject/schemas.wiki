@@ -9,13 +9,13 @@ This proposal concerns the `Architecture` field found under the `LinuxPackageObj
 The current enumeration does not express the full set of CPU architecture vocabulary terms used by all Linux package managers (e.g., `amd64`, `alpha`, `alphaev5`, `armel`, `armhf`, `armv4l`, `armv8`, `i486`, `i586`, `mips`, `ppc64`, `sun4c`, `sparc64`, etc.). These terms are not universally understood by all package managers and some package managers use different terms to denote the same architecture (e.g., `armv7hl` on Fedora RPM setups and `armhf` on Debian DPKG setups refer to ARMv7 hardware floating point architectures).
 
 #### Proposal
-Change the datatype of the `Architecture` field to `StringObjectPropertyType`, thereby opening the field to any user input. The `ArchitectureType` and `ArchitectureTypeEnum` types would be removed as they would no longer be used.
+Change the datatype of the `Architecture` field to `ControlledVocabularyStringType`, thereby opening the field to any user input. The `ArchitectureType` and `ArchitectureTypeEnum` types would be removed as they would no longer be used.
 
 By opening the field to any user input, the Linux Package Object can support future CPU architectures (e.g., `aarch64`), or other current architectures without the needing to alter or extend an enumeration.
 
 The schema changes would look like this:
 ```xml
-<xs:element name="Architecture" type="cyboxCommon:StringObjectPropertyType" minOccurs="0">
+<xs:element name="Architecture" type="cyboxCommon:ControlledVocabularyStringType" minOccurs="0">
     <!-- Annotations -->
 </xs:element>
 ```
