@@ -53,5 +53,5 @@ There is no expected compatibility impact. Producers will have the option to use
 
 1. Do all of the items being suggested for inclusion make sense? Are the descriptions and names accurate?
 1. Should we add any other values beyond the ones already suggested?
-1. Should we update the descriptions for existing items to remove references to "cyber observations".
+1. Should we update the descriptions for existing items to remove references to "cyber observations"?
 1. Should we update any other descriptions or values in the existing (2.0.1) vocabulary?
