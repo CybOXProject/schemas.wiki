@@ -17,8 +17,8 @@ The suggested `Authentication` structure will be of type `AuthenticationType` an
 |Field|Description|
 |----|------|
 |Authentication_Type|The type of authentication that is used for this account. This field is driven by the `AuthenticationTypeVocab-1.0` controlled vocabulary described below.|
-|Authentication_Token|The authentication token associated with this account. If the `Authentication_Type` field is set to `"Password"`, the `Authentication_Token` field may contain a password. If the `Authentication_Type` field is set to `"Cryptographic Key"`, this field may contain a key.|
-|Token_PIN|A PIN used to unlock or decrypt the value stored in the `Authentication_Token` field. For example, this may be a smart card PIN or an encryption key to unlock a private key.|
+|Password|The password associated with this account.|
+|Token_PIN|A PIN used to unlock a hardware authentication token. For example, this may be a smart card PIN.|
 |Authenticated_Token_Protection_Mechanism|The method for protecting the authentication token of the account. This field is driven by the `AuthenticationTokenProtectionMechansimTypeVocab-1.0 described below.|
 |Structured_Authentication_Mechanism|An extension point allowing authors to specify structured authentication information.|
 
