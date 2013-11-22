@@ -124,7 +124,7 @@ In either case, those properties should be collected using the ```Custom_Propert
 When capturing the output from a tool, the suggested practice is to set the ```@name``` attribute of the custom property to the exact field name used in the tool. If possible, the ```@datatype``` attribute should be set to the datatype that will be output and the value formatted to fit that datatype's formatting. If that's not possible, the exact value reported by the tool should be used and the ```@datatype``` attribute should be omitted.
 
 ##### Example
-The Bro tool captures the HTTP Transaction depth of an HTTP connection. In the Bro output, this field is called "trans_depth" and the value will be set to some integer (whatever the depth is). So the ```@name``` attribute should be set to ```trans_depth``` and the value should be set to the exact output from Bro. That would give you something like:
+The Bro tool captures the HTTP Transaction depth of an HTTP connection. In the Bro output, this field is called "trans_depth" and the value will be set to some integer (whatever the depth is). So the ```@name``` attribute should be set to ```trans_depth```, the value should be set to the output from Bro, and the ```@datatype``` attribute should be set to "int" (Integer). That would give you something like:
 
 ```
 <cyboxCommon:Custom_Properties>
