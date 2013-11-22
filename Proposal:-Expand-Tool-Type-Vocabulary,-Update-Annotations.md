@@ -4,7 +4,7 @@
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/158
 
 #### Background Information
-The tool type vocabulary is the default vocabulary used for the ```Tool_Type``` field of ```MeasureSourceType``` and allows for the identification of the general type of a tool that was used to "measure" (collect) information about an observable. Note that it is **NOT** used for ```ToolInformationType/Type```.
+The tool type vocabulary is the default vocabulary used for the ```Tool_Type``` field of ```MeasureSourceType``` and allows for the identification of the general type of a tool that was used to "measure" (collect) information about an observable. Note that it is **NOT** currently used for ```ToolInformationType/Type```.
 
 In CybOX 2.0.1, this vocabulary contains the following items:
 
