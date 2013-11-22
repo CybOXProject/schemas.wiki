@@ -104,3 +104,30 @@ To remove ambiguity regarding the timezone, all times should include an explicit
 CybOX observables are capable of representing both instance observables (specific events or properties that were observed) or pattern observables (patterns of events or properties that may potentially be observed). The conditional nature of patterns is expressed through the use of the @condition attribute on the fields within the observable. If the @condition attribute is set, that denotes that the field is part of a pattern.
 
 Because it doesn't make sense to mix pattern fields with instance field, if @condition is set on any fields it should be set on all fields. You should not mix and match fields with @condition set and fields without @condition set.
+
+## Objects
+
+### Capturing Custom Tool Properties
+Sometimes, a tool will capture properties about a CybOX object that aren't in the schema for that object type. In some cases this is because the schemas need to be expanded to cover that property, but in other cases this is because the tool is collecting derived information or other properties that are not generally represented for that object type.
+
+In either case, those properties should be collected using the ```Custom_Properties``` element of the object properties. This is essentially a simple list of key/value pairs:
+
+```
+<cybox:Properties xsi:type="FileObj:FileObjectType">
+  <cyboxCommon:Custom_Properties>
+    <cyboxCommon:Property name="Property Name">Property Value</cyboxCommon:Property>
+  </cyboxCommon:Custom_Properties>
+  <!-- Other properties from the FileObjectType schema -->
+</cybox:Properties>
+```
+
+When capturing the output from a tool, the suggested practice is to set the ```@name``` attribute of the custom property to the exact field name used in the tool. If possible, the ```@datatype``` attribute should be set to the datatype that will be output and the value formatted to fit that datatype's formatting. If that's not possible, the exact value reported by the tool should be used and the ```@datatype``` attribute should be omitted.
+
+##### Example
+The Bro tool captures the HTTP Transaction depth of an HTTP connection. In the Bro output, this field is called "trans_depth" and the value will be set to some integer (whatever the depth is). So the ```@name``` attribute should be set to ```trans_depth``` and the value should be set to the exact output from Bro. That would give you something like:
+
+```
+<cyboxCommon:Custom_Properties>
+  <cyboxCommon:Property name="trans_depth" datatype="int">3</cyboxCommon:Property>
+</cyboxCommon:Custom_Properties>
+```
