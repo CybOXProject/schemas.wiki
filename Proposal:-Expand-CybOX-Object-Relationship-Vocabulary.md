@@ -157,7 +157,7 @@ The process for this expansion will be the standard for changing a vocabulary:
 
 1. Create a new vocabulary, ObjectRelationshipEnum-1.1, as a clone of ObjectRelationshipEnum-1.0.
 2. Add the new values to the vocabulary.
-3. Update the default vocabulary for ObjectRelationshipVocab-1.0 to the new ObjectRelationshipVocab-1.1.
+3. Update the default vocabulary for the ```RelatedObjectType/Relationship``` field to the new ObjectRelationshipVocab-1.1.
 
 #### Impact
 There is no expected compatibility impact. Producers will have the option to use values in the new vocabulary and consumers can choose to use the new vocabulary or not as before.
