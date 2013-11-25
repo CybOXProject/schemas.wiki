@@ -4,7 +4,7 @@
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/80
 
 #### Background Information
-```ObjectRelationshipVocab-1.0``` is the default CybOX vocabulary for Object-Object relationships, and allows for the identification of the general type of an object used to interact or relate to another object.
+```ObjectRelationshipVocab-1.0``` is the default CybOX vocabulary for the ```RelatedObjectType/Relationship``` field and is used to describe the type of relationship between two objects.
 
 In CybOX 2.0.1, this vocabulary contains the following items:
 
