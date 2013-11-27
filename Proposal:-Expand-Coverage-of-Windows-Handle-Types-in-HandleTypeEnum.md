@@ -4,7 +4,7 @@
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/83
 
 #### Background Information
-The `HandleTypeEnum` in the Windows Handle Object is incomplete and missing several types of handles. Thus, it should be expanded to be complete and provide coverage for all Handle types used in Windows.
+The `HandleTypeEnum` in the Windows Handle Object is incomplete and missing several types of handles. Thus, it should be expanded to be more complete and provide additional coverage of Handle types used in Windows.
 
 In version 2.0.1 of the Windows Handle Object, the `HandleTypeEnum` included the following values:
 
@@ -75,4 +75,4 @@ There is no expected compatibility impact.
 #### Requested Feedback
 
 1. Do all of the handle types being suggested for inclusion make sense? Are the descriptions and names accurate?
-1. Are we missing any other handles types, i.e. should we add any other handle types beyond the ones already suggested?
+1. Are we missing any other handles types, i.e. should we add any other useful handle types beyond the ones already suggested?
