@@ -7,6 +7,14 @@ https://github.com/CybOXProject/schemas/issues/62
 #### Background Information
 This proposal concerns the Windows Executable File Object and its ability to accurately characterize PE File Resources. Specifically, we felt that the `PEResourceType` was incomplete and missing a few key fields useful for ensuring complete capture of PE Resource details. 
 
+In version 2.0.1 of the Windows Executable File Object, the `PEResourceType` only had the following fields:
+
+|Field|Description|
+|----|------|
+|Type|The Type field refers to the type of data referred to by this resource.|
+|Name|The Name field specifies the name of the resource used by the PE binary.|
+|Hashes|The Hashes field is used to include any hash values computed using the specified PE binary resource as input.|
+
 #### Proposal
 The `PEResourceType` in the Windows Executable File Object will be expanded with the following fields:
 
