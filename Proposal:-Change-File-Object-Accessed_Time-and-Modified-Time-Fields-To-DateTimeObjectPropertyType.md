@@ -7,7 +7,9 @@
 In CybOX 2.0.1, the `Accessed_Time` and `Modified_Time` fields found within the `FileObjectType` are of of type, `cyboxCommon:StringObjectPropertyType`. Because these times represent date and time information, they should use the `DateTimeObjectPropertyType` datatype defined with the CybOX common schema.
 
 #### Proposal
-We propose changing the datatype of the `Accessed_Time` and `Modified_Time` fields within the `FileObjectType` to `cyboxCommon:DateTimeObjectPropertyType`. The following XML schema changes will be made to the `FileObjectType`:
+We propose changing the datatype of the `Accessed_Time` and `Modified_Time` fields within the `FileObjectType` to `cyboxCommon:DateTimeObjectPropertyType`. CybOX uses the `DateTimeObjectPropertyType` datatype when expressing timestamp information, so this proposal aligns the use of this datatype with conventions established by other CybOX timestamp fields.
+
+The following XML schema changes will be made to the `FileObjectType`:
 
 ```xml
 <xs:element name="Accessed_Time" type="cyboxCommon:DateTimeObjectPropertyType" minOccurs="0">
