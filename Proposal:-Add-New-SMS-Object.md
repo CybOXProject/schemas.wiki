@@ -1,0 +1,30 @@
+**Status**: Unreleased  
+**Comment Period Closes**: TBD  
+**Affects Backwards Compatibility**: No  
+**Relevant Issue**: https://github.com/CybOXProject/schemas/issues/119
+
+#### Background Information
+Short Message Service (SMS) is a text messaging service component of phone, web, or mobile communication systems. It uses standardized communications protocols to allow fixed line or mobile phone devices to exchange short text messages. 
+
+#### Proposal
+We propose the creation of a standardized characterization of SMS messages for CybOX 2.1. 
+
+The `SMSMessageObjectType` will include the following fields:
+
+|Field|Type|Description|
+|----|----|----|
+|Sender_Phone_Number|`cyboxCommon:StringObjectPropertyType`|The Sender_Phone_Number field specifies the phone number of the sender of the SMS message.|
+|Recipient_Phone_Number|`cyboxCommon:StringObjectPropertyType`|The Recipient_Phone_Number field specifies the phone number of the recipient of the SMS message.|
+|Subject|`cyboxCommon:StringObjectPropertyType`|The Subject field specifies the subject of the SMS message|
+|Body|`cyboxCommon:StringObjectPropertyType`|The Body field specifies the message body of the SMS message|
+|Timestamp|`cyboxCommon:DateTimeObjectPropertyType`|The Timestamp element specifies the date/time at which the SMS message was sent.|
+
+For the full proposed schema, please see https://github.com/ikiril01/schemas/commit/8f7047eb50fb9bc88ee14a302506bdbbde8d9664
+
+#### Impact
+There is no expected compatibility impact. 
+
+#### Requested Feedback
+
+1. Does it make sense to add such an object to CybOX?
+1. Are there any fields we should add to the `SMSMessageObjectType`? Should we change any of the types used to capture the fields we've defined?
