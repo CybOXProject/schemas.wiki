@@ -1,6 +1,6 @@
 **Status**: Unreleased  
 **Comment Period Closes**: TBD  
-**Affects Backwards Compatibility**: NO  
+**Affects Backwards Compatibility**: YES  
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/95
 
 #### Background Information
