@@ -1,10 +1,10 @@
-**Status**: Unreleased  
-**Comment Period Closes**: TBD  
+**Status**: Open  
+**Comment Period Closes**: 12/17/2013  
 **Affects Backwards Compatibility**: No  
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/117
 
 #### Background Information
-Many image file formats exist that all share a common set of properties. Some examples of image file formats are JPEG, PNG, BMP, and GIF. CybOX 2.0.1 does not provide standard characterization of these image formats and their common set of properties.
+Many image file formats exist that all share a common set of properties; some examples are JPEG, PNG, BMP, and GIF. CybOX 2.0.1 does not provide standard characterization of these image formats and their common set of properties.
 
 #### Proposal
 
