@@ -1,10 +1,10 @@
-**Status**: Unreleased  
-**Comment Period Closes**: TBD  
+**Status**: Open    
+**Comment Period Closes**: 12/17/2013   
 **Affects Backwards Compatibility**: YES  
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/95
 
 #### Background Information
-CybOX 2.0.1 defines a `X_Requested_For` field within the `HTTPRequestHeaderFieldsType` found within the HTTP Session Object schema. This field does not represent a standard HTTP header.
+CybOX 2.0.1 defines a `X_Requested_For` field within the `HTTPRequestHeaderFieldsType` found within the HTTP Session Object schema. This field does not represent a standard HTTP header field.
 
 #### Proposal
 We propose renaming the `X_Requested_For` field to `X_Forwarded_For` in CybOX 2.1. The following XML schema will be introduced to define the field:
