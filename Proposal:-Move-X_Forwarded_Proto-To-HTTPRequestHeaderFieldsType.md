@@ -1,10 +1,10 @@
-**Status**: Unreleased  
-**Comment Period Closes**: TBD  
-**Affects Backwards Compatibility**: YES  
+**Status**: Open  
+**Comment Period Closes**: 12/17/2013  
+**Affects Backwards Compatibility**: YES    
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/99
 
 #### Background Information
-CybOX 2.0.1 defines an `X_Forwarded_Proto` field in `HTTPResponseHeaderFieldsType`. This header is not foundd in HTTP response headers and is only found in HTTP request headers.
+CybOX 2.0.1 defines an `X_Forwarded_Proto` field in `HTTPResponseHeaderFieldsType`. This header field is not found in HTTP response headers and is only found in HTTP request headers.
 
 #### Proposal
 We propose moving the `X_Forwarded_Proto` field to `HTTPRequestHeaderFieldsType` within the HTTP Session Object schema. The following XML schema will be introduced in the `HTTPRequestHeaderFieldsType`:
