@@ -1,8 +1,7 @@
-**Status**: Unreleased
-**Comment Period Closes**:   
+**Status**: Open  
+**Comment Period Closes**:  12/17/2013  
 **Affects Backwards Compatibility**: No  
-**Relevant Issues**:  
-https://github.com/CybOXProject/schemas/issues/62
+**Relevant Issues**: https://github.com/CybOXProject/schemas/issues/62  
 
 #### Background Information
 This proposal concerns the Windows Executable File Object and its ability to accurately characterize PE File Resources. Specifically, we felt that the `PEResourceType` was incomplete and missing a few key fields useful for ensuring complete capture of PE Resource details. 
