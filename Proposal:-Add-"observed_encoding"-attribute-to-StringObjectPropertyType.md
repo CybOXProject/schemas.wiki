@@ -1,6 +1,6 @@
 **Status**: Open
 **Comment Period Closes**: 12/17/2013
-**Affects Backwards Compatibility**: NO  
+**Affects Backwards Compatibility**: NO
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/134
 
 #### Background Information
