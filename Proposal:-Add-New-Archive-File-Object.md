@@ -13,6 +13,9 @@ We propose the creation of a new CybOX object capable of characterizing the comm
 The `ArchiveFileObjectType` is an extension of the `FileObj:FileObjectType` and will introduce a number of related fields.  The archive object effectively consists of two sections, the first describing the fields that apply to the archive file itself, and the second containing 1 to n field sets for each of the files contained within the archive 
 
 ##### Archive Fields
+
+There is one set of Archive Fields defined for each archive file
+
 |Field|Type|Description|
 |----|----|----|
 Archive_File_Count|int|Number of files
@@ -25,6 +28,9 @@ Archive_Encryption_Algorithm|string|encryption algorithm used
 Archive_Comment|string|comment
 
 ##### File Fields
+
+For each file within an archive, there is a set of File Fields defined
+
 |Field|Type|Description|
 |----|----|----|
 File_Name|string|Name
@@ -40,7 +46,10 @@ The `ArchiveFileFormatType` is a union of the base ```xs:string``` type and the 
 |----|----|
 |ZIP|.zip and .zipx archive format|
 |RAR|.rar archive format|
-
+|GZIP|.gz archive format|
+|BZIP2|.bz2 archive format|
+|TAR|.tar archive format|
+|7-Zip|.7z archive format|
 
 For the full proposed schema, please see https://github.com/tbd
 
