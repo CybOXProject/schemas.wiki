@@ -10,7 +10,7 @@ There are a number of common archive file formats (e.g. ZIP and RAR) that share 
 
 We propose the creation of a new CybOX object capable of characterizing the common set of metadata associated with archive files. 
 
-The `ArchiveFileObjectType` is an extension of the `FileObj:FileObjectType` and will introduce a number of related fields.  The archive object effectively consists of two sections, the first describing the fields that apply to the archive file itself, and the second containing 1 to n field sets for each of the files contained within the archive 
+The `ArchiveFileObjectType` is an extension of the `FileObj:FileObjectType` and will introduce a number of related fields.  The archive object effectively consists of two sections, the first describing the fields that apply to the archive file itself, and the second containing 1 to n sets of fields for each of the files contained within the archive 
 
 ##### Archive Fields
 
@@ -18,14 +18,14 @@ There is one set of Archive Fields defined for each archive file
 
 |Field|Type|Description|
 |----|----|----|
-Archive_File_Count|int|Number of files
-Archive_Type|enum|.rar, .zip
-Archive_File_Name|string|Name
-Archive_File_Size|int|File size
-Archive_File_Timestamp|timestamp|Timestamp
-Archive_Version|string|archive version used to create archive
-Archive_Encryption_Algorithm|string|encryption algorithm used
-Archive_Comment|string|comment
+Archive_File_Count|int|Number of files contained within the archive
+Archive_Type|enum|Method used to create the archive
+Archive_Version|string|Version of archive type used to create archive file
+Archive_File_Name|string|Name of the archive file
+Archive_File_Size|int|Size of the archive file
+Archive_File_Timestamp|timestamp|Date/time of the archive file
+Archive_Encryption_Algorithm|string|Encryption algorithm used to encrypt archive file
+Archive_Comment|string|Comment strings associated with archive file
 
 ##### File Fields
 
@@ -33,12 +33,12 @@ For each file within an archive, there is a set of File Fields defined
 
 |Field|Type|Description|
 |----|----|----|
-File_Name|string|Name
-File_Size|int|File size
-File_Timestamp|timestamp|Timestamp
-File_Encryption_Algorithm|string|encryption algorithm used
-File_Comment|string|comment
-File_Compression_Algorithm|string|compression algorithm
+File_Name|string|Name of archived file
+File_Size|int|Size of archived file
+File_Timestamp|timestamp|Date/time of archived file
+File_Encryption_Algorithm|string|Encryption algorithm used to encrypt archived file
+File_Compression_Algorithm|string|Compression algorithm used to compress archived file
+File_Comment|string|Comment strings associated with archived file
 
 The `ArchiveFileFormatType` is a union of the base ```xs:string``` type and the `ArchiveFileFormatEnum`. The `ArchiveFileFormatEnum` is intended to non-exhaustively enumerate possible types of image file format names and thus contains the following values:
 
