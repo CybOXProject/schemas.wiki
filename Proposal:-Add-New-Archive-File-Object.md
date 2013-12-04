@@ -58,6 +58,7 @@ There is no expected compatibility impact.
 
 #### Requested Feedback
 
-1. There is a definite distinction between compressing files, archiving files and compressing archived files.  For example, GZIP is used to compress files, TAR is used to archive files and ZIP is used to compress and archive files.  In this proposal, we're Does it make sense to add such an object to CybOX?
-1. Are there any fields we should add to the `ArchiveFileObjectType`? Should we change any of the types used to capture the fields we've defined?
-1. Are there any values we should add to the ```ArchiveFileFormatEnum```? 
+1. There is a definite distinction between compressing files, archiving files and compressing archived files.  For example, GZIP is used to compress files, TAR is used to archive files and ZIP is used to compress and archive files.  In this proposal, we're combining the two concepts into a single object which will simplify things by keeping the number of objects down, but could also raise issues as it may not cleanly support archives or compressed files.  Will people be able to effectively make use of this as a single CybOX object, or would it make more sense to have ArchiveFile and CompressedFile objects and allow them to be combined as needed?
+1. Under this single object proposal there are a number of fields that aren't represented (e.g. CRC, compressed/uncompressed size, various flags) because they either aren't used consistently across object types, or are low level attributes that aren't efficient to represent with this approach.  Are there specific fields left out that people would like to see represented?
+1. For the fields that are represented, are the data types appropriate?
+1. Are there any values that should be added to the ```ArchiveFileFormatEnum```? 
