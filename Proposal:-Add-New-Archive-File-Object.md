@@ -58,6 +58,6 @@ There is no expected compatibility impact.
 
 #### Requested Feedback
 
-1. Does it make sense to add such an object to CybOX?
+1. There is a definite distinction between compressing files, archiving files and compressing archived files.  For example, GZIP is used to compress files, TAR is used to archive files and ZIP is used to compress and archive files.  In this proposal, we're Does it make sense to add such an object to CybOX?
 1. Are there any fields we should add to the `ArchiveFileObjectType`? Should we change any of the types used to capture the fields we've defined?
 1. Are there any values we should add to the ```ArchiveFileFormatEnum```? 
