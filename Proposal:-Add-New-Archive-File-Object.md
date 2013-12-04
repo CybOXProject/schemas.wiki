@@ -10,35 +10,17 @@ There are a number of common archive file formats (e.g. ZIP and RAR) that share 
 
 We propose the creation of a new CybOX object capable of characterizing the common set of metadata associated with archive files. 
 
-The `ArchiveFileObjectType` is an extension of the `FileObj:FileObjectType` and will introduce a number of related fields.  The archive object effectively consists of two sections, the first describing the fields that apply to the archive file itself, and the second containing 1 to n sets of fields for each of the files contained within the archive 
-
-##### Archive Fields
-
-There is one set of Archive Fields defined for each archive file
+The `ArchiveFileObjectType` is an extension of the `FileObj:FileObjectType` and will introduce a number of related fields.  The structure of an archive file object is a set of metadata describing the archive, followed by 1 to n File Objects which are contained within the archive.
+ 
 
 |Field|Type|Description|
 |----|----|----|
-Archive_File_Count|int|Number of files contained within the archive
 Archive_Type|enum|Method used to create the archive
 Archive_Version|string|Version of archive type used to create archive file
-Archive_File_Name|string|Name of the archive file
-Archive_File_Size|int|Size of the archive file
-Archive_File_Timestamp|timestamp|Date/time of the archive file
+File_Count|int|Number of files contained within the archive
 Archive_Encryption_Algorithm|string|Encryption algorithm used to encrypt archive file
 Archive_Comment|string|Comment strings associated with archive file
-
-##### File Fields
-
-For each file within an archive, there is a set of File Fields defined
-
-|Field|Type|Description|
-|----|----|----|
-File_Name|string|Name of archived file
-File_Size|int|Size of archived file
-File_Timestamp|timestamp|Date/time of archived file
-File_Encryption_Algorithm|string|Encryption algorithm used to encrypt archived file
-File_Compression_Algorithm|string|Compression algorithm used to compress archived file
-File_Comment|string|Comment strings associated with archived file
+Archived_File|FileObj|1 to n File Objects within the archive
 
 The `ArchiveFileFormatType` is a union of the base ```xs:string``` type and the `ArchiveFileFormatEnum`. The `ArchiveFileFormatEnum` is intended to non-exhaustively enumerate possible types of image file format names and thus contains the following values:
 
@@ -46,12 +28,12 @@ The `ArchiveFileFormatType` is a union of the base ```xs:string``` type and the 
 |----|----|
 |ZIP|.zip and .zipx archive format|
 |RAR|.rar archive format|
-|GZIP|.gz archive format|
-|BZIP2|.bz2 archive format|
 |TAR|.tar archive format|
 |7-Zip|.7z archive format|
+|ISO|.iso archive format|
+|CAB|.cab archive format|
 
-For the full proposed schema, please see https://github.com/tbd
+For the full proposed schema, please see https://github.com/mobhutu/schemas/blob/issue_12/objects/Archive_File_Object.xsd
 
 #### Impact
 There is no expected compatibility impact. 
