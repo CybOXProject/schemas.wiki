@@ -105,3 +105,4 @@ No other datatypes are effected by this change and there are no foreseen backwar
 #### Requested Feedback
 1. Are the controlled vocabularies both specific and broad enough to support operational use cases?
 1. What fields are required to support *your* operational use case?
+1. Is the list of hashing and encryption algorithms in the AuthenticationTokenProtectionMechanismTypeVocab complete enough for general use? Are there any glaring missing algorithms that we should add?
