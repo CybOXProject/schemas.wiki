@@ -38,8 +38,50 @@ The suggested `AuthenticationTokenProtectionMechanismTypeVocab-1.0` would contai
 |Term|Description|
 |----|-----------|
 |Plaintext|Authentication tokens are stored in plaintext.|
-|Hashed|The authentication tokens have been hashed once, but not salted.|
-|Salted Hash|The authentication tokens have been hashed and salted.|
+|Salted GOST Hash|The authentication tokens have been salted and hashed with the GOST hash algorithm.|
+|Unsalted GOST Hash|The authentication tokens have been hashed with the GOST hash algorithm, without salting.|
+|Salted HAVAL Hash|The authentication tokens have been salted and hashed with the HAVAL hash algorithm.|
+|Unsalted HAVAL Hash|The authentication tokens have been hashed with the HAVAL hash algorithm, without salting.|
+|Salted MD2 Hash|The authentication tokens have been salted and hashed with the MD2 hash algorithm.|
+|Unsalted MD2 Hash|The authentication tokens have been hashed with the MD2 hash algorithm, without salting.|
+|Salted MD4 Hash|The authentication tokens have been salted and hashed with the MD4 hash algorithm.|
+|Unsalted MD4 Hash|The authentication tokens have been hashed with the MD4 hash algorithm, without salting.|
+|Salted MD5 Hash|The authentication tokens have been salted and hashed with the MD5 hash algorithm.|
+|Unsalted MD5 Hash|The authentication tokens have been hashed with the MD5 hash algorithm, without salting.|
+|Salted PANAMA Hash|The authentication tokens have been salted and hashed with the PANAMA hash algorithm.|
+|Unsalted PANAMA Hash|The authentication tokens have been hashed with the PANAMA hash algorithm, without salting.|
+|Salted RadioGatun Hash|The authentication tokens have been salted and hashed with the RadioGatun hash algorithm.|
+|Unsalted RadioGatun Hash|The authentication tokens have been hashed with the RadioGatun hash algorithm, without salting.|
+|Salted RIPEMD Hash|The authentication tokens have been salted and hashed with the RIPEMD hash algorithm.|
+|Unsalted RIPEMD Hash|The authentication tokens have been hashed with the RIPEMD hash algorithm, without salting.|
+|Salted RIPEMD-128/256 Hash|The authentication tokens have been salted and hashed with the RIPEMD-128/256 hash algorithm.|
+|Unsalted RIPEMD-128/256 Hash|The authentication tokens have been hashed with the RIPEMD-128/256 hash algorithm, without salting.|
+|Salted RIPEMD-160 Hash|The authentication tokens have been salted and hashed with the RIPEMD-160 hash algorithm.|
+|Unsalted RIPEMD-160 Hash|The authentication tokens have been hashed with the RIPEMD-160 hash algorithm, without salting.|
+|Salted RIPEMD-320 Hash|The authentication tokens have been salted and hashed with the RIPEMD-320 hash algorithm.|
+|Unsalted RIPEMD-320 Hash|The authentication tokens have been hashed with the RIPEMD-320 hash algorithm, without salting.|
+|Salted SHA-0 Hash|The authentication tokens have been salted and hashed with the SHA-0 hash algorithm.|
+|Unsalted SHA-0 Hash|The authentication tokens have been hashed with the SHA-0 hash algorithm, without salting.|
+|Salted SHA-1 Hash|The authentication tokens have been salted and hashed with the SHA-1 hash algorithm.|
+|Unsalted SHA-1 Hash|The authentication tokens have been hashed with the SHA-1 hash algorithm, without salting.|
+|Salted SHA-256/224 Hash|The authentication tokens have been salted and hashed with the SHA-256/224 hash algorithm.|
+|Unsalted SHA-256/224 Hash|The authentication tokens have been hashed with the SHA-256/224 hash algorithm, without salting.|
+|Salted SHA-512/384 Hash|The authentication tokens have been salted and hashed with the SHA-512/384 hash algorithm.|
+|Unsalted SHA-512/384 Hash|The authentication tokens have been hashed with the SHA-512/384 hash algorithm, without salting.|
+|Salted SHA-3 Hash|The authentication tokens have been salted and hashed with the SHA-3 hash algorithm.|
+|Unsalted SHA-3 Hash|The authentication tokens have been hashed with the SHA-3 hash algorithm, without salting.|
+|Salted SHA-3-224 Hash|The authentication tokens have been salted and hashed with the SHA-3-224 hash algorithm.|
+|Unsalted SHA-3-224 Hash|The authentication tokens have been hashed with the SHA-3-224 hash algorithm, without salting.|
+|Salted SHA-3-256 Hash|The authentication tokens have been salted and hashed with the SHA-3-256 hash algorithm.|
+|Unsalted SHA-3-256 Hash|The authentication tokens have been hashed with the SHA-3-256 hash algorithm, without salting.|
+|Salted SHA-3-384 Hash|The authentication tokens have been salted and hashed with the SHA-3-384 hash algorithm.|
+|Unsalted SHA-3-384 Hash|The authentication tokens have been hashed with the SHA-3-384 hash algorithm, without salting.|
+|Salted SHA-3-512 Hash|The authentication tokens have been salted and hashed with the SHA-3-512 hash algorithm.|
+|Unsalted SHA-3-512 Hash|The authentication tokens have been hashed with the SHA-3-512 hash algorithm, without salting.|
+|Salted Tiger(2)-192/160/128 Hash|The authentication tokens have been salted and hashed with the Tiger(2)-192/160/128 hash algorithm.|
+|Unsalted Tiger(2)-192/160/128 Hash|The authentication tokens have been hashed with the Tiger(2)-192/160/128 hash algorithm, without salting.|
+|Salted WHIRLPOOL Hash|The authentication tokens have been salted and hashed with the WHIRLPOOL hash algorithm.|
+|Unsalted WHIRLPOOL Hash|The authentication tokens have been hashed with the WHIRLPOOL hash algorithm, without salting.|
 |Iterative Hash|The authentication tokens have been hashed using an iterative hashing algorithm.|
 |Encrypted|The authentication tokens have been encrypted and thus can be decrypted.|
 
