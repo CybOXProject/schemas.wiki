@@ -10,16 +10,15 @@ https://github.com/CybOXProject/schemas/issues/122
 This proposal concerns the Account Object and the ability to associate authentication information with an account. Currently there is no place in CybOX for associating authentication credentials with an account.
 
 #### Proposal
-Add an `Authentication` structure to `AccountObjectType` for the purpose of specifying the authentication details of an account. This type will be accompanied by supporting controlled vocabularies and extension points. The following structures are being proposed as an addition to the Account Object schema.
+Add an `Authentication` structure to `AccountObjectType` for the purpose of specifying the authentication details of an account, with a multiplicity of 0..N to allow for multiple authentication types to be specified for a single account. This type will be accompanied by supporting controlled vocabularies and extension points. The following structures are being proposed as an addition to the Account Object schema.
 
 The suggested `Authentication` structure will be of type `AuthenticationType` and contain the following fields:
 
 |Field|Description|
 |----|------|
 |Authentication_Type|The type of authentication that is used for this account. This field is driven by the `AuthenticationTypeVocab-1.0` controlled vocabulary described below.|
-|Password|The password associated with this account.|
-|Token_PIN|A PIN used to unlock a hardware authentication token. For example, this may be a smart card PIN.|
-|Authenticated_Token_Protection_Mechanism|The method for protecting the authentication token of the account. This field is driven by the `AuthenticationTokenProtectionMechansimTypeVocab-1.0 described below.|
+|Authentication_Data|The actual data used for authentication for the type specified in the Authentication_Type field. For example, if Authentication_Type is set to "Password", this would be the actual password value.|
+|Authenticated_Token_Protection_Mechanism|The method (typically an algorithm) used for protecting the authentication token of the account. This field is driven by the `AuthenticationTokenProtectionMechanismTypeVocab-1.0 described below.|
 |Structured_Authentication_Mechanism|An extension point allowing authors to specify structured authentication information.|
 
 The suggested `AuthenticationTypeVocab-1.0` would contain the following terms for describing authentication methods:
