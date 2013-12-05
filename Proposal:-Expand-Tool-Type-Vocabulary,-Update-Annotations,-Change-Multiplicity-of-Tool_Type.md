@@ -27,9 +27,12 @@ In CybOX 2.0.1, this vocabulary contains the following items:
 |SIM|The SIM value specifies a cyber observation made using Security Information Management tools.|
 |SEM|The SEM value specifies a cyber observation made using Security Event Management tools.|
 
-#### Proposal
+Besides this limited vocabulary, the multiplicity of the ```Tool_Type``` field is maximized at 1, which means that it maybe difficult to accurately state the class of tool being characterized, for those tools that may perform multiple functions.
 
-We should consider expanding that set to cover additional entities required by the community. Specific suggests have been:
+#### Proposal
+For the ```ToolInformationType``` in CybOX Common, we propose changing the multiplicity of the ```Tool_Type``` field to unbounded to allow for categorization of Tools with more than one Type. This should allow for the accurate characterizations of the functions that a single tool may serve.
+
+For the ```ToolTypeEnum``` in the CybOX controlled vocabularies, we should consider expanding that set to cover additional entities required by the community. Specific suggests have been:
 
 |Item|Description|
 |----|----|
