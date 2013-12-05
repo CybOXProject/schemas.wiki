@@ -36,7 +36,6 @@ We should consider expanding that set to cover additional entities required by t
 |Digital Forensics|The Digital Forensics value specifies a Digital Forensics tool.|
 |Static Malware Analysis|The Static Malware Analysis value specifies a Static Malware Analysis tool.|
 |Dynamic Malware Analysis|The Dynamic Malware Analysis value specifies a Dynamic Malware Analysis tool.|
-|Deep Packet Inspection|The Deep Packet Inspection value specifies a Deep Packet Inspection (DPI) tool.|
 
 Additionally, the team has noted that some of the vocabulary descriptions contain references to the context of this vocabulary used for measuring Cyber Observation sources. While this is currently the only place where this is the default vocabulary, the vocabulary is more generic than that and may be used in other places in the future. Therefore, we propose changing these descriptions to remove references to "a cyber observation made using". As an example, the description for "Firewall" will change from "The Firewall value specifies a cyber observation made using a firewall." to "The Firewall value specifies a firewall tool."
 
