@@ -1,3 +1,5 @@
+This pages discusses contains information about the upcoming CybOX 2.1 release. When complete, [CybOX 2.1](http://cybox.mitre.org/language/version2.1/) will be available on the main CybOX website.
+
 ## Release Timeline
 
 * **Initial Draft**: December 19 – This will incorporate all major changes and a vast majority of minor changes. It should let you see the overall picture of the new version, but there will almost certainly be minor changes between the draft and the release candidate as we finalize the schemas and do testing.
@@ -5,6 +7,9 @@
 * **Final Release**: January 23 – This is the final, official release. If any issues are found in the release candidate they will be fixed, otherwise this will just be a re-release of the release candidate.
 
 ## Community Proposals
+We welcome and encourage any feedback with regards to these proposals.  You can either reply to the corresponding thread on the cybox-discussion email list or by commenting on one of the open issues linked to in a given proposal (you will need a GitHub account for the latter).  Feedback you don’t wish to make public can be sent to cybox@mitre.org, although we encourage public feedback whenever possible.
+
+New proposals will be added to this page and announced on the cybox-discussion email list. 
 
 ### Round 1
 Comments close December 9, 2013
@@ -28,3 +33,6 @@ Comments close December 17, 2013
 * [[Proposal: Expand Coverage of Windows Handle Types in HandleTypeEnum]]
 * [[Proposal: Move X_Forwarded_Proto To HTTPRequestHeaderFieldsType]]
 * [[Proposal: Rename X_Requested_For to X_Forwarded_For]]
+
+## Other Changes
+A full list of changes being made for this release can be found by looking at both the open and closed issues on the [issue tracker](https://github.com/CybOXProject/schemas/issues?milestone=1).
