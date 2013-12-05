@@ -10,12 +10,12 @@ There are a number of common archive file formats (e.g. ZIP and RAR) that share 
 
 We propose the creation of a new CybOX object capable of characterizing the common set of metadata associated with archive files. 
 
-The `ArchiveFileObjectType` is an extension of the `FileObj:FileObjectType` and will introduce a number of related fields.  The structure of an archive file object is a set of metadata describing the archive, followed by 1 to n File Objects which are contained within the archive.
+The `ArchiveFileObjectType` is an extension of the `FileObj:FileObjectType` and will introduce a number of related fields.  The structure of an archive file object is a set of metadata pertaining to the archive, followed by 1 to n File Objects contained within the archive.
  
 
 |Field|Type|Description|
 |----|----|----|
-Archive_Type|enum|Method used to create the archive
+Archive_Type|ArchiveFileFormatType|Method used to create the archive
 Archive_Version|string|Version of archive type used to create archive file
 File_Count|int|Number of files contained within the archive
 Archive_Encryption_Algorithm|string|Encryption algorithm used to encrypt archive file
