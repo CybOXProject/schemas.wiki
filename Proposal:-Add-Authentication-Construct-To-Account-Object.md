@@ -29,7 +29,8 @@ The suggested `AuthenticationTypeVocab-1.0` would contain the following terms fo
 |Password|Password based authentication.|
 |Cryptographic Key|Cryptographic key based authentication.|
 |Biometrics|Biometric authentication (e.g., fingerprints).|
-|Physical Token|Physical authentication device (e.g., smart card, usb token, etc.).|
+|Hardware Token|Authentication device stored in a physical form (e.g., smart card, usb token, etc.).|
+|Software Token|Authentication device stored in software form.|
 |Multifactor|Multiple authentication factors.|
 
 The suggested `AuthenticationTokenProtectionMechanismTypeVocab-1.0` would contain the following terms for describing methods for protecting authentication tokens:
