@@ -88,12 +88,17 @@ The suggested `AuthenticationTokenProtectionMechanismTypeVocab-1.0` would contai
 |Unsalted Skein-512 Hash|The authentication tokens have been hashed with the Skein-512 hash algorithm, without salting.|
 |Salted Skein-1024 Hash|The authentication tokens have been salted and hashed with the Skein-1024 hash algorithm.|
 |Unsalted Skein-1024 Hash|The authentication tokens have been hashed with the Skein-1024 hash algorithm, without salting.|
-|Iterative Hash|The authentication tokens have been hashed using an iterative hashing algorithm.|
-|Encrypted|The authentication tokens have been encrypted and thus can be decrypted.|
 |Salted Snefru-128 Hash|The authentication tokens have been salted and hashed with the Snefru-128 hash algorithm.|
 |Unsalted Snefru-128 Hash|The authentication tokens have been hashed with the Snefru-128 hash algorithm, without salting.|
 |Salted Snefru-256 Hash|The authentication tokens have been salted and hashed with the Snefru-256 hash algorithm.|
 |Unsalted Snefru-256 Hash|The authentication tokens have been hashed with the Snefru-256 hash algorithm, without salting.|
+|Iterative Hash|The authentication tokens have been hashed using an iterative hashing algorithm.|
+|AES|The authentication tokens have been encrypted with the AES algorithm.|
+|Blowfish|The authentication tokens have been encrypted with the Blowfish algorithm.|
+|DES|The authentication tokens have been encrypted with the DES algorithm.|
+|IDEA|The authentication tokens have been encrypted with the IDEA algorithm.|
+|RC4|The authentication tokens have been encrypted with the RC4 algorithm.|
+|TEA|The authentication tokens have been encrypted with the Tiny Encryption Algorithm (TEA).|
 #### Impact
 No other datatypes are effected by this change and there are no foreseen backwards compatibility issues.
 
