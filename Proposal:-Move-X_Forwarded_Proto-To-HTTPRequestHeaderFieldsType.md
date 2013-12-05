@@ -7,13 +7,13 @@
 CybOX 2.0.1 defines an `X_Forwarded_Proto` field in `HTTPResponseHeaderFieldsType`. This header field is not found in HTTP response headers and is only found in HTTP request headers.
 
 #### Proposal
-We propose moving the `X_Forwarded_Proto` field to `HTTPRequestHeaderFieldsType` within the HTTP Session Object schema. The following XML schema will be introduced in the `HTTPRequestHeaderFieldsType`:
+We propose moving the `X_Forwarded_Proto` field to `HTTPRequestHeaderFieldsType` within the HTTP Session Object schema. The following XML element will be moved, unmodified, from `HTTPResponseHeaderFieldsType` to `HTTPRequestHeaderFieldsType`:
 
 ```xml
-<xs:element minOccurs="0" name="X_Forwarded_For" type="cyboxCommon:StringObjectPropertyType">
-    <xs:annotation>
-        <xs:documentation>The X-Forwarded-For field specifies the non-standard HTTP Request X-Forwarded-For field, which is typically used to identify the originating IP address of a client connecting to a web server through an HTTP proxy or load balancer.</xs:documentation>
-    </xs:annotation>
+<xs:element minOccurs="0" name="X_Forwarded_Proto" type="cyboxCommon:StringObjectPropertyType">
+  <xs:annotation>
+    <xs:documentation>The X-Forwarded-Proto field specifies the non-standard HTTP Response X-Forwarded-Proto field, which identifies the originating protocol of an HTTP request.</xs:documentation>
+  </xs:annotation>
 </xs:element>
 ```
 
