@@ -18,21 +18,21 @@ In order to better support the desired purpose, it is also proposed that a new `
 Simple example content for the case described above giving only information on the sighting organization and time could look like:
 
 ```xml
-<cybox:Observable id="example:Observable-9c132c3c-fc65-41c9-a0f9-ea146dc61cd0">
+<cybox:Observable id="example:Observable-9c132c3c-fc65-41c9-a0f9-ea146dc61cd0" sighting_count="9">
         <cybox:Description>Observed suspect file</cybox:Description>
-        <cybox:Observable_Source>
+        <cybox:Observable_Source sighting_count="1">
 			<cyboxCommon:Contributors>
 				<cyboxCommon:Contributor><cyboxCommon:Organization>OrgA</cyboxCommon:Organization></cyboxCommon:Contributor>
 			</cyboxCommon:Contributors>
 			<cyboxCommon:Time><cyboxCommon:Start_Time>2013-12-02T12:00:00+06:00</cyboxCommon:Start_Time></cyboxCommon:Time>
         </cybox:Observable_Source>
-        <cybox:Observable_Source>
+        <cybox:Observable_Source sighting_count="5">
 			<cyboxCommon:Contributors>
 				<cyboxCommon:Contributor><cyboxCommon:Organization>OrgD</cyboxCommon:Organization></cyboxCommon:Contributor>
 			</cyboxCommon:Contributors>
 			<cyboxCommon:Time><cyboxCommon:Start_Time>2013-12-04T08:00:00+03:00</cyboxCommon:Start_Time></cyboxCommon:Time>
         </cybox:Observable_Source>
-        <cybox:Observable_Source>
+        <cybox:Observable_Source sighting_count="3">
 			<cyboxCommon:Contributors>
 				<cyboxCommon:Contributor><cyboxCommon:Organization>OrgT</cyboxCommon:Organization></cyboxCommon:Contributor>
 			</cyboxCommon:Contributors>
@@ -49,6 +49,7 @@ Simple example content for the case described above giving only information on t
             </cybox:Properties>
         </cybox:Object>
     </cybox:Observable>
+</cybox:Observables>
 ```
 
 
