@@ -13,7 +13,7 @@ Change the multiplicity of the `Observable_Source` element within `ObservableTyp
 
 It would be preferable for clarity to enclose the `Observable_Source` multiplicity within an `Observable_Sources` enclosure but that would break backward compatibility at this time making this change ineligible for CybOX 2.1. Given the immediate need for this capability among the community, this simpler solution is proposed for 2.1 and it is further proposed that an issue be opened for adding this list enclosure element in 3.0 and the community can decide at that time if it desirable or not.
 
-In order to better support the desired purpose, it is also proposed that a new `sighting_count` attribute be added to `ObservableType` and `MeasureSourceType` to enable specifying how many different identical instances of a given Observable may have been seen/sighted by a given reporting entity.
+In order to better support the desired purpose, it is also proposed that a new `sighting_count` attribute be added to `ObservableType` and `MeasureSourceType` to enable specifying how many different identical instances of a given Observable may have been seen/sighted by a given reporting entity. Inclusion on a Observable_Source element can specify how many times a given entity saw it and inclusion on the Observable element can act as a roll-up of all observed sightings across sources.
 
 Simple example content for the case described above giving only information on the sighting organization and time could look like:
 
