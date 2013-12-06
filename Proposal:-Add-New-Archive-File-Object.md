@@ -15,11 +15,11 @@ The `ArchiveFileObjectType` is an extension of the `FileObj:FileObjectType` and 
 
 |Field|Type|Description|
 |----|----|----|
-Archive_Type|ArchiveFileFormatType|Method used to create the archive
-Archive_Version|string|Version of archive type used to create archive file
+Type|'''ArchiveFileObject:ArchiveFileFormatType'''|Method used to create the archive
+Version|string|Version of archive type used to create archive file
 File_Count|int|Number of files contained within the archive
-Archive_Encryption_Algorithm|string|Encryption algorithm used to encrypt archive file
-Archive_Comment|string|Comment strings associated with archive file
+Encryption_Algorithm|string|Encryption algorithm used to encrypt archive file
+Comment|string|Comment strings associated with archive file
 Archived_File|FileObj|1 to n File Objects within the archive
 
 The `ArchiveFileFormatType` is a union of the base ```xs:string``` type and the `ArchiveFileFormatEnum`. The `ArchiveFileFormatEnum` is intended to non-exhaustively enumerate possible types of image file format names and thus contains the following values:
