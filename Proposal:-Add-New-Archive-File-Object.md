@@ -15,7 +15,7 @@ The `ArchiveFileObjectType` is an extension of the `FileObj:FileObjectType` and 
 
 |Field|Type|Description|
 |----|----|----|
-Type|```ArchiveFileObject:ArchiveFileFormatType``` method used to create the archive
+Type|```ArchiveFileObject:ArchiveFileFormatType```|The method used to create the archive
 Version|```cyboxCommon:StringObjectPropertyType```|Version of archive type used to create archive file
 File_Count|```cyboxCommon:IntegerObjectPropertyType```|Number of files contained within the archive
 Encryption_Algorithm|```cyboxCommon:StringObjectPropertyType|Encryption algorithm used to encrypt archive file
