@@ -41,11 +41,11 @@ Simple example content for the case described above giving only information on t
         <cybox:Object id="example:Object-3e6f7315-9591-4f84-ba51-7b8c44ce5d36">
             <cybox:Properties xsi:type="FileObj:FileObjectType">
                 <FileObj:Hashes>
-					<cyboxCommon:Hash>
-						<cyboxCommon:Type xsi:type="cyboxVocabs:HashNameVocab-1.0">MD5</cyboxCommon:Type>
-						<cyboxCommon:Simple_Hash_Value>a7a0390e99406f8975a1895860f55f2f</cyboxCommon:Simple_Hash_Value>
-					</cyboxCommon:Hash>
-				</FileObj:Hashes>
+			<cyboxCommon:Hash>
+				<cyboxCommon:Type xsi:type="cyboxVocabs:HashNameVocab-1.0">MD5</cyboxCommon:Type>
+				<cyboxCommon:Simple_Hash_Value>a7a0390e99406f8975a1895860f55f2f</cyboxCommon:Simple_Hash_Value>
+			</cyboxCommon:Hash>
+		</FileObj:Hashes>
             </cybox:Properties>
         </cybox:Object>
     </cybox:Observable>
