@@ -30,7 +30,7 @@ Identified needs for geolocation expressivity include:
 Add a `LocationAbstractType` to `cybox_common` to serve as a basis for specifying particular geolocation data structures. `LocationAbstractType` will include `id` and `idref` attributes and a `Name` element for asserting a very simplistic location name without additional structure.
 
 Add a new `location` folder under `extensions` containing a new `ciq_address_3.0.xsd` file.
-Add a `CIQAddress3.0InstanceType` (within `ciq_address_3.0.xsd` file) which extends `LocationAbstractType` with a `Specification` element of `AddressType` from the OASIS CIQ v3.0 standard. OASIS CIQ was selected because it offers expressivity for the range of identified required location constructs, significant extensibility for future growth, is already used within the STIX language and has a broad basis of community acceptance.
+Add a `CIQAddress3.0InstanceType` (within `ciq_address_3.0.xsd` file) which extends `LocationAbstractType` with an additional `Specification` element of `AddressType` from the OASIS CIQ v3.0 standard. OASIS CIQ was selected because it offers expressivity for the range of identified required location constructs, significant extensibility for future growth, is already used within the STIX language and has a broad basis of community acceptance.
 
 The table below identifies mapping of fields provided within CIQ Address3.0 to the identified expressivity needs:
 
