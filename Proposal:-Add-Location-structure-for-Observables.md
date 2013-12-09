@@ -7,20 +7,20 @@
 This proposal concerns the ability to associate a geolocation with a given CybOX Observable. Numerous use cases for CybOX require the ability to associate a location with a given Observable and CybOX currently lacks the capability to do so. Given the diversity of relevant use cases, adding a location capability will need to support a diversity of types of location information and will need to be asserted in association with a range of constructs (Events, Actions and Objects) within CybOX. In addition, CybOX should avoid reinventing the wheel and attempt to identify and leverage existing approaches for specifying location information that have established community (including beyond the cyber security community) acceptance. Finally, recognizing that no single approach will always work for all use cases, CybOX should leverage the same abstract extension approach leveraged elsewhere in CybOX to enable the flexibility of using alternate location encodings.
 
 Identified needs for geolocation expressivity include:
-Address
-Number
-Street
-Post Code
-Geographic region
-Country (name and/or code)
-State
-City
-Locality (e.g. Pudong)
-General location descriptor (e.g. Laguardia Airport or Central Park)
-Freeform descriptor
-Lat-Long
-Alternate coordinate systems
-URL reference to map
+* Address
+** Number
+**  Street
+** Post Code
+* Geographic region
+* Country (name and/or code)
+* State
+* City
+* Locality (e.g. Pudong)
+* General location descriptor (e.g. Laguardia Airport or Central Park)
+* Freeform descriptor
+* Lat-Long
+* Alternate coordinate systems
+* URL reference to map
 
 
 #### Proposal
