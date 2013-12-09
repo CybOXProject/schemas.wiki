@@ -31,7 +31,20 @@ Add a `CIQAddress3.0InstanceType` (within `ciq_address_3.0.xsd` file) which exte
 
 |Needed Expressivity|CIQ Address Representation|
 |----|----|
-|NIDS|The NIDS value specifies the Network Intrusion Detection System tool.|
+|Address|
+| * Number|PostalDeliveryPoint|
+| * Street|Thoroughfare|
+| * Post Code|PostCode|
+|Geographic region|FreeTextAddress/AddressLine (Type)|
+|Country (name and/or code)|Country/NameElement ; Country/NameElement[@NameCode]|
+|State|AdministrativeArea[@Type]/NameElement|
+|City|AdministrativeArea[@Type]/NameElement|
+|Locality (e.g. Pudong)|Locality|
+|General location descriptor (e.g. Laguardia Airport or Central Park)|Premises|
+|Freeform descriptor|FreeTextAddress/AddressLine (Type)|
+|Lat-Long|LocationByCoordinates|
+|Alternate coordinate systems|GeoRSS|
+|URL reference to map|GEORSS/link|
 
 Add a `Location` element to `EventType`, `ActionType` and `ObjectType`  of `LocationAbstractType` to enable asserting location information with a given Event, Action or Object.
 In addition, also add a `Location` element to `MeasureSourceType`. This, in combination with the proposed solution to issue #79 (Change multiplicity on Observable_Source to capture multiple observations/sightings of a given Observable) would enable the assertion of location information in association with multiple sighting reports of the same Observable. This should be accompanied by suggested practice documentation stating that when multiple `Observable_Source` entries with different `Location` elements exist for a given `Observable` that the location information should only exist within the `Observable_Source` constructs and not within the underlying `Events`, `Actions` or `Objects` constructs of the `Observable` to avoid confusion or conflict. 
