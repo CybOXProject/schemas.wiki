@@ -4,16 +4,16 @@
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/23  
 
 #### Background Information
-The annotations for some properties on the FileObject were unclear, leading to ambiguous usage. Clarification would help improve interoperability between implementations
+The annotations for some properties on the FileObject were unclear, leading to ambiguous usage. Clarification would help improve interoperability between implementations.
 
 #### Proposal
 Update the annotations for the following properties as described:
 
-* **File_Name** - The base name of the file (including extension).
-* **File_Path** - The relative or fully-qualified path to the file, not including the path to the device containing the file system.  Whether the path is relative or fully-qualified can be specified via the 'fully_qualified' attribute of this property.  The File_Path field may include a filename or just the path leading to the file.  The File_Path must end with either the File_Name, or a terminating path separator("\" or "/"), and must not conflict with the File_Name.
-* **Device_Path** - The path to the device on which the file resides. 
-* **Full_Path** - The complete path to the file, including the device path, and typically, the filename.  The Full_Path must end with either the File_Name, or a terminating path separator("\" or "/"), and must not conflict with the File_Name.
-* **File_Extension** - The extension of the filename. The File_Extension field must not conflict with the ending of the File_Name and should not start with a ".", but may contain a "." in the case of a compound file extension, such as "tar.gz".
+* **File_Name** - The File_Name field specifies the base name of the file (including an extension, if present).
+* **File_Path** - The File_Path field specifies the relative or fully-qualified path to the file, not including the path to the device where the file system containing the file resides.  Whether the path is relative or fully-qualified can be specified via the 'fully_qualified' attribute of this property.  The File_Path field may include the name of the file; if so, it must not conflict with the File_Name field.  If not, the File_Path field should contain the path of the directory containing the file, and should end with a terminating path separator("\" or "/").
+* **Device_Path** - The Device_Path field specifies the path to the device where the file system containing the file resides. 
+* **Full_Path** - The Full_Path field specifies the complete path to the file, including the device path.  It should contain the contents that would otherwise be in the Device_Path and File_Path fields, and can be used in case the producer is unable or does not wish to separate the Device_Path and File_Path.  If Full_Path is specified along with either File_Path or Device_Path, it must not conflict with either.  The Full_Path field may include the name of the file; if so, it must not conflict with the File_Name field.  If not, the File_Path field should contain the path of the directory containing the file, and should end with a terminating path separator("\" or "/").
+* **File_Extension** - The File_Extension field specifies the extension of the name of the file. The File_Extension field must not conflict with the ending of the File_Name. The File_Extension field should not begin with a "." character , but may contain a "." character in the case of a compound file extension, such as "tar.gz".
 
 #### Impact
 There are no backwards compatibility issues affecting the schema-validity of documents. However, older contents' usage of the properties whose annotations are modified by this proposal may contradict the annotations, so care should be taken when parsing older CybOX content.
