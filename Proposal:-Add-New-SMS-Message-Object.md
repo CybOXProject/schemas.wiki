@@ -17,7 +17,11 @@ The `SMSMessageObjectType` will include the following fields:
 |Recipient_Phone_Number|`cyboxCommon:StringObjectPropertyType`|The Recipient_Phone_Number field specifies the phone number of the recipient of the SMS message.|
 |Subject|`cyboxCommon:StringObjectPropertyType`|The Subject field specifies the subject of the SMS message|
 |Body|`cyboxCommon:StringObjectPropertyType`|The Body field specifies the message body of the SMS message|
-|Timestamp|`cyboxCommon:DateTimeObjectPropertyType`|The Timestamp element specifies the date/time at which the SMS message was sent.|
+|Sent_DateTime|`cyboxCommon:DateTimeObjectPropertyType`|The Sent_DateTime field specifies the date/time at which the SMS message was sent.|
+|Length|`cyboxCommon:IntegerObjectPropertyType`|The Length field specifies the length of the SMS message, in characters.|
+|Size|`cyboxCommon:IntegerObjectPropertyType`|The Size field the size of the SMS message, in bits.|
+|Alphabet|`cyboxCommon:StringObjectPropertyType`|The Alphabet field specifies the name of the character encoding used in the SMS message.|
+|Bits_Per_Character|`cyboxCommon:StringObjectPropertyType`|The Bits_Per_Character field specifies the number of bits used to express each character in the SMS message.|
 
 For the full proposed schema, please see https://github.com/ikiril01/schemas/commit/8f7047eb50fb9bc88ee14a302506bdbbde8d9664
 
