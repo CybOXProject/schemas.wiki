@@ -34,9 +34,9 @@ The table below identifies mapping of fields provided within CIQ Address3.0 to t
 |Needed Expressivity|CIQ Address Representation|
 |----|----|
 |Address|
-| * Number|PostalDeliveryPoint|
-| * Street|Thoroughfare|
-| * Post Code|PostCode|
+|    Number|PostalDeliveryPoint|
+|    Street|Thoroughfare|
+|    Post Code|PostCode|
 |Geographic region|FreeTextAddress/AddressLine (Type)|
 |Country (name and/or code)|Country/NameElement ; Country/NameElement[@NameCode]|
 |State|AdministrativeArea[@Type]/NameElement|
