@@ -8,6 +8,8 @@ This proposal concerns the ability to associate a geolocation with a given CybOX
 
 Identified needs for geolocation expressivity include:
 
+|Needed Expressivity|
+|----|
 |Address|
 |  * Number|
 |  * Street|
