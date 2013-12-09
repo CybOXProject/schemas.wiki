@@ -8,9 +8,9 @@ This proposal concerns the ability to associate a geolocation with a given CybOX
 
 Identified needs for geolocation expressivity include:
 * Address
-** Number
-**  Street
-** Post Code
+* * Number
+* *  Street
+* * Post Code
 * Geographic region
 * Country (name and/or code)
 * State
