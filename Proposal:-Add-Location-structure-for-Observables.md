@@ -29,7 +29,9 @@ Add a `LocationAbstractType` to `cybox_common` to serve as a basis for specifyin
 Add a new `location` folder under `extensions` containing a new `ciq_address_3.0.xsd` file.
 Add a `CIQAddress3.0InstanceType` (within `ciq_address_3.0.xsd` file) which extends `LocationAbstractType` with a `Specification` element of `AddressType` from the OASIS CIQ v3.0 standard. OASIS CIQ was selected because it offers expressivity for the range of identified required location constructs, significant extensibility for future growth, is already used within the STIX language and has a broad basis of community acceptance.
 
-<table of mapping>
+|Needed Expressivity|CIQ Address Representation|
+|----|----|
+|NIDS|The NIDS value specifies the Network Intrusion Detection System tool.|
 
 Add a `Location` element to `EventType`, `ActionType` and `ObjectType`  of `LocationAbstractType` to enable asserting location information with a given Event, Action or Object.
 In addition, also add a `Location` element to `MeasureSourceType`. This, in combination with the proposed solution to issue #79 (Change multiplicity on Observable_Source to capture multiple observations/sightings of a given Observable) would enable the assertion of location information in association with multiple sighting reports of the same Observable. This should be accompanied by suggested practice documentation stating that when multiple `Observable_Source` entries with different `Location` elements exist for a given `Observable` that the location information should only exist within the `Observable_Source` constructs and not within the underlying `Events`, `Actions` or `Objects` constructs of the `Observable` to avoid confusion or conflict. 
