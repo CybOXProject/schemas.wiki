@@ -23,7 +23,7 @@ The `SMSMessageObjectType` will include the following fields:
 |Alphabet|`cyboxCommon:StringObjectPropertyType`|The Alphabet field specifies the name of the character encoding used in the SMS message.|
 |Bits_Per_Character|`cyboxCommon:StringObjectPropertyType`|The Bits_Per_Character field specifies the number of bits used to express each character in the SMS message.|
 
-For the full proposed schema, please see https://github.com/ikiril01/schemas/commit/8f7047eb50fb9bc88ee14a302506bdbbde8d9664
+For the full proposed schema, please see https://github.com/ikiril01/schemas/blob/issue_119/objects/SMS_Message_Object.xsd
 
 #### Impact
 There is no expected compatibility impact. 
