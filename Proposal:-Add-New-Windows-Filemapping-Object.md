@@ -44,7 +44,7 @@ The ```WinFileMappingObj:PageProtectionAttributeType``` is a union of the base `
 |SEC_RESERVE|Specifies that when a view of the file is mapped into a process address space, the entire range of pages is reserved for later use by the process rather than committed. Only valid if the file mapping is backed by the operating system paging file.|
 |SEC_WRITECOMBINE|Sets all pages to be write-combined.|
 
-For the full proposed schema, please see: https://github.com/ikiril01/schemas/blob/issue_146/objects/Win_Hook_Object.xsd.
+For the full proposed schema, please see: https://github.com/ikiril01/schemas/blob/issue_102/objects/Win_Filemapping_Object.xsd.
 
 #### Impact
 There is no expected compatibility impact. 
