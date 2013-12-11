@@ -18,7 +18,7 @@ Currently the ```HTTPRequestResponseType``` contains the following fields:
 We propose adding an additional field, also of ```HTTPServerResponseType```, for capturing the provisional response. This field would have an unbounded multiplicity, since more than one provisional response may be returned. Thus, the ```HTTPRequestResponseType``` would now look like the following:
 
 |Field|Type|Multiplicity|Description|
-|----|----|----|
+|----|----|---|----|
 |HTTP_Client_Request|```HTTPSessionObj:HTTPClientRequestType```|0-1|The HTTP_Client_Request field specifies the HTTP client request portion of a single HTTP request/response pair.|
 |HTTP_Provisional_Server_Response|```HTTPSessionObj:HTTPServerResponseType```|0-N|The HTTP_Provisional_Server_Response field specifies an HTTP provisional server response that was sent before the regular HTTP response (captured in the HTTP_Server_Response field).|
 |HTTP_Server_Response|```HTTPSessionObj:HTTPServerResponseType```|0-1|The HTTP_Server_Response field specifies the HTTP server response portion of a single HTTP request/response pair.|
