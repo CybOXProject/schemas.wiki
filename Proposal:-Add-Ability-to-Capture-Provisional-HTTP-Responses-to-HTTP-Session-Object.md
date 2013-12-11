@@ -11,7 +11,7 @@ HTTP has a notion of "provisional" responses that may be returned by a server be
 Currently the ```HTTPRequestResponseType``` contains the following fields:
 
 |Field|Type|Multiplicity|Description|
-|----|----|----|
+|----|----|---|----|
 |HTTP_Client_Request|```HTTPSessionObj:HTTPClientRequestType```|0-1|The HTTP_Client_Request field specifies the HTTP client request portion of a single HTTP request/response pair.|
 |HTTP_Server_Response|```HTTPSessionObj:HTTPServerResponseType```|0-1|The HTTP_Server_Response field specifies the HTTP server response portion of a single HTTP request/response pair.|
 
