@@ -14,8 +14,8 @@ We propose the creation of a new Object capable of characterizing Windows hook p
 |----|----|----|
 |Type|```WinHookObj:WinHookObjectType```|The Type field specifies the type (i.e. WH_) of the Windows hook procedure, which refers to the type of event that the hook will intercept.|
 |Handle|```WinHandleObj:WindowsHandleObjectType```|The Handle field specifies the handle associated with the  Windows hook procedure. It uses the WindowsHandleObjectType type from the imported CybOX Windows Handle object.|
-|Hooking_Function_Name|```LibraryObj:LibraryObjectType```|The Hooking_Function_Name field specifies the name of the hooking function used by the Windows hook procedure.|
-|Hooking_Module|```SystemObj:NetworkInterfaceType```|The Hooking_Module field specifies the properties of the module that contains the hooking function used in the Windows hook procedure that is specified in the Hooking_Function_Name field. It uses the LibraryObjectType from the imported CybOX Library Object.|
+|Hooking_Function_Name|```cyboxCommon:StringObjectPropertyType```|The Hooking_Function_Name field specifies the name of the hooking function used by the Windows hook procedure.|
+|Hooking_Module|```LibraryObj:LibraryObjectType```|The Hooking_Module field specifies the properties of the module that contains the hooking function used in the Windows hook procedure that is specified in the Hooking_Function_Name field. It uses the LibraryObjectType from the imported CybOX Library Object.|
 |Thread_ID|```cyboxCommon:NonNegativeIntegerObjectPropertyType```|The Thread_ID field specifies the ID of the thread associated with the Windows procedure, if applicable.|
 
 The ```WinHookObj:WinHookObjectType``` is a union of the base ```xs:string``` type and the ```WinHookTypeEnum```. The ```WinHookTypeEnum``` is intended to enumerate possible types of Windows hook procedure types and thus contains the following values:
