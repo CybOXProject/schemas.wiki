@@ -1,5 +1,5 @@
-**Status**: Unreleased  
-**Comment Period Closes**: TBD  
+**Status**: Open  
+**Comment Period Closes**: 12/19/2013  
 **Affects Backwards Compatibility**: No  
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/23  
 
