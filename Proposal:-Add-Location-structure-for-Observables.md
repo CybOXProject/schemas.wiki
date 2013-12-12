@@ -58,19 +58,19 @@ In addition, also add a `Location` element to `MeasureSourceType`. This, in comb
 An example of a simple location assertion for an IP address could look like the following:
 ```xml
 <cybox:Observable>
-        <cybox:Object>
-            <cybox:Properties xsi:type="AddressObj:AddressObjectType" category="ipv4-addr">
-                <AddressObj:Address_Value>192.168.0.5</AddressObj:Address_Value>
-            </cybox:Properties>
-            <cybox:Location xsi:type="cybox-ciq:CIQAddress3.0InstanceType">
-		<cybox-ciq-:Specification>
-			<xal:Country><xal:NameElement NameCode="US" NameCodeType="iso-3166-2"/></xal:Country>
-			<xal:Locality><xal:NameElement>New York City</xal:NameElement></xal:Locality>
-			<xal:Premises><xalNameElement>Empire State Building</xalNameElement></xal:Premises>
-		</cybox-ciq-:Specification>
-            </cybox:Location>
-        </cybox:Object>
-    </cybox:Observable> >
+    <cybox:Object>
+        <cybox:Properties xsi:type="AddressObj:AddressObjectType" category="ipv4-addr">
+            <AddressObj:Address_Value>192.168.0.5</AddressObj:Address_Value>
+        </cybox:Properties>
+        <cybox:Location xsi:type="cybox-ciq:CIQAddress3.0InstanceType">
+            <cybox-ciq-:Specification>
+                <xal:Country><xal:NameElement NameCode="US" NameCodeType="iso-3166-2"/></xal:Country>
+                <xal:Locality><xal:NameElement>New York City</xal:NameElement></xal:Locality>
+                <xal:Premises><xalNameElement>Empire State Building</xalNameElement></xal:Premises>
+            </cybox-ciq-:Specification>
+        </cybox:Location>
+    </cybox:Object>
+</cybox:Observable> >
 ```
 
 
