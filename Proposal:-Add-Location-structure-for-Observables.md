@@ -66,7 +66,7 @@ An example of a simple location assertion for an IP address could look like the 
             <cybox-ciq:Specification>
                 <xal:Country><xal:NameElement NameCode="US" NameCodeType="iso-3166-2"/></xal:Country>
                 <xal:Locality><xal:NameElement>New York City</xal:NameElement></xal:Locality>
-                <xal:Premises><xalNameElement>Empire State Building</xalNameElement></xal:Premises>
+                <xal:Premises><xal:NameElement>Empire State Building</xal:NameElement></xal:Premises>
             </cybox-ciq:Specification>
         </cybox:Location>
     </cybox:Object>
