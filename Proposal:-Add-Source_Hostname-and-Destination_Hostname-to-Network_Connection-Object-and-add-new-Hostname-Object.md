@@ -79,7 +79,7 @@ An example of a more detailed network connection specifying both address and hos
                     </SocketAddressObj:Port>
                 </NetworkConnectionObj:Destination_Socket_Address>
                 <NetworkConnectionObj:Destination_Hostname is_domain_name="True">
-			<HostnameObj:Hostname_Value>apollo35.victim.org</HostnameObj:Hostname_Value>
+			<HostnameObj:Hostname_Value>apollo35.malicious.org</HostnameObj:Hostname_Value>
 			<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
 		</NetworkConnectionObj:Destination_Hostname>
             </cybox:Properties>
