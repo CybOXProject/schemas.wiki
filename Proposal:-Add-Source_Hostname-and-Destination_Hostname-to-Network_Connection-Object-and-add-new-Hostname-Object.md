@@ -22,7 +22,7 @@ The addition of the new `Source_Hostname` and `Destination_Hostname` elements in
 An example of a simple network connection using the current address capability could look like the following:
 ```xml
 <cybox:Observable>
-<cybox:Object>
+	<cybox:Object>
             <cybox:Properties xsi:type="NetworkConnectionObj:NetworkConnectionObjectType">
                 <NetworkConnectionObj:Destination_Socket_Address>
                     <SocketAddressObj:IP_Address>
@@ -34,7 +34,7 @@ An example of a simple network connection using the current address capability c
                 </NetworkConnectionObj:Destination_Socket_Address>
             </cybox:Properties>
         </cybox:Object>
-    </cybox:Observable>
+</cybox:Observable>
 ```
 
 An example of a simple network connection using just the proposed added hostname capability could look like the following:
