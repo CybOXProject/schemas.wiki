@@ -58,6 +58,7 @@ An example of a more detailed network connection specifying both address and hos
             <cybox:Properties xsi:type="NetworkConnectionObj:NetworkConnectionObjectType">
                 <NetworkConnectionObj:Layer3_Protocol datatype="string">IPv4</NetworkConnectionObj:Layer3_Protocol>
                 <NetworkConnectionObj:Layer4_Protocol datatype="string">TCP</NetworkConnectionObj:Layer4_Protocol>
+
                 <NetworkConnectionObj:Source_Socket_Address>
                     <SocketAddressObj:IP_Address category="ipv4-addr">
                         <AddressObj:Address_Value>192.168.1.15</AddressObj:Address_Value>
