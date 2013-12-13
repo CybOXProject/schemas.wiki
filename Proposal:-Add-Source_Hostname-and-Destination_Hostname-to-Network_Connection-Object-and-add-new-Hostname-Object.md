@@ -70,6 +70,7 @@ An example of a more detailed network connection specifying both address and hos
 			<HostnameObj:Hostname_Value>jsmithlaptop.acme.com</HostnameObj:Hostname_Value>
 			<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
 		</NetworkConnectionObj:Source_Hostname>
+
                 <NetworkConnectionObj:Destination_Socket_Address>
                     <SocketAddressObj:IP_Address category="ipv4-addr">
                         <AddressObj:Address_Value>198.49.123.10</AddressObj:Address_Value>
