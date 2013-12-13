@@ -40,21 +40,21 @@ An example of a simple network connection using the current address capability c
 An example of a simple network connection using just the proposed added hostname capability could look like the following:
 ```xml
 <cybox:Observable>
-<cybox:Object>
+	<cybox:Object>
             <cybox:Properties xsi:type="NetworkConnectionObj:NetworkConnectionObjectType">
                 <NetworkConnectionObj:Destination_Hostname is_domain_name="True">
-						<HostnameObj:Hostname_Value>foo.acme.com</HostnameObj:Hostname_Value>
-					<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
-	</NetworkConnectionObj:Destination_Hostname>
+			<HostnameObj:Hostname_Value>foo.acme.com</HostnameObj:Hostname_Value>
+			<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
+		</NetworkConnectionObj:Destination_Hostname>
             </cybox:Properties>
         </cybox:Object>
-    </cybox:Observable>
+</cybox:Observable>
 ```
 
 An example of a more detailed network connection specifying both address and hostname for both ends of the connection could look like the following:
 ```xml
 <cybox:Observable>
-<cybox:Object>
+	<cybox:Object>
             <cybox:Properties xsi:type="NetworkConnectionObj:NetworkConnectionObjectType">
                 <NetworkConnectionObj:Layer3_Protocol datatype="string">IPv4</NetworkConnectionObj:Layer3_Protocol>
                 <NetworkConnectionObj:Layer4_Protocol datatype="string">TCP</NetworkConnectionObj:Layer4_Protocol>
@@ -67,9 +67,9 @@ An example of a more detailed network connection specifying both address and hos
                     </SocketAddressObj:Port>
                 </NetworkConnectionObj:Source_Socket_Address>
                 <NetworkConnectionObj:Source_Hostname is_domain_name="True">
-					<HostnameObj:Hostname_Value>jsmithlaptop.acme.com</HostnameObj:Hostname_Value>
-					<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
-				</NetworkConnectionObj:Source_Hostname>
+			<HostnameObj:Hostname_Value>jsmithlaptop.acme.com</HostnameObj:Hostname_Value>
+			<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
+		</NetworkConnectionObj:Source_Hostname>
                 <NetworkConnectionObj:Destination_Socket_Address>
                     <SocketAddressObj:IP_Address>
                         <AddressObj:Address_Value>198.49.123.10</AddressObj:Address_Value>
@@ -79,9 +79,9 @@ An example of a more detailed network connection specifying both address and hos
                     </SocketAddressObj:Port>
                 </NetworkConnectionObj:Destination_Socket_Address>
                 <NetworkConnectionObj:Destination_Hostname is_domain_name="True">
-					<HostnameObj:Hostname_Value>apollo35.victim.org</HostnameObj:Hostname_Value>
-					<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
-				</NetworkConnectionObj:Destination_Hostname>
+			<HostnameObj:Hostname_Value>apollo35.victim.org</HostnameObj:Hostname_Value>
+			<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
+		</NetworkConnectionObj:Destination_Hostname>
             </cybox:Properties>
         </cybox:Object>
     </cybox:Observable>
