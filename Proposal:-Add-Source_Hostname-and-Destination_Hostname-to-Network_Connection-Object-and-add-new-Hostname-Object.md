@@ -24,14 +24,14 @@ An example of a simple network connection using the current address capability c
 <cybox:Observable>
 <cybox:Object>
             <cybox:Properties xsi:type="NetworkConnectionObj:NetworkConnectionObjectType">
-                <NetworkConnectionObj:Source_Socket_Address>
+                <NetworkConnectionObj:Destination_Socket_Address>
                     <SocketAddressObj:IP_Address>
                         <AddressObj:Address_Value>192.168.1.15</AddressObj:Address_Value>
                     </SocketAddressObj:IP_Address>
                     <SocketAddressObj:Port>
                         <PortObj:Port_Value>5525</PortObj:Port_Value>
                     </SocketAddressObj:Port>
-                </NetworkConnectionObj:Source_Socket_Address>
+                </NetworkConnectionObj:Destination_Socket_Address>
             </cybox:Properties>
         </cybox:Object>
     </cybox:Observable>
@@ -42,10 +42,10 @@ An example of a simple network connection using just the proposed added hostname
 <cybox:Observable>
 <cybox:Object>
             <cybox:Properties xsi:type="NetworkConnectionObj:NetworkConnectionObjectType">
-                <NetworkConnectionObj:Source_Hostname is_domain_name="True">
+                <NetworkConnectionObj:Destination_Hostname is_domain_name="True">
 						<HostnameObj:Hostname_Value>foo.acme.com</HostnameObj:Hostname_Value>
 					<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
-	</NetworkConnectionObj:Source_Hostname>
+	</NetworkConnectionObj:Destination_Hostname>
             </cybox:Properties>
         </cybox:Object>
     </cybox:Observable>
@@ -67,7 +67,7 @@ An example of a more detailed network connection specifying both address and hos
                     </SocketAddressObj:Port>
                 </NetworkConnectionObj:Source_Socket_Address>
                 <NetworkConnectionObj:Source_Hostname is_domain_name="True">
-					<HostnameObj:Hostname_Value>foo.acme.com</HostnameObj:Hostname_Value>
+					<HostnameObj:Hostname_Value>jsmithlaptop.acme.com</HostnameObj:Hostname_Value>
 					<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
 				</NetworkConnectionObj:Source_Hostname>
                 <NetworkConnectionObj:Destination_Socket_Address>
