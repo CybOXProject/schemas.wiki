@@ -8,7 +8,7 @@ This proposal concerns the ability to characterize either end of a network conne
 
 
 #### Proposal
-Create a new `Hostname` Object with a `Hostname_Value` element for capturing the hostname, a `Naming_System` element for specifying the relevant naming system, and an `is_domain_name` attribute for specifying if the hostname in the `Hostname_Value` field is also a domain name.
+Create a new `Hostname` Object with a `Hostname_Value` element for capturing the hostname, a `Naming_System` element for specifying the relevant naming system (DNS, NIS, NetBIOS, etc.), and an `is_domain_name` attribute for specifying if the hostname in the `Hostname_Value` field is also a domain name.
 
 Add two new optional elements to `NetworkConnectionObjectType`, one called `Source_Hostname` of the new `HostnameObjectType` to specify the Hostname of the initiating host of the network connection and one called `Destination_Hostname` of the new `HostnameObjectType` to specify the Hostname of the target host of the network connection.
 
