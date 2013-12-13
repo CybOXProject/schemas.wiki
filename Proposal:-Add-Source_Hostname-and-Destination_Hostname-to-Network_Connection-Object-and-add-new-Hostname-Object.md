@@ -25,7 +25,7 @@ An example of a simple network connection using the current address capability c
 	<cybox:Object>
             <cybox:Properties xsi:type="NetworkConnectionObj:NetworkConnectionObjectType">
                 <NetworkConnectionObj:Destination_Socket_Address>
-                    <SocketAddressObj:IP_Address>
+                    <SocketAddressObj:IP_Address category="ipv4-addr">
                         <AddressObj:Address_Value>198.49.123.10</AddressObj:Address_Value>
                     </SocketAddressObj:IP_Address>
                     <SocketAddressObj:Port>
@@ -59,7 +59,7 @@ An example of a more detailed network connection specifying both address and hos
                 <NetworkConnectionObj:Layer3_Protocol datatype="string">IPv4</NetworkConnectionObj:Layer3_Protocol>
                 <NetworkConnectionObj:Layer4_Protocol datatype="string">TCP</NetworkConnectionObj:Layer4_Protocol>
                 <NetworkConnectionObj:Source_Socket_Address>
-                    <SocketAddressObj:IP_Address>
+                    <SocketAddressObj:IP_Address category="ipv4-addr">
                         <AddressObj:Address_Value>192.168.1.15</AddressObj:Address_Value>
                     </SocketAddressObj:IP_Address>
                     <SocketAddressObj:Port>
@@ -71,7 +71,7 @@ An example of a more detailed network connection specifying both address and hos
 			<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
 		</NetworkConnectionObj:Source_Hostname>
                 <NetworkConnectionObj:Destination_Socket_Address>
-                    <SocketAddressObj:IP_Address>
+                    <SocketAddressObj:IP_Address category="ipv4-addr">
                         <AddressObj:Address_Value>198.49.123.10</AddressObj:Address_Value>
                     </SocketAddressObj:IP_Address>
                     <SocketAddressObj:Port>
