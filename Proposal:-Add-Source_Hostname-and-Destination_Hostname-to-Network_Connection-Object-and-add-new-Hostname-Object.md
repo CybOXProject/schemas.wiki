@@ -26,10 +26,10 @@ An example of a simple network connection using the current address capability c
             <cybox:Properties xsi:type="NetworkConnectionObj:NetworkConnectionObjectType">
                 <NetworkConnectionObj:Destination_Socket_Address>
                     <SocketAddressObj:IP_Address>
-                        <AddressObj:Address_Value>192.168.1.15</AddressObj:Address_Value>
+                        <AddressObj:Address_Value>198.49.123.10</AddressObj:Address_Value>
                     </SocketAddressObj:IP_Address>
                     <SocketAddressObj:Port>
-                        <PortObj:Port_Value>5525</PortObj:Port_Value>
+                        <PortObj:Port_Value>80</PortObj:Port_Value>
                     </SocketAddressObj:Port>
                 </NetworkConnectionObj:Destination_Socket_Address>
             </cybox:Properties>
