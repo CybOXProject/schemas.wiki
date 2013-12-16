@@ -11,7 +11,7 @@ We welcome and encourage any feedback with regards to these proposals.  You can 
 
 New proposals will be added to this page and announced on the cybox-discussion email list. 
 
-### Round 1
+### Round 1 - CLOSED
 Comments close December 9, 2013
 * [[Proposal: Add Authentication Construct To Account Object]]
 * [[Proposal: Add is_case_sensitive attribute to PatternFieldGroup]]
