@@ -34,5 +34,15 @@ Comments close December 17, 2013
 * [[Proposal: Move X_Forwarded_Proto To HTTPRequestHeaderFieldsType]]
 * [[Proposal: Rename X_Requested_For to X_Forwarded_For]]
 
+### Round 2
+Comments close December 19, 2013
+* [[Proposal: Add Ability to Capture Provisional HTTP Responses to HTTP Session Object]]
+* [[Proposal: Add New Windows Filemapping Object]]
+* [[Proposal: Add New Windows Hook Object]]
+* [[Proposal: Update Annotations for FileObject Name and Path properties]]
+* [[Proposal: Add Location Structure For Observables]]
+* [[Proposal: Change Multiplicity On Observable_Source to Capture Multiple Observations (sightings) of a given Observable]]
+
+
 ## Other Changes
 A full list of changes being made for this release can be found by looking at both the open and closed issues on the [issue tracker](https://github.com/CybOXProject/schemas/issues?milestone=1).
