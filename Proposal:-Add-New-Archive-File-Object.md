@@ -20,7 +20,7 @@ Version|```cyboxCommon:StringObjectPropertyType```|Version of archive type used 
 File_Count|```cyboxCommon:IntegerObjectPropertyType```|Number of files contained within the archive
 Encryption_Algorithm|```cyboxCommon:StringObjectPropertyType```|Encryption algorithm used to encrypt archive file
 Comment|```cyboxCommon:StringObjectPropertyType```|Comment strings associated with archive file
-Archived_File|```FileObj:FileObjectType```|1 to n File Objects within the archive
+Archived_File|```FileObj:FileObjectType```|0 to n File Objects within the archive
 
 The ```ArchiveFileFormatType``` is a union of the base ```xs:string``` type and the ```ArchiveFileFormatEnum```. The ```ArchiveFileFormatEnum``` is intended to non-exhaustively enumerate possible types of archive file format names and thus contains the following values:
 
