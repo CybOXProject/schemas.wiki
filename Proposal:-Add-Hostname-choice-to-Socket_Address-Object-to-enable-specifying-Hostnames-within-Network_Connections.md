@@ -12,9 +12,9 @@ Create a new `Hostname` Object with a `Hostname_Value` element for capturing the
 
 Add a new `Choice` structure to `SocketAddressObjectType`, move the `IP_Address` element under this new `Choice` and add a new `Hostname` element of `HostnameObjectType` under this new `Choice`.
 
-The new `HostnameObjectType` makes the addition to `SocketAddressObjectType` well-structured and may be useful in other constructs in addition to providing an ability to specify an atomic Hostname on its own.
+The new `HostnameObjectType` makes the addition to `SocketAddressObjectType` well-structured and may be useful in other constructs in addition to providing an ability to specify an atomic `Hostname` on its own.
 
-The addition of the new `Choice` and `Hostname` element to Socket_Address will enable flexibility to specify any network Socket_Address as either an IP_Address/Port pair or a Hostname/Port pair. It will also enable the specification of just an IP_Address, just a Hostname or just a Port. This change to Socket_Address would indirectly enable the specification of either end of a network connection in Network_Connection_Object using either an IP_Address or a Hostname (including Domain names that are also host names).
+The addition of the new `Choice` and `Hostname` element to `Socket_Address` will enable flexibility to specify any network `Socket_Address` as either an `IP_Address`/`Port` pair or a `Hostname`/`Port` pair. It will also enable the specification of just an `IP_Address`, just a `Hostname` or just a `Port`. This change to `Socket_Address` would indirectly enable the specification of either end of a network connection in `Network_Connection_Object` using either an `IP_Address` or a `Hostname` (including Domain names that are also host names).
 
 An example of a simple network connection using the current address capability could look like the following:
 ```xml
@@ -93,7 +93,8 @@ There is no expected compatibility impact. These changes record additional infor
 
 
 #### Requested Feedback
-1. Is there value in adding a new Hostname Object?
-2. Is the set of fields outlined for the Hostname Object adequate?
+1. Is there value in adding a new `Hostname` Object?
+2. Is the set of fields outlined for the `Hostname` Object adequate?
 3. Is there value in adding the capability to specify hostnames for either end of a network connection?
-4. Are the proposed additional fields for NetworkConnectionObjectType adequate for this purpose?
+4. Are there any issues with modifying `Socket_Address` to use a `Choice` between `IP_Address` or `Hostname`?
+5. Are these modifications to `Socket_Address` adequate for the stated purpose?
