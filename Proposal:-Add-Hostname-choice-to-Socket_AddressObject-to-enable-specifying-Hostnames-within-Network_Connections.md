@@ -10,14 +10,11 @@ This proposal concerns the ability to characterize either end of a network conne
 #### Proposal
 Create a new `Hostname` Object with a `Hostname_Value` element for capturing the hostname, a `Naming_System` element for specifying the relevant naming system (DNS, NIS, NetBIOS, etc.), and an `is_domain_name` attribute for specifying if the hostname in the `Hostname_Value` field is also a domain name.
 
-Add two new optional elements to `NetworkConnectionObjectType`, one called `Source_Hostname` of the new `HostnameObjectType` to specify the Hostname of the initiating host of the network connection and one called `Destination_Hostname` of the new `HostnameObjectType` to specify the Hostname of the target host of the network connection.
+Add a new `Choice` structure to `SocketAddressObjectType`, move the `IP_Address` element under this new `Choice` and add a new `Hostname` element of `HostnameObjectType` under this new `Choice`.
 
-The new `HostnameObjectType` makes the additions to `NetworkConnectionObjectType` well-structured and may be useful in other constructs in addition to providing an ability to specify an atomic Hostname on its own.
+The new `HostnameObjectType` makes the addition to `SocketAddressObjectType` well-structured and may be useful in other constructs in addition to providing an ability to specify an atomic Hostname on its own.
 
-The addition of the new `Source_Hostname` and `Destination_Hostname` elements in addition to `Source_Socket_Address` and `Destination_Socket_Address` will enable flexibility to specify either end of a network connection by specifying the host using Hostname (including Domain names that are also host names), by address or by combination of Hostname and address.
-
-
-
+The addition of the new `Choice` and `Hostname` element to Socket_Address will enable flexibility to specify any network Socket_Address as either an IP_Address/Port pair or a Hostname/Port pair. It will also enable the specification of just an IP_Address, just a Hostname or just a Port. This change to Socket_Address would indirectly enable the specification of either end of a network connection in Network_Connection_Object using either an IP_Address or a Hostname (including Domain names that are also host names).
 
 An example of a simple network connection using the current address capability could look like the following:
 ```xml
