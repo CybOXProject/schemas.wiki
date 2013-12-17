@@ -53,7 +53,7 @@ An example of a simple network connection using just the proposed added hostname
 </cybox:Observable>
 ```
 
-An example of a more detailed network connection specifying both address and hostname for both ends of the connection could look like the following:
+An example of a more detailed network connection specifying a source host using an Hostname and a destination host using an IP address could look like the following:
 ```xml
 <cybox:Observable>
 	<cybox:Object>
@@ -62,17 +62,14 @@ An example of a more detailed network connection specifying both address and hos
                 <NetworkConnectionObj:Layer4_Protocol datatype="string">TCP</NetworkConnectionObj:Layer4_Protocol>
 
                 <NetworkConnectionObj:Source_Socket_Address>
-                    <SocketAddressObj:IP_Address category="ipv4-addr">
-                        <AddressObj:Address_Value>192.168.1.15</AddressObj:Address_Value>
-                    </SocketAddressObj:IP_Address>
+                    <SocketAddressObj:Hostname>
+                        <HostnameObj:Hostname_Value>jsmithlaptop.acme.com</HostnameObj:Hostname_Value>
+			<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
+                    </SocketAddressObj:Hostname>
                     <SocketAddressObj:Port>
                         <PortObj:Port_Value>5525</PortObj:Port_Value>
                     </SocketAddressObj:Port>
                 </NetworkConnectionObj:Source_Socket_Address>
-                <NetworkConnectionObj:Source_Hostname is_domain_name="True">
-			<HostnameObj:Hostname_Value>jsmithlaptop.acme.com</HostnameObj:Hostname_Value>
-			<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
-		</NetworkConnectionObj:Source_Hostname>
 
                 <NetworkConnectionObj:Destination_Socket_Address>
                     <SocketAddressObj:IP_Address category="ipv4-addr">
@@ -82,10 +79,6 @@ An example of a more detailed network connection specifying both address and hos
                         <PortObj:Port_Value>80</PortObj:Port_Value>
                     </SocketAddressObj:Port>
                 </NetworkConnectionObj:Destination_Socket_Address>
-                <NetworkConnectionObj:Destination_Hostname is_domain_name="True">
-			<HostnameObj:Hostname_Value>apollo35.malicious.org</HostnameObj:Hostname_Value>
-			<HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
-		</NetworkConnectionObj:Destination_Hostname>
             </cybox:Properties>
         </cybox:Object>
     </cybox:Observable>
