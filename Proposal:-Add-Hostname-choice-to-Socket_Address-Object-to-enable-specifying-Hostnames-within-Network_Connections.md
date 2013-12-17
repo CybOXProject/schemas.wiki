@@ -39,15 +39,15 @@ An example of a simple network connection using just the proposed added hostname
 <cybox:Observable>
 	<cybox:Object id="example:Object-54400c36-5038-478b-bffe-808c40b2f04e">
             <cybox:Properties xsi:type="NetworkConnectionObj:NetworkConnectionObjectType">
-                <NetworkConnectionObj:Source_Socket_Address>
+                <NetworkConnectionObj:Destination_Socket_Address>
                     <SocketAddressObj:Hostname>
                         <HostnameObj:Hostname_Value>foo.acme.com</HostnameObj:Hostname_Value>
                         <HostnameObj:Naming_System>DNS</HostnameObj:Naming_System>
                     </SocketAddressObj:Hostname>
                     <SocketAddressObj:Port>
-                        <PortObj:Port_Value>5525</PortObj:Port_Value>
+                        <PortObj:Port_Value>80</PortObj:Port_Value>
                     </SocketAddressObj:Port>
-                </NetworkConnectionObj:Source_Socket_Address>
+                </NetworkConnectionObj:Destination_Socket_Address>
             </cybox:Properties>
         </cybox:Object>
 </cybox:Observable>
