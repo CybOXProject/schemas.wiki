@@ -12,9 +12,9 @@ Many fields within CybOX Object types use one of the several `*ObjectPropertyTyp
 * Many fields within the NetworkPacket object use "hexBinary" to indicate the way an integer is packed into the packet data, however it is semantically a numerical value.  [Issue #112].
 
 #### Proposal
-The current "fixed" attribute on all the *ObjectPropertyType should be changed to just a "default". This would allow using a different XML Schema datatype that is more appropriate or conducive for representing a particular value. 
+The current "fixed" attribute on all the `*ObjectPropertyType` should be changed to just a "default". This would allow using a different XML Schema datatype that is more appropriate or conducive for representing a particular value. 
 
-We should also update annotations in the objects to clarify that certain datatypes SHOULD or SHOULD not be used on various *ObjectPropertyTypes, as appropriate (for example, using an anyURI in place of a NonNegativeInteger is likely undesireable), even though these are not enforced by the schema itself.
+We should also update annotations in the objects to clarify that certain datatypes SHOULD or SHOULD not be used on various `*ObjectPropertyTypes`, as appropriate (for example, using an `anyURI` in place of a `NonNegativeInteger` is likely undesirable), even though these are not enforced by the schema itself.
 
 #### Impact
 Existing content and implementations will not be affected.  When "datatype" is not explicitly provided, its (assumed) value will be unchanged from previous versions. However, future implementations will need to detect and handle cases when the "datatype" differs from its default value. As the datatype was formerly fixed, no additional processing was required.
