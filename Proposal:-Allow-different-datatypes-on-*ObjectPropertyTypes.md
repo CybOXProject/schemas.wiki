@@ -6,7 +6,7 @@ https://github.com/CybOXProject/schemas/issues/3
 https://github.com/CybOXProject/schemas/issues/112
 
 #### Background Information
-Many fields within CybOX Object types use one of the several `*ObjectPropertyType`s that correspond to datatypes within XML Schema (for example, `StringObjectPropertyType`, `PositiveIntegerObjectPropertyType`, `Base64BinaryObjectPropertyType`, etc.). These types currently have a `fixed` attribute indicating that the underlying XML data type cannot be changed. We have identified several scenarios where the underlying XML data type is not sufficient for the possible values in the field, even though it indicates the "desired" type for that field:
+Many fields within CybOX Object types use one of the several `*ObjectPropertyTypes` that correspond to datatypes within XML Schema (for example, `StringObjectPropertyType`, `PositiveIntegerObjectPropertyType`, `Base64BinaryObjectPropertyType`, etc.). These types currently have a `fixed` attribute indicating that the underlying XML data type cannot be changed. We have identified several scenarios where the underlying XML data type is not sufficient for the possible values in the field, even though it indicates the "desired" type for that field:
 
 * The StringObjectPropertyType can only hold UTF-8-encoded characters, not arbitrary binary data, although in many cases software programs do not enforce this restriction [Issue #3].
 * Many fields within the NetworkPacket object use "hexBinary" to indicate the way an integer is packed into the packet data, however it is semantically a numerical value.  [Issue #112].
