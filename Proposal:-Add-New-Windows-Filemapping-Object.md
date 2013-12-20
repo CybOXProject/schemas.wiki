@@ -1,4 +1,4 @@
-**Status**: Close  
+**Status**: Closed  
 **Comment Period Closes**: 12/19/2013  
 **Affects Backwards Compatibility**: No  
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/102 
