@@ -1,4 +1,4 @@
-**Status**: Open  
+**Status**: Closed  
 **Comment Period Closes**:  12/19/2013  
 **Affects Backwards Compatibility**: No  
 **Relevant Issue**: https://github.com/CybOXProject/schemas/issues/167  
@@ -20,7 +20,7 @@ We propose adding an additional field, also of ```HTTPServerResponseType```, for
 |Field|Type|Multiplicity|Description|
 |----|----|---|----|
 |HTTP_Client_Request|```HTTPSessionObj:HTTPClientRequestType```|0-1|The HTTP_Client_Request field specifies the HTTP client request portion of a single HTTP request/response pair.|
-|HTTP_Provisional_Server_Response|```HTTPSessionObj:HTTPServerResponseType```|0-N|The HTTP_Provisional_Server_Response field specifies an HTTP provisional server response that was sent before the regular HTTP response (captured in the HTTP_Server_Response field).|
+|HTTP_Provisional_Server_Response|```HTTPSessionObj:HTTPServerResponseType```|0-1|The HTTP_Provisional_Server_Response field specifies an HTTP provisional server response that was sent before the regular HTTP response (captured in the HTTP_Server_Response field).|
 |HTTP_Server_Response|```HTTPSessionObj:HTTPServerResponseType```|0-1|The HTTP_Server_Response field specifies the HTTP server response portion of a single HTTP request/response pair.|
 
 For the full proposed schema, please see: https://github.com/ikiril01/schemas/blob/issue_167/objects/HTTP_Session_Object.xsd
