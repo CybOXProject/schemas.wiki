@@ -11,11 +11,13 @@ The ```FileObjectType``` in the File Object will be expanded with the following 
 
 |Field|Datatype|Description|
 |----|----|------|
-|Encryption_Algorithm|```cyboxCommon:StringObjectPropertyType```|The Encryption_Algorithm field specifies the algorithm used to encrypt the file.|
-|Encryption_Key|```cyboxCommon:StringObjectPropertyType```|The Encryption_Key field specifies the key used to encrypt the file.|
+|Encryption_Algorithm|```cyboxCommon:CipherType```|The Encryption_Algorithm field specifies the algorithm used to encrypt the file.|
+|Decryption_Key|```cyboxCommon:StringObjectPropertyType```|The Encryption_Key field specifies the key used to encrypt the file.|
 |Compression_Method|```cyboxCommon:StringObjectPropertyType```|The Compression_Method field specifies the method used to compress the file.|
 |Compression_Version|```cyboxCommon:StringObjectPropertyType```|The Compression_Version field specifies the version of the compression method used to compress the file.|
 |Compression_Comment|```cyboxCommon:StringObjectPropertyType```|The Compression_Comment field specifies the comment string associated with the compressed file.|
+
+Within ```cyboxCommon``` the ```cyboxCommon:CipherType``` was created to support the enumeration of various encryption cipher types.
 
 #### Impact
 No other datatypes are effected by this change and there are no foreseen backwards compatibility issues.
