@@ -19,7 +19,7 @@ Comments close December 9, 2013
 * [[Proposal: Expand CybOX Object Relationship Vocabulary]]
 * [[Proposal: Expand Tool Type Vocabulary, Update Annotations]]
 
-### Round 2
+### Round 2 - CLOSED
 Comments close December 17, 2013
 * [[Proposal: Add New ARP Cache Object]]
 * [[Proposal: Add New Image File Object]]
@@ -34,7 +34,7 @@ Comments close December 17, 2013
 * [[Proposal: Move X_Forwarded_Proto To HTTPRequestHeaderFieldsType]]
 * [[Proposal: Rename X_Requested_For to X_Forwarded_For]]
 
-### Round 3
+### Round 3 - CLOSED
 Comments close December 19, 2013
 * [[Proposal: Add Ability to Capture Provisional HTTP Responses to HTTP Session Object]]
 * [[Proposal: Add New Windows Filemapping Object]]
@@ -43,6 +43,13 @@ Comments close December 19, 2013
 * [[Proposal: Add Location Structure For Observables]]
 * [[Proposal: Change Multiplicity On Observable_Source to Capture Multiple Observations (sightings) of a given Observable]]
 
+### Round 4
+Comments close January 2, 2014
+
+* [[Proposal: Add Hostname choice to Socket_Address Object to enable specifying Hostnames within Network_Connections]]
+* [[Proposal: Add New Archive File Object]]
+* [[Proposal: Introduce Coverage of Encryption and Compression in File Objects]]
+* [[Proposal: Allow different datatypes on *ObjectPropertyTypes]]
 
 ## Other Changes
 A full list of changes being made for this release can be found by looking at both the open and closed issues on the [issue tracker](https://github.com/CybOXProject/schemas/issues?milestone=1).
