@@ -43,7 +43,7 @@ Comments close December 19, 2013
 * [[Proposal: Add Location Structure For Observables]]
 * [[Proposal: Change Multiplicity On Observable_Source to Capture Multiple Observations (sightings) of a given Observable]]
 
-### Round 4
+### Round 4 - CLOSED
 Comments close January 2, 2014
 
 * [[Proposal: Add Hostname choice to Socket_Address Object to enable specifying Hostnames within Network_Connections]]
