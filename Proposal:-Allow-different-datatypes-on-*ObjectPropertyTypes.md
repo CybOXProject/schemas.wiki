@@ -1,4 +1,4 @@
-**Status**: Open   
+**Status**: Closed  
 **Comment Period Closes**: 01/02/2014    
 **Affects Backwards Compatibility**: No  
 **Relevant Issues**:  
