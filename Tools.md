@@ -45,3 +45,11 @@ The CybOX project currently provides bindings and higher-level APIs to the CybOX
 
 * [Source Code](https://github.com/CybOXProject/python-cybox)
 * [Usage Guide](https://github.com/CybOXProject/python-cybox/wiki/Getting-Started)
+
+### Community Developed Tools
+
+## IOCextractor
+The IOCextractor is a Python utility developed by Stephen Brannon which includes support for exporting CybOX Observables. It's documentation states the following:
+>IOC (Indicator of Compromise) Extractor: a program to help extract IOCs from text files. The general goal is to speed up the process of parsing structured data (IOCs) from unstructured or semi-structured data (like case reports or security bulletins).
+
+* [Source Code](https://github.com/stephenbrannon/IOCextractor)
