@@ -20,3 +20,4 @@ Once you understand the core concepts of how CybOX works and have either the sch
 
 * If you're interested in user-level tooling and programmatic support, go to the [[Tools]] page
 * Finally, if you want to get started creating content, you want the [[Suggested Practices]]
+* Have a question? It may already have an answer at our [FAQs](http://cybox.mitre.org/about/faqs.html)
