@@ -47,6 +47,7 @@ The CybOX project currently provides bindings and higher-level APIs to the CybOX
 * [Usage Guide](https://github.com/CybOXProject/python-cybox/wiki/Getting-Started)
 
 ### Community Developed Tools
+The tools and libraries listed below are developed by CybOX community members and offer the ability to parse, create, edit, or otherwise make use of CybOX documents. We would love to have more entries in this section, so if you'd like to see yours included, please let us know by emailing use at cybox@mitre.org!
 
 ## IOCextractor
 The IOCextractor is a Python utility developed by Stephen Brannon which includes support for exporting CybOX Observables. It's documentation states the following:
