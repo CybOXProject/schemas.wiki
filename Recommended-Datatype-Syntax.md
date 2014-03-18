@@ -1,4 +1,4 @@
-CybOX, by design, has no restriction on datatype syntax used in Objects (and elsewhere). However, we recommended using the following syntax for certain datatypes:
+CybOX, by design, has no restriction (and subsequently validation) on datatype syntax used in Objects. However, we recommend using the following syntax for certain datatypes when expressing them in CybOX Objects:
 
 
 |Datatype|Syntax|Example|
