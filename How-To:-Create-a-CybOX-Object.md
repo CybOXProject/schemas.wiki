@@ -1,5 +1,5 @@
 # Overview
-The "How To: Create a Cybox Object" wiki is intended to explore the process of creating a CybOX Object for the characterization of cyber observable data outside the scope of the current [CybOX Object set](https://github.com/CybOXProject/schemas/wiki/Defined-Objects). It should be noted that the concept of a CybOX Object referred to here is more specifically a set of schema-defined properties that can be used to characterize a given object in the cyber domain.
+The "How To: Create a CybOX Object" wiki is intended to explore the process of creating a CybOX Object for the characterization of cyber observable data outside the scope of the current [CybOX Object set](https://github.com/CybOXProject/schemas/wiki/Defined-Objects). It should be noted that the concept of a CybOX Object referred to here is more specifically a set of schema-defined properties that can be used to characterize a given object in the cyber domain.
 
 Though it is assumed that by undertaking the task of creating a CybOX Object the reader has some proficiency in both the CybOX Language and XML Schema, this wiki will touch on background concepts and conventions including [XML Schema authoring](#xml-considerations), [CybOX Language design patterns](#cybox-language-design-patterns) and instructions for [implementation](#implementation) of CybOX Objects in instance data.
 
