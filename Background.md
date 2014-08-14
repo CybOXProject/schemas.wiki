@@ -1,10 +1,10 @@
-This page describes some basic information about XML Schema and the CybOX language that is necessary to understanding [how to create a new CybOX object](How To: Create a CybOX Object).
+This page describes some basic information about XML Schema and the CybOX language that is necessary to understanding [[how to create a new CybOX object | How-To:-Create-a-CybOX-Object]].
 
 # CybOX XML Schema Data Types
 The [CybOX Common schema](https://github.com/CybOXProject/schemas/blob/master/cybox_common.xsd) defines several constructs that can and should be leveraged when creating CybOX Objects (e.g., a file on disk or network packet) as a whole or individual Object Properties (e.g., a filename or TCP Header checksum).
 
 ## Object Base Data Type: ObjectPropertiesType
-The `ObjectPropertiesType` is an abstract type defined in the [CybOX Common schema](https://github.com/CybOXProject/schemas/blob/master/cybox_common.xsd) which serves as the base type for all CybOX Objects (e.g., `AddressObjectType`, `FileObjectType`, etc.). Extension of `ObjectPropertiesType` can be done either [directly](#direct-extension-of-objectpropertiestype) or [indirectly](#indirect-extension-of-objectpropertiestype).
+The `ObjectPropertiesType` is an abstract type defined in the [CybOX Common schema](https://github.com/CybOXProject/schemas/blob/master/cybox_common.xsd) which serves as the base type for all CybOX Objects (e.g., `AddressObjectType`, `FileObjectType`, etc.). Extension of `ObjectPropertiesType` can be done either [[directly | How To: Create a CybOX Object#direct-extension-of-objectpropertiestype]] or [[indirectly | How To: Create a CybOX Object#indirect-extension-of-objectpropertiestype]].
 
 By extending from `ObjectPropertiesType` a CybOX Object can be plugged into any field that is of type `ObjectPropertiesType`. This includes the `Properties` field, which is a field found on the CybOX Core schema `ObjectType`.
 
