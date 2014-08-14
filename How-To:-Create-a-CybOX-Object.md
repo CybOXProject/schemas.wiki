@@ -34,9 +34,9 @@ The following represents a notional mapping of fields to CybOX data types
 * **Address value:** `StringObjectPropertyType`
   * An IPv4 address is typically represented in a dotted-decimal format which lends itself to `String` data. 
   * An IPv6 address is typically represented in a notation specified in [RFC 5952](http://tools.ietf.org/html/rfc5952) which lends itself to `String` data.
-  * Pattern authors may want to express ranges, lists, or regular expressions for IP addresses. As such, this field lends itself to [CybOX patterning](#cybox-patterning).
+  * Pattern authors may want to express ranges, lists, or regular expressions for IP addresses. As such, this field lends itself to [[CybOX patterning | Background#cybox-patterning]].
 * **Address category:** `xs:string XML attribute`
-  * Address categories in this case will either be `ipv4` or `ipv6`, which typically does not lend itself to [CybOX Patterning](#cybox-patterning) capabilities as authors would likely not define regular expressions for category types, ranges of categories, boundaries on categories (e.g., `GreaterThan`) or lists of categories. As such, we will record this data within an XML attribute
+  * Address categories in this case will either be `ipv4` or `ipv6`, which typically does not lend itself to  [[CybOX patterning | Background#cybox-patterning]] capabilities as authors would likely not define regular expressions for category types, ranges of categories, boundaries on categories (e.g., `GreaterThan`) or lists of categories. As such, we will record this data within an XML attribute
 * **Source and Destination flags:** `xs:boolean XML attributes`
   * Like the `Address category` field mentioned above, this field does not lend itself to CybOX Patterning, as the flags will only contain `boolean` data. 
 
@@ -72,14 +72,14 @@ An example where the CybOX XML Schema demonstrates Object extension is the `Wind
 ```
 
 #### No Existing Object Supports Desired Capabilities
-Though the CybOX Language defines many Objects for the representation of cyber observable information, CybOX content authors may wish to characterize cyber observable information that is not currently possible given the set of existing Object types. If there are no existing CybOX Objects which support capabilities desired by a CybOX author, the creation of an entirely new CybOX Object may be required. As mentioned in the [ObjectPropertiesType](#object-base-data-type-objectpropertiestype) section, this is accomplished by defining a CybOX Object that extends `ObjectPropertiesType` as its base.
+Though the CybOX Language defines many Objects for the representation of cyber observable information, CybOX content authors may wish to characterize cyber observable information that is not currently possible given the set of existing Object types. If there are no existing CybOX Objects which support capabilities desired by a CybOX author, the creation of an entirely new CybOX Object may be required. This is accomplished by defining a CybOX Object that extends the [[ ObjectPropertiesType | Background#object-base-data-type-objectpropertiestype]].
 
 Because this walkthrough ignores the existence of the `AddressObject`, we will need to create a brand new CybOX Object which extends the base `ObjectPropertiesType`.
 
 ### 5. Define a Namespace for the Object
 Like other CybOX Objects, this Object will reside within its own XML namespace. If this Object is being designed to be used internally by an organization, the namespace will likely reflect that organizations identity. For example, the core set of CybOX Objects refer to `mitre.org` in their namespaces (e.g., `http://cybox.mitre.org/objects#AddressObject-2` for the CybOX v2.1 `AddressObject` namespace).
 
-For this example, we will define this Object schema within the `http://example.com/objects#IPAddressObject-1` namespace as this will be version `1.0` of the schema. Please refer to the [CybOX Object Namespaces](#cybox-object-namespaces) for more information regarding this format.
+For this example, we will define this Object schema within the `http://example.com/objects#IPAddressObject-1` namespace as this will be version `1.0` of the schema. Please refer to the [[CybOX Object Namespaces | Background#cybox-object-namespaces]] for more information regarding this format.
 
 ### 6. Create the Object Schema
 Now that the fields for this Object have been identified and mapped to CybOX and XML data types and the namespace for this Object has been created, the Object is ready to be defined in XML Schema.
@@ -124,7 +124,7 @@ Now we can create our `IPAddressObjectType` implementation of `ObjectPropertiesT
 
 The above XML snippet introduces two new global XML structures: an `IP_Address` element and an `IPAddressObjectType` implementation of `ObjectPropertiesType`. By extending `ObjectPropertiesType`, we inherit fields like `Custom_Properties` and `object_reference` and enable it to be inserted into the CybOX `Object` data model via the `Properties` field, which is of type `ObjectPropertiesType`.
 
-Now that the basic structure for `IPAddressObjectType` has been put in place, we can start adding the fields we [defined above](#map-fields-to-cybox-data-types).
+Now that the basic structure for `IPAddressObjectType` has been put in place, we can start adding the fields we defined in [Step 3](#3-map-fields-to-cybox-data-types).
 
 ```xml
 <xs:schema elementFormDefault="qualified"
@@ -159,7 +159,7 @@ Now that the basic structure for `IPAddressObjectType` has been put in place, we
 </xs:schema>
 ```
 
-At this point, we have defined the `IPAddressObjectType` and given it the following fields: `IP_Address_Value`, `category`, `is_source`, and `is_address`. All of these field names and types align with the [CybOX Language design patterns](#cybox-language-design-patterns), [data type](#cybox-xml-schema-data-types) usages, and [naming conventions](#cybox-naming-conventions). 
+At this point, we have defined the `IPAddressObjectType` and given it the following fields: `IP_Address_Value`, `category`, `is_source`, and `is_address`. All of these field names and types align with the [[CybOX Language design patterns | Background#cybox-language-design-patterns]], [[data type | Background#cybox-xml-schema-data-types]] usages, and [[naming conventions | Background#cybox-naming-conventions]]. 
 
 We can take this another step further, however. The `category` attribute is currently defined as being of type `xs:string`, meaning content authors can insert anything they wish into that field as a value. In reality, we only want that field to convey whether the described IP address is an IPv4 or IPv6 address. To restrict the set of allowable field values, we can establish an enumeration of `category` values.
 
@@ -287,7 +287,7 @@ The CybOX Schema types and elements are thoroughly documented, so it is strongly
 ***
 
 ### 8. Use the new object!
-Inserting a custom object into an instance XML document is done through the same process as one would follow when inserting a core CybOX Object. The following steps define how to write a simple CybOX XML instance document that leverages the [IP Address Object](#walkthrough-creating-a-simple-ip-address-object) detailed in the previous section.
+Inserting a custom object into an instance XML document is done through the same process as one would follow when inserting a core CybOX Object. The following steps define how to write a simple CybOX XML instance document that leverages the `IPAddressObject` we just created.
 
 The first step is setting up a base CybOX Observables document.
 ```xml
@@ -305,7 +305,7 @@ The first step is setting up a base CybOX Observables document.
 
 The XML snippet above defines a base CybOX `Observables` document and establishes namespace aliases for our `IPAddressObject` namespace, CybOX Core, CybOX Common, and `http://example.com` namespaces. The `http://example.com` namespace exists for the  `id` attributes, which are of type [QName](http://en.wikipedia.org/wiki/QName) and must reference a defined namespace.
 
-**Note:** Adding the namespace alias for the `IPAddressObject` CybOX Object allows us to insert the Object using an [XSI type](#xsi-typing) declaration on a field.
+**Note:** Adding the namespace alias for the IP Address Object CybOX Object allows us to insert the Object using an [[xsi:type | Background#xsi-typing]] declaration on a field.
 
 Now that the base Observables document has been created, we can define an IP Address Object instance.
 
@@ -318,7 +318,7 @@ Now that the base Observables document has been created, we can define an IP Add
 </cybox:Object>
 ```
 
-The above XML snippet defines a CybOX `Object` instance whose `Properties` element is an instance of the `IPAddressObjectType` defined in the [Object Creation](#object-creation) section. The `Properties` implementation is explicitly declared via the `xsi:type` attribute, which is explained in the [XSI Typing](#xsi-typing) section.
+The above XML snippet defines a CybOX `Object` instance whose `Properties` element is an instance of the `IPAddressObjectType`. The `Properties` implementation is explicitly declared via the `xsi:type` attribute.
 
 The full XML instance document is detailed below.
 ```xml
