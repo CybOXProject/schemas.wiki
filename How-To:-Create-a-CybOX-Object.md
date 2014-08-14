@@ -54,59 +54,30 @@ The following example shows how the `PDFFileObjectType` extends from `FileObject
 ### Object Property Data Types: ObjectPropertyType
 The CybOX Language defines data types to be used for each Object property (e.g., a filename or a TCP header checksum). The following data types are defined within the [CybOX Common schema](https://github.com/CybOXProject/schemas/blob/master/cybox_common.xsd) to be used for capturing field data.
 
-#### BaseObjectPropertyType
-The `BaseObjectPropertyType` is a type representing a common typing foundation for the specification of a single Object Property. Properties that use this type can express multiple values by providing them using a delimiter-separated list. The default delimiter is `##comma##` and as such, use of the delimiter string in values is prohibited. Note that whitespace is preserved and so, when specifying a list of values, do not include a space following the delimiter in a list unless the first character of the next list item should, in fact, be a space.
+The `BaseObjectPropertyType` is the base type for the more specific property types below. These properties can express multiple values by providing them using a delimiter-separated list. The default delimiter is `##comma##` and as such, use of the delimiter string in values is prohibited. Note that whitespace is preserved and so, when specifying a list of values, do not include a space following the delimiter in a list unless the first character of the next list item should, in fact, be a space.
 
-#### IntegerObjectPropertyType
-The `IntegerObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `Int`. This type will be assigned to any property of a CybOX object that should contain content of type `Integer` and enables the use of relevant metadata for the property.
+The following table maps CybOX object property types to the corresponding [XML data type](http://www.w3.org/TR/xmlschema-2/#built-in-datatypes) they are intended to capture. Note that the `datatype` attribute can be used to override the default interpretation of the value stored in the field.
 
-#### StringObjectPropertyType
-The `StringObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `String`. This type will be assigned to any property of a CybOX object that should contain content of type `String` and enables the use of relevant metadata for the property.
+| CybOX Type | XML Data Type |
+| ---------- | ------------- |
+| `IntegerObjectPropertyType` | `int`/`integer` |
+| `StringObjectPropertyType` | `string` |
+| `NameObjectPropertyType` | `Name` |
+| `DateObjectPropertyType` | `date` |
+| `DateTimeObjectPropertyType` | `dateTime` |
+| `FloatObjectPropertyType` | `float` |
+| `DoubleObjectPropertyType` | `double` |
+| `UnsignedLongObjectPropertyType` | `unsignedLong` |
+| `UnsignedIntegerObjectPropertyType` | `unsignedInt` |
+| `PositiveIntegerObjectPropertyType` | `positveInteger` |
+| `HexBinaryObjectPropertyType` | `hexBinary` |
+| `LongObjectPropertyType` | `long` |
+| `NonNegativeIntegerObjectPropertyType` | `nonNegativeInteger` |
+| `AnyURIObjectPropertyType` | `anyURI` |
+| `DurationObjectPropertyType` | `duration` |
+| `TimeObjectPropertyType` | `time` |
+| `Base64BinaryObjectPropertyType` | `base64Binary` |
 
-#### NameObjectPropertyType
-The `NameObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `Name`. This type will be assigned to any property of a CybOX object that should contain content of type `Name` and enables the use of relevant metadata for the property.
-
-#### DateObjectPropertyType
-The `DateObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `Date`. This type will be assigned to any property of a CybOX object that should contain content of type `Date` and enables the use of relevant metadata for the property.
-
-#### DateTimeObjectPropertyType
-The `DateTimeObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `DateTime`. This type will be assigned to any property of a CybOX object that should contain content of type `DateTime` and enables the use of relevant metadata for the property.
-
-#### FloatObjectPropertyType
-The `FloatObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `Float`. This type will be assigned to any property of a CybOX object that should contain content of type `Float` and enables the use of relevant metadata for the property.
-
-#### DoubleObjectPropertyType
-The `DoubleObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `Double`. This type will be assigned to any property of a CybOX object that should contain content of type `Double` and enables the use of relevant metadata for the property.
-
-#### UnsignedLongObjectPropertyType
-The `UnsignedLongObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `UnsignedLong`. This type will be assigned to any property of a CybOX object that should contain content of type `UnsignedLong` and enables the use of relevant metadata for the property.
-
-#### UnsignedIntegerObjectPropertyType
-The `UnsignedIntegerObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `UnsignedInt`. This type will be assigned to any property of a CybOX object that should contain content of type `UnsignedInteger` and enables the use of relevant metadata for the property.
-
-#### PositiveIntegerObjectPropertyType
-The `PositiveIntegerObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `PositveInteger`. This type will be assigned to any property of a CybOX object that should contain content of type `PositiveInteger` and enables the use of relevant metadata for the property.
-
-#### HexBinaryObjectPropertyType
-The `HexBinaryObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `HexBinary`. This type will be assigned to any property of a CybOX object that should contain content of type `HexBinary` and enables the use of relevant metadata for the property.
-
-#### LongObjectPropertyType
-The `LongObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `Long`. This type will be assigned to any property of a CybOX object that should contain content of type `Long` and enables the use of relevant metadata for the property.
-
-#### NonNegativeIntegerObjectPropertyType
-The `NonNegativeIntegerObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `nonNegativeInteger`. This type will be assigned to any property of a CybOX object that should contain content of type `nonNegativeInteger` and enables the use of relevant metadata for the property.
-
-#### AnyURIObjectPropertyType
-The `AnyURIObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `anyURI`. This type will be assigned to any property of a CybOX object that should contain content of type `anyURI` and enables the use of relevant metadata for the property.
-
-#### DurationObjectPropertyType
-The `DurationObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `duration`. This type will be assigned to any property of a CybOX object that should contain content of type `Duration` and enables the use of relevant metadata for the property.
-
-#### TimeObjectPropertyType
-The `TimeObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `time`. This type will be assigned to any property of a CybOX object that should contain content of type `Time` and enables the use of relevant metadata for the property.
-
-#### Base64BinaryObjectPropertyType
-The `Base64BinaryObjectPropertyType` is a type (extended from `BaseObjectPropertyType`) representing the specification of a single Object property whose core value is of type `base64Binary`. This type will be assigned to any property of a CybOX object that should contain content of type `Base64Binary` and enables the use of relevant metadata for the property.
 
 ## CybOX Object Property Requirements
 Generally speaking, CybOX Object Properties (fields) are optional by design. Defining an Object property as optional is accomplished via setting `minOccurs="0"` on the field definition.
