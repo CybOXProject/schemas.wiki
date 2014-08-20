@@ -133,3 +133,92 @@ The Bro tool captures the HTTP Transaction depth of an HTTP connection. In the B
   <cyboxCommon:Property name="trans_depth" datatype="int">3</cyboxCommon:Property>
 </cyboxCommon:Custom_Properties>
 ```
+
+## File Object
+
+The `FileObjectType` contains several fields for recording name and path information about the file.  
+
+* File_Name
+* File_Path
+* Device_Path
+* Full_Path
+* File_Extension
+
+The following practices are recommended for the use of these fields. Consider a file located at ``C:\Users\ExampleUser\Documents\ProjectX\MeetingNotes_2014-08-01.txt`` or ``/home/exampleuser/ProjectX/MeetingNotes_2014-08-01.txt``
+
+1. The ``File_Name`` field should specify the base name of the file, including extension
+
+    ```xml
+    <cybox:Properties xsi:type="FileObj:FileObjectType">
+      <FileObj:File_Name>MeetingNotes_2014-08-01.txt</FileObj:File_Name>
+    </cybox:Properties>
+    ```
+
+
+2. The ``File_Path`` field should contain the path to the file. 
+
+    ```xml
+    <cybox:Properties xsi:type="FileObj:FileObjectType">
+      <FileObj:File_Path>C:\Users\ExampleUser\Documents\ProjectX\MeetingNotes_2014-08-01.txt</FileObj:File_Path>
+    </cybox:Properties>
+    ```
+    ```xml
+    <cybox:Properties xsi:type="FileObj:FileObjectType">
+      <FileObj:File_Path>/home/exampleuser/ProjectX/MeetingNotes_2014-08-01.txt</FileObj:File_Path>
+    </cybox:Properties>
+    ```
+
+3. The ``File_Path`` should contain the name of the file if the ``File_Name`` field is not provided. If the ``File_Name`` field is provided, the name in the ``File_Path`` field must not conflict with the ``File_Name`` field. If the ``File_Path`` field does not contain the file name, it should end with a path separator (slash `/` or backslash `\`, depending on the operating system).
+
+    **OK**
+    ```xml
+    <cybox:Properties xsi:type="FileObj:FileObjectType">
+      <FileObj:File_Name>MeetingNotes_2014-08-01.txt</FileObj:File_Name>
+      <FileObj:File_Path>C:\Users\ExampleUser\Documents\ProjectX\MeetingNotes_2014-08-01.txt</FileObj:File_Path>
+    </cybox:Properties>
+    ```
+
+    **BETTER**
+    ```xml
+    <cybox:Properties xsi:type="FileObj:FileObjectType">
+      <FileObj:File_Name>MeetingNotes_2014-08-01.txt</FileObj:File_Name>
+      <FileObj:File_Path>C:\Users\ExampleUser\Documents\ProjectX\</FileObj:File_Path>
+    </cybox:Properties>
+    ```
+
+4. Although the path may be either relative or fully qualified, it should be fully qualified unless the file which the ``File_Path`` is relative to is specified via a RelatedObject. If you specify a relative path (with `fully_qualified="false"`), you should include a related object, either embedded or by reference.
+
+    ```xml
+    <cybox:Object id="example:File-1">
+      <cybox:Properties xsi:type="FileObj:FileObjectType">
+        <FileObj:File_Path fully_qualified="false">ProjectX\MeetingNotes_2014-08-01.txt</FileObj:File_Path>
+      </cybox:Properties>
+      <cybox:Related_Objects>
+        <cybox:Related_Object id="example:File-2">
+          <cybox:Properties xsi:type="FileObj:FileObjectType">
+            <FileObj:File_Path>C:\Users\ExampleUser\Documents\</FileObj:File_Path>
+          </cybox:Properties>
+        </cybox:Related_Object>
+      </cybox:Related_Objects>
+    </cybox:Object>
+    ```
+
+5. The `Device_Path` field specifies the path to the device on which the file resides. This is *not* the drive letter, which has its own property on The WindowsFileObject (though it could be `\\.\C:`). On Windows, this could be a path such as `\\.\PhysicalDrive1` or `\Device\Harddisk0\Partition0`. On Unix-like systems, this could be a path like `/dev/sda1`. In general, it is better to include a relationship to a DeviceObject which contains the file, rather than using this field.
+
+6. The `Full_Path` field is used to specify a combination of `Device_Path` plus `Full_Path`. In general, it is preferable to include this information separately under the component fields rather than the `Full_Path` field, unless it is not possible or desired to separate the information apart. Furthermore, this should not be used for files on Unix-like systems, since addressing a file by combination of device path and file path is not typically valid (`/dev/sda1/home/exampleuser/ProjectX/MeetingNotes_2014-08-01.txt`).
+
+7. The `File_Extension` field is best used in CybOX patterns, rather than using an `EndsWith` condition on any of the other name or path fields.
+
+    **OK**
+    ```xml
+    <cybox:Properties xsi:type="FileObj:FileObjectType">
+      <FileObj:File_Name condition="EndsWith">.txt</FileObj:File_Name>
+    </cybox:Properties>
+    ```
+
+    **BETTER**
+    ```xml
+    <cybox:Properties xsi:type="FileObj:FileObjectType">
+      <FileObj:File_Extension condition="Equals">.txt</FileObj:File_Extension>
+    </cybox:Properties>
+    ```
