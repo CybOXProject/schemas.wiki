@@ -1,0 +1,1 @@
+See https://cyboxproject.github.io/documentation/objects/
