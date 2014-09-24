@@ -168,3 +168,24 @@ This XML example demonstrates how a pattern for generic DNS resolution for `badd
 ```
 
 ##### Example - DNS Cache Domain Name Resolution --> Address(-es)
+
+This XML example demonstrates how a pattern for a DNS cache entry for `someotherdomain.com` that resolves to `192.168.0.2` would be captured and represented with the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). 
+
+```xml
+<cybox:Observable id="example:Observable-02a5cf44-b324-41a5-b097-efa8d909e018">
+  <cybox:Object id="example:Object-206759f0-7cc8-42fe-b569-515b4312477f">
+    <cybox:Properties xsi:type="DNSCacheObj:DNSCacheObjectType">
+      <DNSCacheObj:DNS_Cache_Entry>
+        <DNSCacheObj:DNS_Entry>
+          <DNSRecordObj:Domain_Name type="Domain Name">
+            <URIObj:Value condition="Equals">someotherdomain.com</URIObj:Value>
+          </DNSRecordObj:Domain_Name>
+          <DNSRecordObj:IP_Address category="ipv4-addr">
+            <AddressObj:Address_Value condition="Equals">162.209.114.75</AddressObj:Address_Value>
+          </DNSRecordObj:IP_Address>
+         </DNSCacheObj:DNS_Entry>
+       </DNSCacheObj:DNS_Cache_Entry>
+     </cybox:Properties>
+   </cybox:Object>
+</cybox:Observable>
+```
