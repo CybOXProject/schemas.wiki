@@ -33,4 +33,32 @@ This XML example demonstrates how a DNS Query for the `A` record of `mitre.org` 
 
 ### Capturing Basic DNS Resolution
 
-Basic DNS resolution can be thought of as an abstraction of a full DNS query, and as such typically involves only the domain name being resolved, the IP address(-es) to which it resolves, and the date/time that the resolution was recorded. Instead of using the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), which would be unnecessarily verbose for this use, such information can be accomplished through the use of the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/).
+Basic DNS resolution can be thought of as an abstraction of a full DNS query, and as such typically involves only the domain name being resolved, the IP address(-es) to which it resolves, and the date/time that the resolution was recorded. Therefore, the use of the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) would be unnecessarily verbose for this case. Instead, the capture of such basic DNS resolution can be accomplished through the use of the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object(http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), along with a simple relationship - specifically, the "Resolved_To" relationship from the [Object Relationship Vocabulary(http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ObjectRelationshipVocab-1.1/).
+
+#### Example
+This XML example demonstrates how a basic DNS resolution for `mitre.org` would be captured and represented with the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object(http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), in conjunction with a simple relationship. 
+
+```xml
+
+    <cybox:Observable id="example:Observable-f95dd1a3-8c7c-4c46-ba8e-74a6cb4ca217">
+        <cybox:Observable_Source>
+            <cyboxCommon:Time>
+                <cyboxCommon:Produced_Time>2014-09-24T09:00:00Z</cyboxCommon:Produced_Time>
+            </cyboxCommon:Time>
+        </cybox:Observable_Source>
+        <cybox:Object id="example:Object-7846639e-f23c-4f22-accf-39b44ab610d1">
+            <cybox:Properties xsi:type="DomainNameObj:DomainNameObjectType" type="TLD">
+                <DomainNameObj:Value>mitre.org</DomainNameObj:Value>
+            </cybox:Properties>
+            <cybox:Related_Objects>
+                <cybox:Related_Object>
+                    <cybox:Properties xsi:type="AddressObj:AddressObjectType" category="ipv4-addr">
+                        <AddressObj:Address_Value>107.21.104.61</AddressObj:Address_Value>
+                    </cybox:Properties>
+                    <cybox:Relationship xsi:type="cyboxVocabs:ObjectRelationshipVocab-1.1">Resolved_To</cybox:Relationship>
+                </cybox:Related_Object>
+            </cybox:Related_Objects>
+        </cybox:Object>
+    </cybox:Observable>
+
+```
