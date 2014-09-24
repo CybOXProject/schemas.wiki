@@ -2,7 +2,7 @@ CybOX supports a number of Objects and associated methods of capturing DNS resol
 
 ### Capturing Full DNS Queries
 
-A full DNS query typically entails having information on the particular domain name being resolved, the type of DNS record requested, and the answer/authority resource records returned for the query, at a minimum. All of this information can be natively represented in the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), and therefore this Object should be used exclusively for this particular use case.
+A full DNS query typically entails having information on the particular domain name being resolved, the type of DNS record requested, the date/time the query was performed, and the answer/authority resource records returned for the query, at a minimum. All of this information can be natively represented in the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), and therefore this Object should be used exclusively for this particular use case.
 
 #### Example
 
@@ -32,3 +32,5 @@ This XML example demonstrates how a DNS Query for the `A` record of `mitre.org` 
 ```
 
 ### Capturing Basic DNS Resolution
+
+Basic DNS resolution can be thought of as an abstraction of a full DNS query, and as such typically involves only the domain name being resolved, the IP address(-es) to which it resolves, and the date/time that the resolution was recorded. Instead of using the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), which would be unnecessarily verbose for this use, such information can be accomplished through the use of the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/).
