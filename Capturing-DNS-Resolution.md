@@ -11,7 +11,7 @@ All of this information (and more) can be natively represented using the [DNS Qu
 
 #### Example
 
-This XML example demonstrates how a DNS Query for the `A` record of `mitre.org` would be captured and represented with the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/). Note that the `Date_Ran` field is used to capture the date/time that the DNS query was performed.
+This XML example demonstrates how an observed instance of a DNS Query for the `A` record of `mitre.org` would be captured and represented with the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/). Note that the `Date_Ran` field is used to capture the date/time that the DNS query was performed.
 
 ```xml    
 <cybox:Observable id="example:Observable-0b9af310-0d5a-4c44-bdd7-aea3d99f13b6">
@@ -47,7 +47,7 @@ Basic DNS resolution can be thought of as the information that may result from a
 Therefore, the use of the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) would be unnecessarily verbose for this case, since we do not need to capture any metadata about the record(s) returned. Instead, the capture of such basic DNS resolution can be accomplished through the use of the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), along with a simple relationship - specifically, the "Resolved_To" relationship from the [Object Relationship Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ObjectRelationshipVocab-1.1/).
 
 #### Example
-This XML example demonstrates how a basic DNS resolution for `mitre.org` would be captured and represented with the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), in conjunction with a simple relationship. Note that the time that this resolution was recorded is captured with the `Observable_Source/Time/Produced_Time` field.
+This XML example demonstrates how an observed instance of basic DNS resolution for `mitre.org` would be captured and represented with the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), in conjunction with a simple relationship. Note that the time that this resolution was recorded is captured with the `Observable_Source/Time/Produced_Time` field.
 
 ```xml
 
@@ -79,7 +79,7 @@ This XML example demonstrates how a basic DNS resolution for `mitre.org` would b
 Sometimes it can be necessary to capture DNS records outside the context of a DNS query. One of the most common such uses is for capturing DNS cache information stored on a local machine. Such DNS cache information can be natively represented using the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). 
 
 #### Example
-This XML example demonstrates how a DNS cache entry for `stix.readthedocs.org` would be captured and represented with the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). 
+This XML example demonstrates how an observed instance of a DNS cache entry for `stix.readthedocs.org` would be captured and represented with the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). 
 
 ```xml
 <cybox:Observable id="example:Observable-5863145c-8055-4b0f-9b09-e137f31fd357">
@@ -116,7 +116,7 @@ Since this pattern revolves around an explicit DNS query and implicitly associat
 
 ##### Example
 
-This XML example demonstrates how a pattern for attempted DNS resolution for `somedomain.com` would be represented using the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/).
+This XML example demonstrates how a pattern for attempted DNS resolution for `somedomain.com` would be represented using the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/). Note how the `condition` field is set on each of the allowable fields.
 
 ```xml
 <cybox:Observable id="example:Observable-98d7719b-5b95-4c52-b687-de6a00575246">
@@ -147,7 +147,7 @@ Patterns for the second scenario, that of domain name resolution to a specific a
 
 ##### Example - Generic Domain Name Resolution --> Address(-es)
 
-This XML example demonstrates how a pattern for generic DNS resolution for `baddomain.net` to `192.168.1.26` would be captured and represented with the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), in conjunction with a simple relationship.
+This XML example demonstrates how a pattern for generic DNS resolution for `baddomain.net` to `192.168.1.26` would be captured and represented with the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), in conjunction with a simple relationship. Note how the `condition` field is set on each of the allowable fields.
 
 ```xml
 <cybox:Observable id="example:Observable-7a675df3-0444-434b-8e60-839a192e13227">
@@ -169,7 +169,7 @@ This XML example demonstrates how a pattern for generic DNS resolution for `badd
 
 ##### Example - DNS Cache Domain Name Resolution --> Address(-es)
 
-This XML example demonstrates how a pattern for a DNS cache entry for `someotherdomain.com` that resolves to `192.168.0.2` would be captured and represented with the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). 
+This XML example demonstrates how a pattern for a DNS cache entry for `someotherdomain.com` that resolves to `192.168.0.2` would be captured and represented with the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). Note how the `condition` field is set on each of the allowable fields.
 
 ```xml
 <cybox:Observable id="example:Observable-02a5cf44-b324-41a5-b097-efa8d909e018">
@@ -181,7 +181,7 @@ This XML example demonstrates how a pattern for a DNS cache entry for `someother
             <URIObj:Value condition="Equals">someotherdomain.com</URIObj:Value>
           </DNSRecordObj:Domain_Name>
           <DNSRecordObj:IP_Address category="ipv4-addr">
-            <AddressObj:Address_Value condition="Equals">162.209.114.75</AddressObj:Address_Value>
+            <AddressObj:Address_Value condition="Equals">192.168.0.2</AddressObj:Address_Value>
           </DNSRecordObj:IP_Address>
          </DNSCacheObj:DNS_Entry>
        </DNSCacheObj:DNS_Cache_Entry>
