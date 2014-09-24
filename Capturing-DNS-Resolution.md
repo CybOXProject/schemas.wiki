@@ -38,7 +38,7 @@ This XML example demonstrates how a DNS Query for the `A` record of `mitre.org` 
 
 ### Capturing Basic DNS Resolution
 
-Basic DNS resolution can be thought of as an abstraction of a full DNS query, and as such typically involves:
+Basic DNS resolution can be thought of as the information that may result from a DNS query, but without necessarily knowing the specifics of the query itself or when it was performed. As such, it typically involves:
 
 * The domain name being resolved
 * The IP address(-es) to which the domain name resolves
@@ -110,7 +110,7 @@ There are a number of patterns related to DNS queries and records that one may w
 
 #### Attempted Domain Resolution
 
-One of the most common patterns around DNS revolves around the attempted resolution of a particular domain via DNS query. In such cases, one typically does not care about whether the resolution was successful or what address(-es) it resolved to; instead, the fact that the resolution was attempted at all is enough to trigger the pattern. 
+One of the most common patterns around DNS revolves around the attempted resolution of a particular domain via DNS query, which could be used to test for malware beaconing to a command and control (C2) domain, for instance. In such cases, one typically does not care about whether the resolution was successful or what address(-es) it resolved to; instead, the fact that the resolution was attempted at all is enough to trigger the pattern. 
 
 Since this pattern revolves around an explicit DNS query and implicitly associated network traffic, it makes the most sense to use [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), as it is designed to represent discrete queries in this fashion. As with the Full DNS Query use case, we'll want to capture the QName value that corresponds to the domain name being resolved; the difference in this case is that we'll want to set the "condition" attribute on the `URIObj:Value` field to denote that we're specifying a pattern. Unlike the Full DNS Query use case, we shouldn't populate any other fields, since we care only about the attempted resolution itself and not the associated record data.
 
@@ -131,3 +131,7 @@ This XML example demonstrates how a pattern for attempted DNS resolution for `so
   </cybox:Object>
 </cybox:Observable>
 ```
+
+#### Domain Resolution to Specific Address(-es)
+
+Another common pattern around DNS resolution involves 
