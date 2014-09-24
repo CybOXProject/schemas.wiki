@@ -2,7 +2,12 @@ CybOX supports a number of Objects and associated methods related to the capture
 
 ### Capturing Full DNS Queries
 
-A full DNS query typically entails requesting DNS record information about a particular domain name, and thus includes the type of DNS record requested, the date/time the query was performed, and the answer/authority resource records returned for the query, at a minimum. All of this information can be natively represented in the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), and therefore this Object should be used exclusively for this particular use case.
+A full DNS query typically entails requesting DNS record information about a particular domain name, and thus includes at a minimum: 
+* The type of DNS record requested (e.g., A, MX, etc.)
+* The date/time the query was performed
+* The answer/authority resource records returned for the query 
+
+All of this information (and more) can be natively represented using the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), and therefore this Object should be used exclusively for this particular use case.
 
 #### Example
 
@@ -33,7 +38,13 @@ This XML example demonstrates how a DNS Query for the `A` record of `mitre.org` 
 
 ### Capturing Basic DNS Resolution
 
-Basic DNS resolution can be thought of as an abstraction of a full DNS query, and as such typically involves only the domain name being resolved, the IP address(-es) to which it resolves, and the date/time that the resolution was recorded. Therefore, the use of the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) would be unnecessarily verbose for this case. Instead, the capture of such basic DNS resolution can be accomplished through the use of the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object(http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), along with a simple relationship - specifically, the "Resolved_To" relationship from the [Object Relationship Vocabulary(http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ObjectRelationshipVocab-1.1/).
+Basic DNS resolution can be thought of as an abstraction of a full DNS query, and as such typically involves:
+
+* The domain name being resolved
+* The IP address(-es) to which the domain name resolves
+* The date/time that the resolution was recorded
+
+Therefore, the use of the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) would be unnecessarily verbose for this case. Instead, the capture of such basic DNS resolution can be accomplished through the use of the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object(http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), along with a simple relationship - specifically, the "Resolved_To" relationship from the [Object Relationship Vocabulary(http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ObjectRelationshipVocab-1.1/).
 
 #### Example
 This XML example demonstrates how a basic DNS resolution for `mitre.org` would be captured and represented with the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object(http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), in conjunction with a simple relationship. Note that the time that this resolution was recorded is captured with the `Observable_Source/Time/Produced_Time` field.
