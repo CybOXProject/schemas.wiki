@@ -1,8 +1,8 @@
-CybOX supports a number of Objects and associated methods related to the capture of DNS resolution information. This write-up is intended to provide guidance on the appropriate use case for when each Object and/or method should be used.
+CybOX supports a number of Objects and associated methods related to the capture of domain name system (DNS) resolution information. This write-up is intended to provide guidance on the appropriate use case for when each Object and/or method should be used.
 
 ### Capturing Full DNS Queries
 
-A full DNS query typically entails requesting DNS record information about a particular domain name, and thus includes at a minimum: 
+A full DNS query typically entails sending a request to a DNS server to retrieve DNS record information about a particular domain name, and thus includes at a minimum: 
 * The type of DNS record requested (e.g., A, MX, etc.)
 * The date/time the query was performed
 * The answer/authority resource records returned for the query 
@@ -36,13 +36,13 @@ This XML example demonstrates how a DNS Query for the `A` record of `mitre.org` 
 </cybox:Observable>
 ```
 
-### Capturing Basic DNS Resolution
+### Capturing Basic DNS Resolution Information
 
 Basic DNS resolution can be thought of as the information that may result from a DNS query, but without necessarily knowing the specifics of the query itself or when it was performed. As such, it typically involves:
 
 * The domain name being resolved
 * The IP address(-es) to which the domain name resolves
-* The date/time that the resolution was recorded
+* The date/time that the resolution was recorded (but not necessarily when the corresponding DNS query was performed)
 
 Therefore, the use of the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) would be unnecessarily verbose for this case, since we do not need to capture any metadata about the record(s) returned. Instead, the capture of such basic DNS resolution can be accomplished through the use of the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), along with a simple relationship - specifically, the "Resolved_To" relationship from the [Object Relationship Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ObjectRelationshipVocab-1.1/).
 
@@ -134,4 +134,16 @@ This XML example demonstrates how a pattern for attempted DNS resolution for `so
 
 #### Domain Resolution to Specific Address(-es)
 
-Another common pattern around DNS resolution involves 
+Another common pattern relating to DNS resolution involves a particular domain name resolving to a specific address or set of addresses, which could be used to test whether a particular DNS cache has been poisoned, for instance. In such cases, one typically does not care about the particular DNS query that produced the domain/address mapping, but rather the existence of the mapping itself.
+
+Since domain name resolution to a specific address or set of addresses can be considered in a number of contexts, we'll refer to two different scenarios here:
+
+* Generic domain name resolution to a specific address or set of addresses
+* Domain name resolution to a specific address or set of addresses in a DNS cache
+
+Patterns for the first scenario, that of generic domain name resolution to a specific address or set of addresses, can be expressed through the use of the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), along with a simple relationship. This is almost identical to the Capturing Basic DNS Resolution use case, with the sole exception that we'll need to set the `condition` fields on the Domain and Address Objects in order to denote that we're specifying a pattern and not an instance.
+
+Patterns for the second scenario, that of domain name resolution to a specific address or set of addresses in a DNS cache, can be expressed through the use of the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). This is very similar to the Capturing DNS Cache Information use case, with the exception that we'll need to set the `condition` fields on the `URIObj:Value` field and `AddressObj:Address_Value` field in order to denote that we're specifying a pattern and not an instance. Populating the other fields, such as `TTL`, is optional depending on the particular use case and accordingly whether we care about detecting on these values as well as the domain name --> address resolution.
+
+
+
