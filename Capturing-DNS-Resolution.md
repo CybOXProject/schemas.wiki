@@ -1,4 +1,4 @@
-CybOX supports a number of Objects and associated methods of capturing DNS resolution information. This write-up is intended to provide guidance on the appropriate context for when each Object and/or method should be used.
+CybOX supports a number of Objects and associated methods related to the capture of DNS resolution information. This write-up is intended to provide guidance on the appropriate use case for when each Object and/or method should be used.
 
 ### Capturing Full DNS Queries
 
@@ -60,5 +60,35 @@ This XML example demonstrates how a basic DNS resolution for `mitre.org` would b
     </cybox:Related_Objects>
   </cybox:Object>
 </cybox:Observable>
+
+```
+
+### Capturing DNS Cache Information
+
+Sometimes it can be necessary to capture DNS records outside the context of a DNS query. One of the most common such uses is for capturing DNS cache information stored on a local machine. Such DNS cache information can be natively represented using the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). 
+
+#### Example
+This XML example demonstrates how a DNS cache entry for `stix.readthedocs.org` would be captured and represented with the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). 
+
+```xml
+    <cybox:Observable id="example:Observable-5863145c-8055-4b0f-9b09-e137f31fd357">
+        <cybox:Object id="example:Object-f8c22190-9dee-41fb-9207-ef638a93ecc5">
+            <cybox:Properties xsi:type="DNSCacheObj:DNSCacheObjectType">
+                <DNSCacheObj:DNS_Cache_Entry>
+                    <DNSCacheObj:DNS_Entry>
+                        <DNSRecordObj:Domain_Name type="Domain Name">
+                            <URIObj:Value>stix.readthedocs.org</URIObj:Value>
+                        </DNSRecordObj:Domain_Name>
+                        <DNSRecordObj:IP_Address category="ipv4-addr">
+                            <AddressObj:Address_Value>162.209.114.75</AddressObj:Address_Value>
+                        </DNSRecordObj:IP_Address>
+                        <DNSRecordObj:Record_Type>A</DNSRecordObj:Record_Type>
+                        <DNSRecordObj:Data_Length>4</DNSRecordObj:Data_Length>
+                    </DNSCacheObj:DNS_Entry>
+                    <DNSCacheObj:TTL>92</DNSCacheObj:TTL>
+                </DNSCacheObj:DNS_Cache_Entry>
+            </cybox:Properties>
+        </cybox:Object>
+    </cybox:Observable>
 
 ```
