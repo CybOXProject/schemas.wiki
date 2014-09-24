@@ -103,3 +103,31 @@ This XML example demonstrates how a DNS cache entry for `stix.readthedocs.org` w
 </cybox:Observable>
 
 ```
+
+### Capturing DNS-related Patterns
+
+There are a number of patterns related to DNS queries and records that one may wish to express. In this section, we'll cover two of the most common such patterns.
+
+#### Attempted Domain Resolution
+
+One of the most common patterns around DNS revolves around the attempted resolution of a particular domain via DNS query. In such cases, one typically does not care about whether the resolution was successful or what address(-es) it resolved to; instead, the fact that the resolution was attempted at all is enough to trigger the pattern. 
+
+Since this pattern revolves around an explicit DNS query and implicitly associated network traffic, it makes the most sense to use [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), as it is designed to represent discrete queries in this fashion. As with the Full DNS Query use case, we'll want to capture the QName value that corresponds to the domain name being resolved; the difference in this case is that we'll want to set the "condition" attribute on the `URIObj:Value` field to denote that we're specifying a pattern. Unlike the Full DNS Query use case, we shouldn't populate any other fields, since we care only about the attempted resolution itself and not the associated record data.
+
+##### Example
+
+This XML example demonstrates how a pattern for attempted DNS resolution for `somedomain.com` would be represented using the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/).
+
+```xml
+<cybox:Observable id="example:Observable-98d7719b-5b95-4c52-b687-de6a00575246">
+  <cybox:Object id="example:Object-e671ce52-e41b-4892-b1df-c5846252186d">
+    <cybox:Properties xsi:type="DNSQueryObj:DNSQueryObjectType">
+      <DNSQueryObj:Question>
+        <DNSQueryObj:QName type="Domain Name">
+          <URIObj:Value condition="Equals">somedomain.com</URIObj:Value>
+        </DNSQueryObj:QName>
+      </DNSQueryObj:Question>
+    </cybox:Properties>
+  </cybox:Object>
+</cybox:Observable>
+```
