@@ -1,0 +1,34 @@
+CybOX supports a number of Objects and associated methods of capturing DNS resolution information. This write-up is intended to provide guidance on the appropriate context for when each Object and/or method should be used.
+
+### Capturing Full DNS Queries
+
+A full DNS query typically entails having information on the particular domain name being resolved, the type of DNS record requested, and the answer/authority resource records returned for the query, at a minimum. All of this information can be natively represented in the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), and therefore this Object should be used exclusively for this particular use case.
+
+#### Example
+
+This XML example demonstrates how a DNS Query for the `A` record of `mitre.org` would be captured and represented with the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/).
+
+`    
+<cybox:Observable id="example:Observable-0b9af310-0d5a-4c44-bdd7-aea3d99f13b6">
+        <cybox:Object id="example:Object-15be6630-b2df-4bf9-8750-3f45ca9e19cf">
+            <cybox:Properties xsi:type="DNSQueryObj:DNSQueryObjectType">
+                <DNSQueryObj:Question>
+                    <DNSQueryObj:QName type="Domain Name">
+                        <URIObj:Value>mitre.org</URIObj:Value>
+                    </DNSQueryObj:QName>
+                    <DNSQueryObj:QType>A</DNSQueryObj:QType>
+                </DNSQueryObj:Question>
+                <DNSQueryObj:Answer_Resource_Records>
+                    <DNSQueryObj:Resource_Record>
+                        <DNSRecordObj:IP_Address category="ipv4-addr">
+                            <AddressObj:Address_Value>107.21.104.61</AddressObj:Address_Value>
+                        </DNSRecordObj:IP_Address>
+                    </DNSQueryObj:Resource_Record>
+                </DNSQueryObj:Answer_Resource_Records>
+                <DNSQueryObj:Date_Ran>2014-09-24T09:00:00Z</DNSQueryObj:Date_Ran>
+            </cybox:Properties>
+        </cybox:Object>
+    </cybox:Observable>
+`
+
+### Capturing Basic DNS Resolution
