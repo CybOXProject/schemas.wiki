@@ -145,5 +145,26 @@ Patterns for the first scenario, that of generic domain name resolution to a spe
 
 Patterns for the second scenario, that of domain name resolution to a specific address or set of addresses in a DNS cache, can be expressed through the use of the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). This is very similar to the Capturing DNS Cache Information use case, with the exception that we'll need to set the `condition` fields on the `URIObj:Value` field and `AddressObj:Address_Value` field in order to denote that we're specifying a pattern and not an instance. Populating the other fields, such as `TTL`, is optional depending on the particular use case and accordingly whether we care about detecting on these values as well as the domain name --> address resolution.
 
+##### Example - Generic Domain Name Resolution --> Address(-es)
 
+This XML example demonstrates how a pattern for generic DNS resolution for `baddomain.net` to `192.168.1.26` would be captured and represented with the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), in conjunction with a simple relationship.
 
+```xml
+<cybox:Observable id="example:Observable-7a675df3-0444-434b-8e60-839a192e13227">
+  <cybox:Object id="example:Object-77e07cdf-74a1-45cb-bfeb-c09b88ed96ad">
+    <cybox:Properties xsi:type="DomainNameObj:DomainNameObjectType" type="TLD">
+      <DomainNameObj:Value condition="Equals">baddomain.net</DomainNameObj:Value>
+    </cybox:Properties>
+    <cybox:Related_Objects>
+      <cybox:Related_Object>
+        <cybox:Properties xsi:type="AddressObj:AddressObjectType" category="ipv4-addr">
+          <AddressObj:Address_Value condition="Equals">192.168.1.26</AddressObj:Address_Value>
+        </cybox:Properties>
+        <cybox:Relationship xsi:type="cyboxVocabs:ObjectRelationshipVocab-1.1">Resolved_To</cybox:Relationship>
+       </cybox:Related_Object>
+     </cybox:Related_Objects>
+   </cybox:Object>
+</cybox:Observable>
+```
+
+##### Example - DNS Cache Domain Name Resolution --> Address(-es)
