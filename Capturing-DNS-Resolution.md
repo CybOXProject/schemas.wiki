@@ -40,25 +40,25 @@ This XML example demonstrates how a basic DNS resolution for `mitre.org` would b
 
 ```xml
 
-    <cybox:Observable id="example:Observable-f95dd1a3-8c7c-4c46-ba8e-74a6cb4ca217">
-        <cybox:Observable_Source>
-            <cyboxCommon:Time>
-                <cyboxCommon:Produced_Time>2014-09-24T09:00:00Z</cyboxCommon:Produced_Time>
-            </cyboxCommon:Time>
-        </cybox:Observable_Source>
-        <cybox:Object id="example:Object-7846639e-f23c-4f22-accf-39b44ab610d1">
-            <cybox:Properties xsi:type="DomainNameObj:DomainNameObjectType" type="TLD">
-                <DomainNameObj:Value>mitre.org</DomainNameObj:Value>
-            </cybox:Properties>
-            <cybox:Related_Objects>
-                <cybox:Related_Object>
-                    <cybox:Properties xsi:type="AddressObj:AddressObjectType" category="ipv4-addr">
-                        <AddressObj:Address_Value>107.21.104.61</AddressObj:Address_Value>
-                    </cybox:Properties>
-                    <cybox:Relationship xsi:type="cyboxVocabs:ObjectRelationshipVocab-1.1">Resolved_To</cybox:Relationship>
-                </cybox:Related_Object>
-            </cybox:Related_Objects>
-        </cybox:Object>
-    </cybox:Observable>
+<cybox:Observable id="example:Observable-f95dd1a3-8c7c-4c46-ba8e-74a6cb4ca217">
+  <cybox:Observable_Source>
+    <cyboxCommon:Time>
+      <cyboxCommon:Produced_Time>2014-09-24T09:00:00Z</cyboxCommon:Produced_Time>
+    </cyboxCommon:Time>
+  </cybox:Observable_Source>
+  <cybox:Object id="example:Object-7846639e-f23c-4f22-accf-39b44ab610d1">
+    <cybox:Properties xsi:type="DomainNameObj:DomainNameObjectType" type="TLD">
+      <DomainNameObj:Value>mitre.org</DomainNameObj:Value>
+    </cybox:Properties>
+    <cybox:Related_Objects>
+      <cybox:Related_Object>
+        <cybox:Properties xsi:type="AddressObj:AddressObjectType" category="ipv4-addr">
+          <AddressObj:Address_Value>107.21.104.61</AddressObj:Address_Value>
+        </cybox:Properties>
+        <cybox:Relationship xsi:type="cyboxVocabs:ObjectRelationshipVocab-1.1">Resolved_To</cybox:Relationship>
+      </cybox:Related_Object>
+    </cybox:Related_Objects>
+  </cybox:Object>
+</cybox:Observable>
 
 ```
