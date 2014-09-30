@@ -5,9 +5,22 @@ CybOX supports a number of Objects and associated methods related to the capture
 Resource records are the basic data elements of the domain name system (DNS), and are used to store the types of information that can be retrieved via a DNS query. Such records capture data about the name and type of record, as well as the specific information contained in the record. Capturing and sharing information about DNS resource records without any additional context can be accomplished through the use of the [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/), which includes the structure for natively representing any DNS resource record. 
 
 #### Example
-This XML example demonstrates how an observed instance of an `A` record (which contains a 32-bit IPv4 address) for `fictionaldomain.net' would be captured and represented with the [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/).
+This XML example demonstrates how an observed instance of an `A` record (which contains a 32-bit IPv4 address) for `fictionaldomain.net` that points to `192.168.1.42` would be captured and represented with the [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/).
 
 ```xml
+<cybox:Observable id="example:Observable-6775a719-bd39-4fe4-9ec8-cc9645b07eb6">
+  <cybox:Object id="example:Object-449c075f-aa8d-4e63-bca0-30a2a78f3ff9">
+    <cybox:Properties xsi:type="DNSRecordObj:DNSRecordObjectType">
+      <DNSRecordObj:Domain_Name type="Domain Name">
+        <URIObject:Value>fictionaldomain.net</URIObject:Value>
+      </DNSRecordObj:Domain_Name>
+      <DNSRecordObj:IP_Address category="ipv4-addr">
+        <AddressObj:Address_Value>192.168.1.42</AddressObj:Address_Value>
+      </DNSRecordObj:IP_Address>
+      <DNSRecordObj:Entry_Type>A</DNSRecordObj:Entry_Type>
+    </cybox:Properties>
+  </cybox:Object>
+</cybox:Observable>
 ```
 
 ### Capturing Full DNS Queries
