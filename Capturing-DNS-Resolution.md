@@ -25,8 +25,8 @@ This XML example demonstrates how an observed instance of an `A` record (which c
 
 ### Capturing DNS Queries
 
-There are two different contexts that pertain to the capture of data around DNS Queries:
-* The capture of the information that can be conveyed in a DNS query message.
+There are two different contexts that pertain to the capture of data relating to DNS Queries:
+* The capture of the information that can be expressed in a DNS query message.
 * The capture of the activity that revolves around performing a DNS query, including the sending of the DNS query message and returned DNS record(s). 
 
 #### Capturing DNS Query Messages
@@ -35,7 +35,22 @@ DNS Query messages contain the structure that defines the particular domain name
 
 ##### Example
 
+This XML example demonstrates how an observed instance of a DNS Query message for the `AAAA` record of `asdfginc.org` would be captured and represented with the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/). 
 
+```xml
+<cybox:Observable id="example:Observable-76ebfe01-e83e-44fe-b387-64a68bb7a494">
+  <cybox:Object id="example:Object-d8faea51-a541-4b4c-bac4-b2dd3a3fc419">
+    <cybox:Properties xsi:type="DNSQueryObj:DNSQueryObjectType">
+      <DNSQueryObj:Question>
+        <DNSQueryObj:QName>
+          <URIObject:Value>asdfginc.net</URIObject:Value>
+        </DNSQueryObj:QName>
+        <DNSQueryObj:QType>AAAA</DNSQueryObj:QType>
+      </DNSQueryObj:Question>
+    </cybox:Properties>
+  </cybox:Object>
+</cybox:Observable>
+```
 
 #### Capturing DNS Query Activity
 
@@ -52,7 +67,7 @@ Accordingly, for capturing the information on the DNS query and returned resourc
 
 ##### Example
 
-This XML example demonstrates how an observed instance of a DNS Query for the `A` record of `mitre.org` would be captured and represented with an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) that incorporates a [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) (representing the DNS query) and [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/) (representing the returned DNS resource record). There are a few things worth noting here:
+This XML example demonstrates how an observed instance of the activity around a DNS Query for the `A` record of `mitre.org` would be captured and represented with an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) that incorporates a [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) (representing the DNS query) and [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/) (representing the returned DNS resource record). There are a few things worth noting here:
 * The [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) is captured as part of an [Event](http://stixproject.github.io/data-model/1.1.1/cybox/EventType/), specifically in its `Actions` field. The [Event](http://stixproject.github.io/data-model/1.1.1/cybox/EventType/) entity is the higher-level structure in CybOX that is used for capturing observables that are dynamic in nature.
 * The `Date_Ran` field in the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) is used to capture the date/time that the DNS query was performed.
 
