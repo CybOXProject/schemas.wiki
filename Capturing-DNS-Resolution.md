@@ -40,7 +40,37 @@ Accordingly, for capturing the information on the DNS query and returned resourc
 
 This XML example demonstrates how an observed instance of a DNS Query for the `A` record of `mitre.org` would be captured and represented with an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) that incorporates a [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) (representing the DNS query) and [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/) (representing the returned DNS resource record). Note that the `Date_Ran` field in the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) is used to capture the date/time that the DNS query was performed.
 
-```xml    
+```xml
+<cybox:Observable id="example:Observable-e7a976ab-1e05-4d13-9b3c-387816441f7f">
+  <cybox:Event>
+    <cybox:Actions>
+      <cybox:Action id="example:Action-b17269f3-6e20-49d4-bfe1-c7e1ce48c0ac">
+        <cybox:Name xsi:type="cyboxVocabs:ActionNameVocab-1.1">Send DNS Query</cybox:Name>
+        <cybox:Associated_Objects>
+          <cybox:Associated_Object>
+            <cybox:Properties xsi:type="DNSQueryObj:DNSQueryObjectType">
+              <DNSQueryObj:Question>
+                <DNSQueryObj:QName>
+                  <URIObject:Value>mitre.org</URIObject:Value>
+                </DNSQueryObj:QName>
+                <DNSQueryObj:QType>A</DNSQueryObj:QType>
+              </DNSQueryObj:Question>
+            </cybox:Properties>
+            <cybox:Association_Type xsi:type="cyboxVocabs:ActionObjectAssociationTypeVocab-1.0">Utilized</cybox:Association_Type>
+          </cybox:Associated_Object>
+          <cybox:Associated_Object>
+            <cybox:Properties xsi:type="DNSRecordObj:DNSRecordObjectType">
+              <DNSRecordObj:IP_Address category="ipv4-addr">
+                <AddressObj:Address_Value>107.21.104.61</AddressObj:Address_Value>
+              </DNSRecordObj:IP_Address>
+            </cybox:Properties>
+            <cybox:Association_Type xsi:type="cyboxVocabs:ActionObjectAssociationTypeVocab-1.0">Returned</cybox:Association_Type>
+          </cybox:Associated_Object>
+        </cybox:Associated_Objects>
+      </cybox:Action>
+    </cybox:Actions>
+  </cybox:Event>
+</cybox:Observable>    
 ```
 
 ### Capturing Basic DNS Resolution Information
