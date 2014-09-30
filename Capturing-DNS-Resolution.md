@@ -24,20 +24,23 @@ This XML example demonstrates how an observed instance of an `A` record (which c
 ```
 
 ### Capturing DNS Queries
-The capture of information around DNS Queries can often be considered in two different contexts:
-* Capturing DNS Query information
-* Capturing DNS Query activity
 
-We'll cover both cases in the following sections.
+There are two different contexts that pertain to the capture of data around DNS Queries:
+* The capture of the information that can be conveyed in a DNS query message.
+* The capture of the activity that revolves around performing a DNS query, including the sending of the DNS query message and returned DNS record(s). 
 
-#### Capturing DNS Query Information
+#### Capturing DNS Query Messages
+
+DNS Query messages contain the structure that defines the particular domain name that is being queried, along with additional data such as the type of DNS record that is being requested. The content of such messages can be natively captured through the use of the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/). 
 
 ##### Example
+
+
 
 #### Capturing DNS Query Activity
 
 The activity around a DNS Query involves sending a request to a DNS server to retrieve a DNS record regarding a particular domain name, and thus can be thought of as a dynamic entity with two discrete components: 
-* The query component that contains the domain name and type of DNS record requested (e.g., A, MX, etc.)
+* The query message component that contains the domain name and type of DNS record requested (e.g., A, MX, etc.)
 * The response component that contains the requested DNS record information
 
 Therefore, as a dynamic entity, the activity around a DNS query can best be represented in CybOX through the use of an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/). In order to describe the nature of the action in a standard fashion, the [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) instance should set its `Name` field to a value of `Send DNS Query`, from the corresponding [Action Name Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ActionNameVocab-1.1/). 
