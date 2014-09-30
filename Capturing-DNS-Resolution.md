@@ -25,7 +25,7 @@ This XML example demonstrates how an observed instance of an `A` record (which c
 
 ### Capturing DNS Queries and Responses
 
-A DNS query typically entails sending a request to a DNS server to retrieve a DNS record regarding a particular domain name, and thus can be thought of as part of an _event_ with two discrete components: 
+A DNS query typically entails sending a request to a DNS server to retrieve a DNS record regarding a particular domain name, and thus can be thought of as a dynamic entity with two discrete components: 
 * The query component that contains the domain name and type of DNS record requested (e.g., A, MX, etc.)
 * The response component that contains the requested DNS record information
 
@@ -39,7 +39,7 @@ Accordingly, for capturing the information on the DNS query and returned resourc
 #### Example
 
 This XML example demonstrates how an observed instance of a DNS Query for the `A` record of `mitre.org` would be captured and represented with an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) that incorporates a [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) (representing the DNS query) and [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/) (representing the returned DNS resource record). There are a few things worth noting here:
-* The [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) is captured as part of an [Event](http://stixproject.github.io/data-model/1.1.1/cybox/EventType/), specifically in its `Actions` field. 
+* The [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) is captured as part of an [Event](http://stixproject.github.io/data-model/1.1.1/cybox/EventType/), specifically in its `Actions` field. The [Event](http://stixproject.github.io/data-model/1.1.1/cybox/EventType/) entity is the higher-level structure in CybOX that is used for capturing observables that are dynamic in nature.
 * The `Date_Ran` field in the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) is used to capture the date/time that the DNS query was performed.
 
 ```xml
