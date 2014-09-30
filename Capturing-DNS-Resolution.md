@@ -178,11 +178,11 @@ Another common pattern relating to DNS resolution involves DNS records that may 
 Since domain name resolution to a specific address or set of addresses can be considered in a number of contexts, we'll refer to two different scenarios here:
 
 * Generic domain name resolution to a specific address or set of addresses
-* Domain name resolution to a specific address or set of addresses in a DNS cache
+* DNS records that indicate a domain resolving to a specific address or set of addresses as part of a DNS cache
 
 Patterns for the first scenario, that of generic domain name resolution to a specific address or set of addresses, can be expressed through the use of the [Domain Name Object](http://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and [Address Object](http://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), along with a simple relationship. This is almost identical to the Capturing Basic DNS Resolution use case, with the sole exception that we'll need to set the `condition` fields on the Domain and Address Objects in order to denote that we're specifying a pattern and not an instance.
 
-Patterns for the second scenario, that of domain name resolution to a specific address or set of addresses in a DNS cache, can be expressed through the use of the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). This is very similar to the Capturing DNS Cache Information use case, with the exception that we'll need to set the `condition` fields on the `URIObj:Value` field and `AddressObj:Address_Value` field in order to denote that we're specifying a pattern and not an instance. Populating the other fields, such as `TTL`, is optional depending on the particular use case and accordingly whether we care about detecting on these values as well as the domain name --> address resolution.
+Patterns for the second scenario, that DNS records that indicate domain name resolution to a specific address or set of addresses in a DNS cache, can be expressed through the use of the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). This is very similar to the Capturing DNS Cache Information use case, with the exception that we'll need to set the `condition` fields on the `URIObj:Value` field and `AddressObj:Address_Value` field in order to denote that we're specifying a pattern and not an instance. Populating the other fields, such as `TTL`, is optional depending on the particular use case and accordingly whether we care about detecting on these values as well as the domain name --> address resolution.
 
 ##### Example - Generic Domain Name Resolution --> Address(-es)
 
