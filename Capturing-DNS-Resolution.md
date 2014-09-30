@@ -57,6 +57,7 @@ This XML example demonstrates how an observed instance of a DNS Query for the `A
                 </DNSQueryObj:QName>
                 <DNSQueryObj:QType>A</DNSQueryObj:QType>
               </DNSQueryObj:Question>
+              <DNSQueryObj:Date_Ran>2014-09-24T09:00:00Z</DNSQueryObj:Date_Ran>
             </cybox:Properties>
             <cybox:Association_Type xsi:type="cyboxVocabs:ActionObjectAssociationTypeVocab-1.0">Utilized</cybox:Association_Type>
           </cybox:Associated_Object>
