@@ -23,20 +23,31 @@ This XML example demonstrates how an observed instance of an `A` record (which c
 </cybox:Observable>
 ```
 
-### Capturing DNS Queries and Responses
+### Capturing DNS Queries
+The capture of information around DNS Queries can often be considered in two different contexts:
+* Capturing DNS Query information
+* Capturing DNS Query activity
 
-A DNS query typically entails sending a request to a DNS server to retrieve a DNS record regarding a particular domain name, and thus can be thought of as a dynamic entity with two discrete components: 
+We'll cover both cases in the following sections.
+
+#### Capturing DNS Query Information
+
+##### Example
+
+#### Capturing DNS Query Activity
+
+The activity around a DNS Query involves sending a request to a DNS server to retrieve a DNS record regarding a particular domain name, and thus can be thought of as a dynamic entity with two discrete components: 
 * The query component that contains the domain name and type of DNS record requested (e.g., A, MX, etc.)
 * The response component that contains the requested DNS record information
 
-Therefore, as a dynamic entity, a DNS query can best be represented in CybOX through the use of an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/). In order to describe the nature of the action in a standard fashion, the [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) instance should set its `Name` field to a value of `Send DNS Query`, from the corresponding [Action Name Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ActionNameVocab-1.1/). 
+Therefore, as a dynamic entity, the activity around a DNS query can best be represented in CybOX through the use of an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/). In order to describe the nature of the action in a standard fashion, the [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) instance should set its `Name` field to a value of `Send DNS Query`, from the corresponding [Action Name Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ActionNameVocab-1.1/). 
 
 Accordingly, for capturing the information on the DNS query and returned resource record, the [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) should embed two distinct [Associated Objects](http://stixproject.github.io/data-model/1.1.1/cybox/AssociatedObjectType/) in its `Associated_Objects` field:
 
 * An [Associated Object](http://stixproject.github.io/data-model/1.1.1/cybox/AssociatedObjectType/) that includes an instance of a [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), for capturing the details of the query itself, including the queried domain name and type of DNS record requested. The `Association_Type` field for this Object should be set to a value of `Utilized` from the [Action->Object Association Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ActionObjectAssociationTypeVocab-1.0/), indicating that it is used and therefore sent in the action.
 * An [Associated Object](http://stixproject.github.io/data-model/1.1.1/cybox/AssociatedObjectType/) that includes an instance of a [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/), for capturing the details of the DNS record returned for the DNS query. The `Association_Type` field for this Object should be set to a value of `Returned` from the [Action->Object Association Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ActionObjectAssociationTypeVocab-1.0/), indicating that it was returned as part of the action.
 
-#### Example
+##### Example
 
 This XML example demonstrates how an observed instance of a DNS Query for the `A` record of `mitre.org` would be captured and represented with an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) that incorporates a [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) (representing the DNS query) and [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/) (representing the returned DNS resource record). There are a few things worth noting here:
 * The [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) is captured as part of an [Event](http://stixproject.github.io/data-model/1.1.1/cybox/EventType/), specifically in its `Actions` field. The [Event](http://stixproject.github.io/data-model/1.1.1/cybox/EventType/) entity is the higher-level structure in CybOX that is used for capturing observables that are dynamic in nature.
