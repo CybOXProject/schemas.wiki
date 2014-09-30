@@ -25,12 +25,14 @@ This XML example demonstrates how an observed instance of an `A` record (which c
 
 ### Capturing DNS Queries
 
-A DNS query typically entails sending a request to a DNS server to retrieve a DNS record regarding a particular domain name, and thus usually includes: 
-* The type of DNS record requested (e.g., A, MX, etc.)
-* The date/time the query was performed
-* The answer/authority resource records returned for the query 
+A DNS query typically entails sending a request to a DNS server to retrieve a DNS record regarding a particular domain name, and thus can be thought of as an _action_ with two discrete components: 
+* The query component that contains the domain name and type of DNS record requested (e.g., A, MX, etc.)
+* The response component that contains the requested DNS record information
 
-All of this information (and more) can be natively represented using the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), and therefore this Object should be used exclusively for this particular use case.
+Therefore, as a dynamic entity, a DNS query can best be represented in CybOX through the use of an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) entity. In order to describe the nature of the action in a standard fashion, the [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) instance should set its `Name` field to a value of `Send DNS Query`, from the corresponding [Action Name Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ActionNameVocab-1.1/). Accordingly, for capturing the information on the DNS query and returned resource record, the Action should embed two distinct [Associated Objects](http://stixproject.github.io/data-model/1.1.1/cybox/AssociatedObjectType/) in its `Associated_Objects` field:
+
+* An Object that represents an instance of a [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), for capturing the details of the query itself, including the queried domain name and type of DNS record requested. The `Association_Type` field for this Object should be set to a value of `Utilized` from the [Action->Object Association Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ActionObjectAssociationTypeVocab-1.0/), indicating that it is used and therefore sent in the action.
+* An Object that represents an instance of a [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/), for capturing the details of the DNS record returned for the DNS query. The `Association_Type` field for this Object should be set to a value of `Returned` from the [Action->Object Association Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ActionObjectAssociationTypeVocab-1.0/), indicating that it was returned as part of the action.
 
 #### Example
 
