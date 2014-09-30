@@ -25,11 +25,11 @@ This XML example demonstrates how an observed instance of an `A` record (which c
 
 ### Capturing DNS Queries
 
-A DNS query typically entails sending a request to a DNS server to retrieve a DNS record regarding a particular domain name, and thus can be thought of as an _action_ with two discrete components: 
+A DNS query typically entails sending a request to a DNS server to retrieve a DNS record regarding a particular domain name, and thus can be thought of as part of an _event_ with two discrete components: 
 * The query component that contains the domain name and type of DNS record requested (e.g., A, MX, etc.)
 * The response component that contains the requested DNS record information
 
-Therefore, as a dynamic entity, a DNS query can best be represented in CybOX through the use of an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/). In order to describe the nature of the action in a standard fashion, the [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) instance should set its `Name` field to a value of `Send DNS Query`, from the corresponding [Action Name Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ActionNameVocab-1.1/). 
+Therefore, as an event-based entity, a DNS query can best be represented in CybOX through the use of an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/). In order to describe the nature of the action in a standard fashion, the [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) instance should set its `Name` field to a value of `Send DNS Query`, from the corresponding [Action Name Vocabulary](http://stixproject.github.io/data-model/1.1.1/cyboxVocabs/ActionNameVocab-1.1/). 
 
 Accordingly, for capturing the information on the DNS query and returned resource record, the Action should embed two distinct [Associated Objects](http://stixproject.github.io/data-model/1.1.1/cybox/AssociatedObjectType/) in its `Associated_Objects` field:
 
@@ -38,29 +38,9 @@ Accordingly, for capturing the information on the DNS query and returned resourc
 
 #### Example
 
-This XML example demonstrates how an observed instance of a DNS Query for the `A` record of `mitre.org` would be captured and represented with the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/). Note that the `Date_Ran` field is used to capture the date/time that the DNS query was performed.
+This XML example demonstrates how an observed instance of a DNS Query for the `A` record of `mitre.org` would be captured and represented with an [Action](http://stixproject.github.io/data-model/1.1.1/cybox/ActionType/) that incorporates a [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) (representing the DNS query) and [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/) (representing the returned DNS resource record). Note that the `Date_Ran` field in the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/) is used to capture the date/time that the DNS query was performed.
 
 ```xml    
-<cybox:Observable id="example:Observable-0b9af310-0d5a-4c44-bdd7-aea3d99f13b6">
-  <cybox:Object id="example:Object-15be6630-b2df-4bf9-8750-3f45ca9e19cf">
-    <cybox:Properties xsi:type="DNSQueryObj:DNSQueryObjectType">
-      <DNSQueryObj:Question>
-        <DNSQueryObj:QName type="Domain Name">
-          <URIObj:Value>mitre.org</URIObj:Value>
-        </DNSQueryObj:QName>
-        <DNSQueryObj:QType>A</DNSQueryObj:QType>
-      </DNSQueryObj:Question>
-      <DNSQueryObj:Answer_Resource_Records>
-        <DNSQueryObj:Resource_Record>
-          <DNSRecordObj:IP_Address category="ipv4-addr">
-            <AddressObj:Address_Value>107.21.104.61</AddressObj:Address_Value>
-          </DNSRecordObj:IP_Address>
-        </DNSQueryObj:Resource_Record>
-      </DNSQueryObj:Answer_Resource_Records>
-      <DNSQueryObj:Date_Ran>2014-09-24T09:00:00Z</DNSQueryObj:Date_Ran>
-    </cybox:Properties>
-  </cybox:Object>
-</cybox:Observable>
 ```
 
 ### Capturing Basic DNS Resolution Information
