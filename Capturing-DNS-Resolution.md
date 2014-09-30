@@ -93,7 +93,7 @@ This XML example demonstrates how an observed instance of basic DNS resolution f
 <cybox:Observable id="example:Observable-f95dd1a3-8c7c-4c46-ba8e-74a6cb4ca217">
   <cybox:Observable_Source>
     <cyboxCommon:Time>
-      <cyboxCommon:Start_Time>2014-09-24T09:00:00Z</cyboxCommon:Produced_Time>
+      <cyboxCommon:Start_Time>2014-09-24T09:00:00Z</cyboxCommon:Start_Time>
     </cyboxCommon:Time>
   </cybox:Observable_Source>
   <cybox:Object id="example:Object-7846639e-f23c-4f22-accf-39b44ab610d1">
