@@ -1,5 +1,15 @@
 CybOX supports a number of Objects and associated methods related to the capture of domain name system (DNS) resolution information. This write-up is intended to provide guidance on the appropriate use case for when each Object and/or method should be used.
 
+### Capturing DNS Resource Records
+
+Resource records are the basic data elements of the domain name system (DNS), and are used to store the types of information that can be retrieved via a DNS query. Such records capture data about the name and type of record, as well as the specific information contained in the record. Capturing and sharing information about DNS resource records without any additional context can be accomplished through the use of the [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/), which includes the structure for natively representing any DNS resource record. 
+
+#### Example
+This XML example demonstrates how an observed instance of an `A` record (which contains a 32-bit IPv4 address) for `fictionaldomain.net' would be captured and represented with the [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/).
+
+```xml
+```
+
 ### Capturing Full DNS Queries
 
 A full DNS query typically entails sending a request to a DNS server to retrieve DNS record information about a particular domain name, and thus includes at a minimum: 
