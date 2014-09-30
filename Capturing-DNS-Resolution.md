@@ -115,7 +115,7 @@ This XML example demonstrates how an observed instance of basic DNS resolution f
 
 ### Capturing DNS Cache Information
 
-Sometimes it can be necessary to capture DNS records outside the context of a DNS query. One of the most common such uses is for capturing DNS cache information stored on a local machine. Such DNS cache information can be natively represented using the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). 
+Sometimes it can be necessary to capture DNS records outside the context of a DNS query. One of the most common such uses is for capturing DNS cache information stored on a local machine. Such DNS cache information can be natively represented using the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/), which makes use of the [DNS Record Object](http://stixproject.github.io/data-model/1.1.1/DNSRecordObj/DNSRecordObjectType/) for representing the DNS record(s) stored in the cache. 
 
 #### Example
 This XML example demonstrates how an observed instance of a DNS cache entry for `stix.readthedocs.org` would be captured and represented with the [DNS Cache Object](http://stixproject.github.io/data-model/1.1.1/DNSCacheObj/DNSCacheObjectType/). 
@@ -151,7 +151,7 @@ There are a number of patterns related to DNS queries and records that one may w
 
 One of the most common patterns around DNS revolves around the attempted resolution of a particular domain via DNS query, which could be used to test for malware beaconing to a command and control (C2) domain, for instance. In such cases, one typically does not care about whether the resolution was successful or what address(-es) it resolved to; instead, the fact that the resolution was attempted at all is enough to trigger the pattern. 
 
-Since this pattern revolves around an explicit DNS query and implicitly associated network traffic, it makes the most sense to use [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), as it is designed to represent discrete queries in this fashion. As with the Full DNS Query use case, we'll want to capture the QName value that corresponds to the domain name being resolved; the difference in this case is that we'll want to set the "condition" attribute on the `URIObj:Value` field to denote that we're specifying a pattern. Unlike the Full DNS Query use case, we shouldn't populate any other fields, since we care only about the attempted resolution itself and not the associated record data.
+Since this pattern revolves around an explicit DNS query and implicitly associated network traffic, it makes the most sense to use the [DNS Query Object](http://stixproject.github.io/data-model/1.1.1/DNSQueryObj/DNSQueryObjectType/), as it is designed to represent discrete queries in this fashion. As with the Full DNS Query use case, we'll want to capture the QName value that corresponds to the domain name being resolved; the difference in this case is that we'll want to set the "condition" attribute on the `URIObj:Value` field to denote that we're specifying a pattern. Unlike the DNS Query use case, we shouldn't populate any other fields, since we care only about the attempted resolution itself and not the associated record data.
 
 ##### Example
 
@@ -173,7 +173,7 @@ This XML example demonstrates how a pattern for attempted DNS resolution for `so
 
 #### Domain Resolution to Specific Address(-es)
 
-Another common pattern relating to DNS resolution involves a particular domain name resolving to a specific address or set of addresses, which could be used to test whether a particular DNS cache has been poisoned, for instance. In such cases, one typically does not care about the particular DNS query that produced the domain/address mapping, but rather the existence of the mapping itself.
+Another common pattern relating to DNS resolution involves DNS records that may indicate a particular domain name resolving to a specific address or set of addresses, which could be used to test whether a particular DNS cache has been poisoned, for instance. In such cases, one typically does not care about the particular DNS query that produced the domain/address mapping, but rather the existence of the DNS record and/or domain->IP address mapping itself.
 
 Since domain name resolution to a specific address or set of addresses can be considered in a number of contexts, we'll refer to two different scenarios here:
 
