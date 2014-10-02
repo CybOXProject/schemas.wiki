@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The release of CybOX 2.1 included the addition of two new objects, the [`Domain Name` object](https://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and the [`Hostname` object](https://stixproject.github.io/data-model/1.1.1/HostnameObj/HostnameObjectType/).  Although the terms "domain name" and "hostname" are often used interchangeably, the terms have precise (and distinct) meanings in some contexts, and neither term completely encompasses the other. This document hopes to clarify the intent of these two objects and provide a set of suggested practices for their use. 
+The release of CybOX 2.1 included the addition of two new objects: the [`Domain Name` object](https://stixproject.github.io/data-model/1.1.1/DomainNameObj/DomainNameObjectType/) and the [`Hostname` object](https://stixproject.github.io/data-model/1.1.1/HostnameObj/HostnameObjectType/).  Although the terms "domain name" and "hostname" are often used interchangeably, the terms have precise (and distinct) meanings in some contexts, and neither term completely encompasses the other. This document hopes to clarify the intent of these two objects and provide a set of suggested practices for their use. 
 
 
 ## Background
