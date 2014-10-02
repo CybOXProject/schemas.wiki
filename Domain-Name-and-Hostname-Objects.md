@@ -108,7 +108,7 @@ In general, the `Hostname` object should be used in "concrete" cases when you kn
     </cybox:Object>
     ```
 
-1. The `is_domain_name` attribute on the `Hostname` object can be used when it is important to indicate whether or not the provided hostname is query-able via DNS. However, if you aren't sure whether aname actually corresponds to a host, don't use the `Hostname` object with this attribute set to `true`
+1. The `is_domain_name` attribute on the `Hostname` object can be used when it is important to indicate whether or not the provided hostname is query-able via DNS. However, if you aren't sure whether a name actually corresponds to a host, don't use the `Hostname` object with this attribute set to `true`
 
 1. For the specific use case of "malicious domain watchlist", the `Domain Name` object should be used. 
 
