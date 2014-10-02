@@ -77,7 +77,7 @@ In general, the `Hostname` object should be used in "concrete" cases when you kn
     </DNSRecordObj:DNS_Record>
     ```
 
-1. If you don't want to capture the entire DNS record, you can also use a `Domain Name` object, along with one or more related [`Address` object](https://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/)s, using the `Resolved_To` relationship.
+1. If you don't want to capture the entire DNS record, you can also use a `Domain Name` object, along with one or more related [`Address` objects](https://stixproject.github.io/data-model/1.1.1/AddressObj/AddressObjectType/), using the `Resolved_To` relationship.
 
     ```xml
     <cybox:Object>
