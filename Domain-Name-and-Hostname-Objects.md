@@ -1,1 +1,0 @@
-This is now available at https://cyboxproject.github.io/documentation/suggested-practices/#domain-name-and-hostname-objects
