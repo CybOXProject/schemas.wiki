@@ -1,11 +1,6 @@
-## Documentation and Getting Started
+## Project Information and Documentation
 
-The CybOX documentation has been moved to our documentation site: http://cyboxproject.github.io
-
-
-## Project Information
-
-Project information and background on CybOX is available on the project homepage: http://cybox.mitre.org
+CybOX project information and documentation can be found at: http://cyboxproject.github.io
 
 
 ## Programmatic Support
@@ -17,5 +12,4 @@ If you're interacting with CybOX content programmatically using Python, you shou
 
 If you have any feedback on CybOX, feel free to contact us by:
 * [E-mailing us](mailto:cybox@mitre.org)
-* Joining the [mailing lists](http://cybox.mitre.org/community/registration.html)
 * Browsing or posting to the [issues list](https://github.com/CybOXProject/schemas/issues?state=open)
