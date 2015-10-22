@@ -1,6 +1,6 @@
 There are currently several Objects, such as the Address Object, that are abstract in nature and attempt to encompass several more atomic Objects. It would be beneficial to break up these abstract Objects into their atomic components, which allow us to much more effectively constrain and therefore validate the data that is captured in the Object. It will also eliminate any potential for ambiguity in Object expression that exists today, such as an email address with an "address_type" value of "ipv4". 
 
-### Address Object Usage
+### Existing Address Object Usage
 The existing Address Object is currently used in the following places, thus notionally allowing any type of address supported by the Object to be used. Ideally, these fields should be restricted to a specific type or types of address in order to be semantically accurate, as noted below.
 
 |Object|Field|Comments|
@@ -32,6 +32,7 @@ The existing Address Object is currently used in the following places, thus noti
 |Network Packet|[Dest_IPv4_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/IPv4HeaderType/)|Should be restricted to an IPv4 address.|
 |Network Packet|[Src_IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/IPv6HeaderType/)|Should be restricted to an IPv6 address.|
 |Network Packet|[Dest_IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/IPv6HeaderType/)|Should be restricted to an IPv6 address.|
+|Network Packet|[IP_Address](http://stixproject.github.io/data-model/1.2/PacketObj/ICMPv4RedirectMessageType/)|Should be restricted to an IPv4 address.|
 ### Refactoring - New Objects
 
 Some possibilities for new Atomic Objects (i.e. not including those that already exist, such as the Domain Name and Port):
