@@ -1,9 +1,9 @@
-There are currently several Objects, such as the Address Object, that are abstract in nature and attempt to encompass several more atomic Objects. It would be beneficial to break up these abstract Objects into their atomic components, which allow us to much more effectively constrain and therefore validate the data that is captured in the Object. It will also eliminate any potential for ambiguity in Object expression that exists today, such as an email address with an "address_type" value of "ipv4". 
+In CybOX, there are currently several Objects that are abstract in nature and attempt to encompass several more atomic Objects. It would be beneficial to break up these abstract Objects, with an initial focus on the Address Object, into their atomic components, which allow us to much more effectively constrain and therefore validate the data that is captured in the Object. It will also eliminate the potential for ambiguity in address expression that exists today, such as an email address with an "address_type" value of "ipv4". 
 
 ### Existing Address Object Usage
 The existing Address Object is currently used in the following places, thus notionally allowing any type of address supported by the Object to be used. Ideally, these fields should be restricted to a specific type or types of address in order to be semantically accurate, as noted below.
 
-|Object|Field|Comments|
+|Object|Field|Necessary Restriction|
 |------|-----|--------|
 |ARP Cache|[IP_Address](http://stixproject.github.io/data-model/1.2/ARPCacheObj/ARPCacheEntryType/)|Should be restricted to an IPv4/IPv6 address.|
 |DNS Record|[IP_Address](http://stixproject.github.io/data-model/1.2/DNSRecordObj/DNSRecordObjectType/)|Should be restricted to an IPv4/IPv6 address.|
@@ -40,6 +40,15 @@ The existing Address Object is currently used in the following places, thus noti
 |Network Route Entry|[Origin](http://stixproject.github.io/data-model/1.2/NetworkRouteEntryObj/NetworkRouteEntryObjectType/)|Should be restricted to an IPv4/IPv6 address.|
 |Network Route Entry|[Netmask](http://stixproject.github.io/data-model/1.2/NetworkRouteEntryObj/NetworkRouteEntryObjectType/)|Should be restricted to an IPv4/IPv6 address.|
 |Network Route Entry|[Gateway_Address](http://stixproject.github.io/data-model/1.2/NetworkRouteEntryObj/NetworkRouteEntryObjectType/)|Should be restricted to an IPv4/IPv6 address.|
+|Socket Address|[IP_Address](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|Should be restricted to an IPv4/IPv6 address.|
+|System|[IP_Gateway_Address](http://stixproject.github.io/data-model/1.2/SystemObj/IPGatewayListType/)|Should be restricted to an IPv4/IPv6 address.|
+|System|[IP_Address](http://stixproject.github.io/data-model/1.2/SystemObj/IPInfoType/)|Should be restricted to an IPv4/IPv6 address.|
+|System|[Subnet_Mask](http://stixproject.github.io/data-model/1.2/SystemObj/IPInfoType/)|Should be restricted to an IPv4/IPv6 address.|
+|System|[DHCP_Server_Address](http://stixproject.github.io/data-model/1.2/SystemObj/DHCPServerListType/)|Should be restricted to an IPv4/IPv6 address.|
+|WHOIS|[IP_Address](http://stixproject.github.io/data-model/1.2/WhoisObj/WhoisObjectType/)|Should be restricted to an IPv4/IPv6 address.|
+|WHOIS|[Email_Address](http://stixproject.github.io/data-model/1.2/WhoisObj/WhoisContactType/)|Should be restricted to an email address.|
+|WHOIS|[Email_Address](http://stixproject.github.io/data-model/1.2/WhoisObj/WhoisRegistrarInfoType/)|Should be restricted to an email address.|
+
 ### Refactoring - New Objects
 
 Some possibilities for new Atomic Objects (i.e. not including those that already exist, such as the Domain Name and Port):
