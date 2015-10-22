@@ -33,6 +33,13 @@ The existing Address Object is currently used in the following places, thus noti
 |Network Packet|[Src_IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/IPv6HeaderType/)|Should be restricted to an IPv6 address.|
 |Network Packet|[Dest_IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/IPv6HeaderType/)|Should be restricted to an IPv6 address.|
 |Network Packet|[IP_Address](http://stixproject.github.io/data-model/1.2/PacketObj/ICMPv4RedirectMessageType/)|Should be restricted to an IPv4 address.|
+|Network Packet|[Address_Mask](http://stixproject.github.io/data-model/1.2/PacketObj/ICMPv4AddressMaskRequestType/)|Should be restricted to an IPv4 address.|
+|Network Packet|[Address_Mask](http://stixproject.github.io/data-model/1.2/PacketObj/ICMPv4AddressMaskReplyType/)|Should be restricted to an IPv4 address.|
+|Network Packet|[IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/PrefixType/)|Should be restricted to an IPv6 address.|
+|Network Route Entry|[Destination_Address](http://stixproject.github.io/data-model/1.2/NetworkRouteEntryObj/NetworkRouteEntryObjectType/)|Should be restricted to an IPv4/IPv6 address.|
+|Network Route Entry|[Origin](http://stixproject.github.io/data-model/1.2/NetworkRouteEntryObj/NetworkRouteEntryObjectType/)|Should be restricted to an IPv4/IPv6 address.|
+|Network Route Entry|[Netmask](http://stixproject.github.io/data-model/1.2/NetworkRouteEntryObj/NetworkRouteEntryObjectType/)|Should be restricted to an IPv4/IPv6 address.|
+|Network Route Entry|[Gateway_Address](http://stixproject.github.io/data-model/1.2/NetworkRouteEntryObj/NetworkRouteEntryObjectType/)|Should be restricted to an IPv4/IPv6 address.|
 ### Refactoring - New Objects
 
 Some possibilities for new Atomic Objects (i.e. not including those that already exist, such as the Domain Name and Port):
