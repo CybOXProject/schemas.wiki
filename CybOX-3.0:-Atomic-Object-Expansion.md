@@ -51,10 +51,28 @@ The existing Address Object is currently used in the following places, thus noti
 
 ### Refactoring - New Objects
 
-Based on the address requirements derived from the existing CybOX Objects, it's clear that there is a need for Objects that characterize the following:
+Based on the address requirements derived from the existing CybOX Objects, it's clear that we require Objects that characterize the following:
 
 * IPv4 Addresses
 * IPv6 Addresses
-* IPv4 AND IPv6 Addresses
+* IPv4 OR IPv6 Addresses
 * MAC Addresses
 * Email Addresses
+
+Accordingly, we propose the deprecation of the existing Address Object and the creation of the following Objects:
+
+#### IPv4 Address Object
+Supports capturing ONLY IPv4 addresses and netmasks. 
+
+#### IPv6 Address Object
+Supports capturing ONLY IPv6 addresses and netmasks. 
+
+#### IP Address Object
+A general IP address Object that supports capturing either IPv4 or IPv6 addresses and netmasks.
+
+#### MAC Address Object
+Supports capturing ONLY MAC addresses.
+
+#### Email Address Object
+Supports capturing ONLY email addresses.
+
