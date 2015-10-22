@@ -64,7 +64,7 @@ Accordingly, we propose the deprecation of the existing Address Object and the c
 #### IPv4 Address Object
 Supports capturing ONLY IPv4 addresses and netmasks. 
 
-##### Fields
+##### Notional Implementation
 
 **IPv4AddressObject**
 
@@ -83,7 +83,7 @@ Supports capturing ONLY IPv4 addresses and netmasks.
 #### IPv6 Address Object
 Supports capturing ONLY IPv6 addresses and netmasks. 
 
-##### Fields
+##### Notional Implementation
 
 **IPv6AddressObject**
 
@@ -102,7 +102,7 @@ Supports capturing ONLY IPv6 addresses and netmasks.
 #### IP Address Object
 A general IP address object supports capturing either IPv4 or IPv6 addresses and netmasks. This Object will import and use the IPv4 Address Object and IPv6 Address Object to represent a logical OR between an IPv4 address and IPv6 address.
 
-##### Fields
+##### Notional Implementation
 
 **IPAddressObject**
 
@@ -128,6 +128,37 @@ A general IP address object supports capturing either IPv4 or IPv6 addresses and
 #### MAC Address Object
 Supports capturing ONLY MAC addresses.
 
+##### Notional Implementation
+
+**MACAddressObject**
+
+|Name|Type|Description|Accepted Syntax|
+|----|----|-----------|---------------|
+|mac_address|string|A single MAC address value.|MAC-48 (hyphen delimited)|
+
+##### Examples
+
+```json
+{
+    "mac_address" : "01-23-45-67-89-ab-cd-ef"}
+}
+```
+
 #### Email Address Object
 Supports capturing ONLY email addresses.
 
+##### Notional Implementation
+
+**EmailAddressObject**
+
+|Name|Type|Description|Accepted Syntax|
+|----|----|-----------|---------------|
+|email_address|string|A single email address value.|Full (local + domain)|
+
+##### Examples
+
+```json
+{
+    "email_address" : "bruce@batman.org"}
+}
+```
