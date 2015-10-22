@@ -1,4 +1,6 @@
-In CybOX, there are currently several Objects that are abstract in nature and attempt to encompass several more atomic Objects. It would be beneficial to break up these abstract Objects, with an initial focus on the Address Object, into their atomic components, which allow us to much more effectively constrain and therefore validate the data that is captured in the Object. It will also eliminate the potential for ambiguity in address expression that exists today, such as an email address with an "address_type" value of "ipv4". 
+### Issue Description
+
+The existing [Address Object](http://stixproject.github.io/data-model/1.2/AddressObj/AddressObjectType/) in CybOX is very abstract, and supports the capture of a wide variety of network addresses (IPv4, IPv6, MAC, ATM, Email, etc.). This can cause ambiguity in address expression, such as an email address with an "address_type" value of "ipv4". Likewise, it means that fields in other CybOX Objects that make use of this Object are not constrained to a particular type of address, leading to issues of semantic accuracy (see below).
 
 ### Existing Address Object Usage
 The existing Address Object is currently used in the following places, thus notionally allowing any type of address supported by the Object to be used. Ideally, these fields should be restricted to a specific type or types of address in order to be semantically accurate, as noted below.
