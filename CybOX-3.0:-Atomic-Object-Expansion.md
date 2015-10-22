@@ -11,7 +11,7 @@ The existing Address Object is currently used in the following places, thus noti
 |Email Message|[Sender](http://stixproject.github.io/data-model/1.2/EmailMessageObj/EmailHeaderType/)|Should be restricted to an email address.|
 |Email Message|[Reply_To](http://stixproject.github.io/data-model/1.2/EmailMessageObj/EmailHeaderType/)|Should be restricted to an email address.|
 |Email Message|[X_Originating_IP](http://stixproject.github.io/data-model/1.2/EmailMessageObj/EmailHeaderType/)|Should be restricted to an IPv4/IPv6 address.|
-|Email Message|[Recipient](http://stixproject.github.io/data-model/1.2/EmailMessageObj/EmailRecipientsType/)|Should be restricted to an IPv4/IPv6 address.|
+|Email Message|[Recipient](http://stixproject.github.io/data-model/1.2/EmailMessageObj/EmailRecipientsType/)|Should be restricted to an email address.|
 |HTTP Session|[From](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HTTPRequestHeaderFieldsType/)|Should be restricted to an IPv4/IPv6 address.|
 |Network Flow|[Nexthop_IPv4_Addr](http://stixproject.github.io/data-model/1.2/NetFlowObj/NetflowV5FlowRecordType/)|Should be restricted to an IPv4 address.|
 |Network Flow|[Router_Next_Hop_IP](http://stixproject.github.io/data-model/1.2/NetFlowObj/SiLKRecordType/)|Should be restricted to an IPv4/IPv6 address.|
