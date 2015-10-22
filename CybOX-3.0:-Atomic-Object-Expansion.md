@@ -14,7 +14,24 @@ The existing Address Object is currently used in the following places, thus noti
 |Email Message|[Recipient](http://stixproject.github.io/data-model/1.2/EmailMessageObj/EmailRecipientsType/)|Should be restricted to an IPv4/IPv6 address.|
 |HTTP Session|[From](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HTTPRequestHeaderFieldsType/)|Should be restricted to an IPv4/IPv6 address.|
 |Network Flow|[Nexthop_IPv4_Addr](http://stixproject.github.io/data-model/1.2/NetFlowObj/NetflowV5FlowRecordType/)|Should be restricted to an IPv4 address.|
-|Network Flow|[Router_Next_Hop_IP](http://stixproject.github.io/data-model/1.2/NetFlowObj/NetflowV5FlowRecordType/)|Should be restricted to an IPv4 address.|
+|Network Flow|[Router_Next_Hop_IP](http://stixproject.github.io/data-model/1.2/NetFlowObj/SiLKRecordType/)|Should be restricted to an IPv4/IPv6 address.|
+|Network Flow|[Vlan_ID_MAC_Addr](http://stixproject.github.io/data-model/1.2/NetFlowObj/YAFFlowType/)|Should be restricted to a MAC address.|
+|Network Flow|[Reverse_Vlan_ID_MAC_Addr](http://stixproject.github.io/data-model/1.2/NetFlowObj/YAFReverseFlowType/)|Should be restricted to a MAC address.|
+|Network Packet|[Destination_MAC_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/EthernetHeaderType/)|Should be restricted to a MAC address.|
+|Network Packet|[Source_MAC_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/EthernetHeaderType/)|Should be restricted to a MAC address.|
+|Network Packet|[Sender_Hardware_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/ARPType/)|Should be restricted to a MAC address.|
+|Network Packet|[Sender_Protocol_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/ARPType/)|Should be restricted to an IPv4/IPv6 address.|
+|Network Packet|[Recip_Hardware_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/ARPType/)|Should be restricted to a MAC address.|
+|Network Packet|[Recip_Protocol_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/ARPType/)|Should be restricted to an IPv4/IPv6 address.|
+|Network Packet|[Target_IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/NeighborSolicitationType/)|Should be restricted to an IPv6 address.|
+|Network Packet|[Target_IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/NeighborAdvertisementType/)|Should be restricted to an IPv6 address.|
+|Network Packet|[Target_IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/RedirectType/)|Should be restricted to an IPv6 address.|
+|Network Packet|[Dest_IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/RedirectType/)|Should be restricted to an IPv6 address.|
+|Network Packet|[Link_Layer_MAC_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/NDPLinkAddrType/)|Should be restricted to a MAC address.|
+|Network Packet|[Src_IPv4_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/IPv4HeaderType/)|Should be restricted to an IPv4 address.|
+|Network Packet|[Dest_IPv4_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/IPv4HeaderType/)|Should be restricted to an IPv4 address.|
+|Network Packet|[Src_IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/IPv6HeaderType/)|Should be restricted to an IPv6 address.|
+|Network Packet|[Dest_IPv6_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/IPv6HeaderType/)|Should be restricted to an IPv6 address.|
 ### Refactoring - New Objects
 
 Some possibilities for new Atomic Objects (i.e. not including those that already exist, such as the Domain Name and Port):
