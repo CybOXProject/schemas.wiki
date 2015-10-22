@@ -67,6 +67,7 @@ Supports capturing ONLY IPv4 addresses and netmasks.
 ##### Fields
 
 **IPv4AddressObject**
+
 |Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
 |ipv4_address|string|A single IPv4 address value.|Full, CIDR|
@@ -85,6 +86,7 @@ Supports capturing ONLY IPv6 addresses and netmasks.
 ##### Fields
 
 **IPv6AddressObject**
+
 |Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
 |ipv6_address|string|A single IPv6 address value.|Full, CIDR|
@@ -103,11 +105,13 @@ A general IP address object supports capturing either IPv4 or IPv6 addresses and
 ##### Fields
 
 **IPAddressObject**
+
 |Name|Type|Description|
 |----|----|-----------|
 |ip_address|IPAddress|A single IPv4 or IPv6 address value.|
 
 **IPAddress**
+
 |Name|Type|Description|
 |----|----|-----------|
 |ipv4_address|IPv4AddressObject|A single IPv4 address value. This field OR the ipv6_address field may be used (not both).|
@@ -120,6 +124,7 @@ A general IP address object supports capturing either IPv4 or IPv6 addresses and
     "ip_address" : {"ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329"}
 }
 ```
+
 #### MAC Address Object
 Supports capturing ONLY MAC addresses.
 
