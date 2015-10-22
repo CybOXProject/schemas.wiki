@@ -51,15 +51,10 @@ The existing Address Object is currently used in the following places, thus noti
 
 ### Refactoring - New Objects
 
-Some possibilities for new Atomic Objects (i.e. not including those that already exist, such as the Domain Name and Port):
+Based on the address requirements derived from the existing CybOX Objects, it's clear that there is a need for Objects that characterize the following:
 
-* IPv4 Address [1]
-* IPv6 Address [1]
-* MAC Address [1]
-* Email Address [1]
-* ATM Address [1]
-* URL [2]
-* Hash
-
-[1] In conjunction with the deprecation of the existing Address Object.
-[2] In conjunction with modification and potential deprecation of the existing URI Object.
+* IPv4 Addresses
+* IPv6 Addresses
+* IPv4 AND IPv6 Addresses
+* MAC Addresses
+* Email Addresses
