@@ -51,7 +51,7 @@ The existing Address Object is currently used in the following places, thus noti
 
 ### Refactoring - New Objects
 
-Based on the address requirements derived from the existing CybOX Objects, it's clear that we require Objects that characterize the following:
+Based on the requirements for characterizing network addresses derived from the existing CybOX Objects (as described above), it's clear that we require Objects that can characterize the following:
 
 * IPv4 Addresses
 * IPv6 Addresses
@@ -64,12 +64,62 @@ Accordingly, we propose the deprecation of the existing Address Object and the c
 #### IPv4 Address Object
 Supports capturing ONLY IPv4 addresses and netmasks. 
 
+##### Fields
+
+**IPv4AddressObject**
+|Name|Type|Description|Accepted Syntax|
+|----|----|-----------|---------------|
+|ipv4_address|string|A single IPv4 address value.|Full, CIDR|
+
+##### Examples
+
+```json
+{
+    "ipv4_address" : "192.168.1.1"
+}
+```
+
 #### IPv6 Address Object
 Supports capturing ONLY IPv6 addresses and netmasks. 
 
-#### IP Address Object
-A general IP address Object that supports capturing either IPv4 or IPv6 addresses and netmasks.
+##### Fields
 
+**IPv6AddressObject**
+|Name|Type|Description|Accepted Syntax|
+|----|----|-----------|---------------|
+|ipv6_address|string|A single IPv6 address value.|Full, CIDR|
+
+##### Examples
+
+```json
+{
+    "ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329"
+}
+```
+
+#### IP Address Object
+A general IP address object supports capturing either IPv4 or IPv6 addresses and netmasks. This Object will import and use the IPv4 Address Object and IPv6 Address Object to represent a logical OR between an IPv4 address and IPv6 address.
+
+##### Fields
+
+**IPAddressObject**
+|Name|Type|Description|
+|----|----|-----------|
+|ip_address|IPAddress|A single IPv4 or IPv6 address value.|
+
+**IPAddress**
+|Name|Type|Description|
+|----|----|-----------|
+|ipv4_address|IPv4AddressObject|A single IPv4 address value. This field OR the ipv6_address field may be used (not both).|
+|ipv6_address|IPv6AddressObject|A single IPv6 address value. This field OR the ipv4_address field may be used (not both).|
+
+##### Examples
+
+```json
+{
+    "ip_address" : {"ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329"}
+}
+```
 #### MAC Address Object
 Supports capturing ONLY MAC addresses.
 
