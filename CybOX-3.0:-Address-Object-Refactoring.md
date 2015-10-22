@@ -68,7 +68,7 @@ Supports capturing ONLY IPv4 addresses and netmasks.
 
 **IPv4AddressObject**
 
-|Name|Type|Description|Accepted Syntax|
+|Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
 |ipv4_address|string|A single IPv4 address value.|Full, CIDR|
 
@@ -87,7 +87,7 @@ Supports capturing ONLY IPv6 addresses and netmasks.
 
 **IPv6AddressObject**
 
-|Name|Type|Description|Accepted Syntax|
+|Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
 |ipv6_address|string|A single IPv6 address value.|Full, CIDR|
 
@@ -106,13 +106,13 @@ A general IP address object supports capturing either IPv4 or IPv6 addresses and
 
 **IPAddressObject**
 
-|Name|Type|Description|
+|Field Name|Type|Description|
 |----|----|-----------|
 |ip_address|IPAddress|A single IPv4 or IPv6 address value.|
 
 **IPAddress**
 
-|Name|Type|Description|
+|Field Name|Type|Description|
 |----|----|-----------|
 |ipv4_address|IPv4AddressObject|A single IPv4 address value. This field OR the ipv6_address field may be used (not both).|
 |ipv6_address|IPv6AddressObject|A single IPv6 address value. This field OR the ipv4_address field may be used (not both).|
@@ -132,7 +132,7 @@ Supports capturing ONLY MAC addresses.
 
 **MACAddressObject**
 
-|Name|Type|Description|Accepted Syntax|
+|Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
 |mac_address|string|A single MAC address value.|MAC-48 (hyphen delimited)|
 
@@ -151,7 +151,7 @@ Supports capturing ONLY email addresses.
 
 **EmailAddressObject**
 
-|Name|Type|Description|Accepted Syntax|
+|Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
 |email_address|string|A single email address value.|Full (local + domain)|
 
