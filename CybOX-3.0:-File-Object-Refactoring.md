@@ -32,6 +32,8 @@ Before delving into potential solutions for the issues highlighted above, it is 
     * **Applicable use cases**:
         * Malware characterization
         * Digital forensics
+1. Operating-system specific properties
+    * Physical/device paths
 1. Generic file on disk properties
     * Sector allocation (i.e. the disk sectors that the file occupies)
     * **Applicable use cases**:
@@ -41,9 +43,11 @@ Before delving into potential solutions for the issues highlighted above, it is 
 
 The existing fields on the File Object and the corresponding requirement(s) it addresses are given in the table below.
 
-|Field|Requirement(s)|
+|Field|Applicable Requirement(s)|
 |-----|--------------|
 |File_Name|2.|
+|File_Path|2.|
+|Device_Path||
 
 ### Refactoring - File System/Disk Properties
 
