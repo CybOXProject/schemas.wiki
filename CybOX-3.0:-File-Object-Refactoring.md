@@ -9,21 +9,41 @@ There are several existing issues around the current implementation of the [File
 
 Before delving into potential solutions for the issues highlighted above, it is useful to discuss the requirements around the File Object in CybOX, as we see them today. The File Object should be able to capture: 
 
-* Generic file properties (i.e., as a "chunk of bits")
+1. Generic file properties (i.e., as a "chunk of bits")
     * Hashes
     * Size
-* Generic file system properties
+    * Format information (MIMEType, etc.)
+    * **Applicable use cases**:
+        * Indicator sharing
+1. Generic file system properties
     * Name
     * Size on disk
     * Location on disk
-* Generic file on disk properties
-    * Sector allocation (i.e. the disk sectors that the file occupies)
-* File-system specific properties
+    * **Applicable use cases**:
+        * Indicator sharing
+        * Malware characterization
+        * Digital forensics
+1. File-system specific properties
     * NTFS-specific properties
+        * Permissions
     * EXT2/3/4 specific properties
+        * Permissions
     * etc.
+    * **Applicable use cases**:
+        * Malware characterization
+        * Digital forensics
+1. Generic file on disk properties
+    * Sector allocation (i.e. the disk sectors that the file occupies)
+    * **Applicable use cases**:
+        * Digital forensics 
 
+#### Existing Fields
 
+The existing fields on the File Object and the corresponding requirement(s) it addresses are given in the table below.
+
+|Field|Requirement(s)|
+|-----|--------------|
+|File_Name|2.|
 
 ### Refactoring - File System/Disk Properties
 
