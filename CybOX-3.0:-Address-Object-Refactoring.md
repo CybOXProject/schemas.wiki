@@ -72,13 +72,13 @@ Supports capturing ONLY IPv4 addresses and netmasks.
 
 |Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
-|ipv4_address|string|A single IPv4 address value.|Full, CIDR|
+|ipv4_address|string|A single IPv4 address value.|CIDR|
 
 ##### Examples
 
 ```json
 {
-    "ipv4_address" : "192.168.1.1"
+    "ipv4_address" : "192.168.1.1/32"
 }
 ```
 
@@ -91,13 +91,13 @@ Supports capturing ONLY IPv6 addresses and netmasks.
 
 |Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
-|ipv6_address|string|A single IPv6 address value.|Full, CIDR|
+|ipv6_address|string|A single IPv6 address value.|CIDR|
 
 ##### Examples
 
 ```json
 {
-    "ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329"
+    "ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329/128"
 }
 ```
 
@@ -123,7 +123,7 @@ A general IP address object supports capturing either IPv4 or IPv6 addresses and
 
 ```json
 {
-    "ip_address" : {"ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329"}
+    "ip_address" : {"ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329/128"}
 }
 ```
 
