@@ -164,3 +164,8 @@ Supports capturing ONLY email addresses.
     "email_address" : "bruce@batman.org"
 }
 ```
+
+#### Other Address Objects
+
+* ASN
+* ATM
