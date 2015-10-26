@@ -189,4 +189,4 @@ If one wishes to test for a particular component of the file, such as its name o
 
 #### Operating system-specific fields
 
-This is primarily in relation to the Device_Path field; the concept of devices and corresponding device paths is one that is exclusive to Windows. Accordingly, it doesn't make sense to have as part of a generic File Object. The most sensible solution is to have an extension point on the File Object
+This is primarily in relation to the Device_Path field - the concept of devices and corresponding device paths is one that is exclusive to Windows. Accordingly, it doesn't make sense to have as part of a generic File Object. The most sensible solution is to have an extension point on the File Object for these types of properties, and to relegate such properties to this extension point. 
