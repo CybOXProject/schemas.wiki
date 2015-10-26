@@ -39,6 +39,7 @@ These are the most basic and therefore widely-used file properties, so its criti
 * Digital forensics
 
 **Comments**
+
 These properties are also widely utilized and necessary for various use cases, so they're also important to model accurately. It may be useful to produce a cross-walk of various commonly used file systems and their properties to ensure that we're capturing the right set of properties that are common between them.
 
 #### 3. File-system specific properties
@@ -70,6 +71,7 @@ Deciding which file systems to model and capture properties of is a difficult ta
 * Digital forensics
 
 **Comments**
+
 Deciding which operating systems to capture file-related properties of is a difficult task owing to the many different operating systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support operating system specific file properties only via a user-defined extension point (e.g., as key/value pairs).
 
 #### 5. Generic file on disk properties
@@ -81,6 +83,7 @@ Deciding which operating systems to capture file-related properties of is a diff
 * Digital forensics
 
 **Comments**
+
 There are likely other types of properties that can be captured here. We'll likely need to delve more into the digital forensics use cases before we understand whether our coverage in this respect is complete.
 
 #### 6. File metadata
@@ -101,6 +104,7 @@ There are likely other types of properties that can be captured here. We'll like
 * Digital forensics
 
 **Comments**
+
 There exists the possibility for capturing a wide variety of metadata around files, most of which is specific to a particular domain (e.g., packing information is mostly relevant for malware characterization) or use case. Accordingly, we'll want to properly scope and define how we deal with this category and its corresponding properties. One possibility (similar to the capture of file system and operating system specific properties) is to have an extension point for file metadata, with a few standard key/value pairs, but that is largely left open for content producers.
 
 #### Existing Fields
