@@ -24,6 +24,7 @@ Before delving into potential solutions for the issues highlighted above, it is 
 * Name
 * Size on disk
 * Location on disk
+* Symbolic links
 * **Applicable use cases**:
     * Indicator sharing
     * Malware characterization
@@ -57,17 +58,49 @@ Before delving into potential solutions for the issues highlighted above, it is 
 
 * Sector allocation (i.e. the disk sectors that the file occupies)
 * **Applicable use cases**:
-    * Digital forensics 
+    * Digital forensics
+
+#### 6. File metadata
+
+* Digital signature information
+* Computed information
+    * Entropy
+* File packaging information
+    * Compression
+    * Encryption
+    * Binary packing
 
 #### Existing Fields
 
-The existing fields on the File Object and the corresponding requirement(s) it addresses are given in the table below.
+The existing fields on the File Object and the corresponding requirement it addresses are given in the table below.
 
-|Field|Applicable Requirement(s)|
+|Field|Applicable Requirement|
 |-----|--------------|
 |File_Name|2.|
 |File_Path|2.|
-|Device_Path||
+|Device_Path|4.|
+|Full_Path|2.|
+|File_Extension|2.|
+|Size_In_Bytes|1.|
+|Magic_Number|1.|
+|File_Format|1.|
+|Hashes|1.|
+|Digital_Signatures|6.|
+|Modified_Time|2.|
+|Accessed_Time|2.|
+|Created_Time|2.|
+|File_Attributes_List|4.|
+|Permissions|3.|
+|User_Owner|4.|
+|Packer_List|6.|
+|Peak_Entropy|6.|
+|Sym_Links|2.|
+|Byte_Runs|5.|
+|Extracted_Features|6.|
+|Decryption_Key|6.|
+|Compression_Method|6.|
+|Compression_Version|6.|
+|Compression_Comment|6.|
 
 ### Refactoring - File System/Disk Properties
 
