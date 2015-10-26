@@ -169,4 +169,20 @@ As shown above, there are currently 5 fields associated with the name and/or pat
 |Full_Path|The Full_Path field specifies the complete path to the file, including the device path. It should contain the contents that would otherwise be in the Device_Path and File_Path fields, and can be used in case the producer is unable or does not wish to separate the Device_Path and File_Path fields. If the Full_Path field is specified along with the File_Path and/or Device_Path fields, it must not conflict with either. The Full_Path field may include the name of the file; if so, it must not conflict with the File_Name field. If not, the File_Path field should contain the path of the directory containing the file, and should end with a terminating path separator("\" or "/").|
 |File_Extension|The File_Extension field specifies the extension of the name of the file. The File_Extension field must not conflict with the ending of the File_Name field. The File_Extension field should not begin with a "." character, but may contain a "." character in the case of a compound file extension, such as "tar.gz".|
 
-As can be seen in their descriptions, these fields can all overlap in various ways (e.g., Full_Path can encompass File_Path, which subsequently can encompass File_Name), leading to highly complex logic in order for them to used consistently by content producers. Accordingly, this also leads to the fields being difficult to parse and interpret by CybOX consumers. The primary argument in favor this granular approach in the past has been that it gives the ability to key off and specify patterns against particular file name/path components, such as testing for the presence of a file with a particular extension. 
+As can be seen in their descriptions, these fields can all overlap in various ways (e.g., Full_Path can encompass File_Path, which subsequently can encompass File_Name), leading to highly complex logic in order for them to be used consistently by content producers. For example, one could have the following valid File Object instance:
+
+```xml
+<File_Name>abcd.dll</File_Name>
+<File_Path>C:\Users\abcd.dll</File_Path>
+<Device_Path>\Device\HardDiskVolume2\<Device_Path>
+<Full_Path>\Device\HardDiskVolume2\Users\abcd.dll<Full_Path>
+<File_Extension>dll</File_Extension>
+```
+
+Accordingly, this also leads to CybOX consumers having to understand how to deal with each of these fields upon parsing. The primary argument in favor this granular approach in the past has been that it gives the ability to key off and specify patterns against particular file name/path components, such as testing for the presence of a file with a particular extension. However, we feel that the benefits of this approach are significantly outweighed by the complexity that it brings, and that we can meet the majority of use cases by collapsing these fields into a single one:
+
+|Field|Datatype|Description|
+|-----|--------|-----------|
+|File_Name|string|The File_Name field specifies the name of the file, including its path and extension (if known).|
+
+If one wishes to test for a particular component of the file, such as its name or extension, it is still possible to do so via regular expression. However, generating and parsing File Object instance data is now *vastly* simplified and less ambiguous. As far as device-path related fields, this is discussed in the next section.
