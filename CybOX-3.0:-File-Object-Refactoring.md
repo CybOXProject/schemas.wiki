@@ -11,6 +11,7 @@ Before delving into potential solutions for the issues highlighted above, it is 
 
 #### 1. Generic file properties (i.e., as a "chunk of bits")
 
+**Properties/Types**
 * Hashes
 * Size
 * Format information (MIMEType, etc.)
@@ -20,28 +21,35 @@ Before delving into potential solutions for the issues highlighted above, it is 
 * Malware characterization
 * Digital forensics
 
+**Comments**
+
+These are the most basic and therefore widely-used file properties, so its critical that we model them correctly.
+
 #### 2. Generic file system properties
 
+**Properties/Types**
 * Name
 * Size on disk
 * Location on disk
 * Symbolic links
 
 **Applicable use cases**
-
 * Indicator sharing
 * Malware characterization
 * Digital forensics
 
+**Comments**
+These properties are also widely utilized and necessary for various use cases, so they're also important to model accurately. It may be useful to produce a cross-walk of various commonly used file systems and their properties to ensure that we're capturing the right set of properties that are common between them.
+
 #### 3. File-system specific properties
-    
+
+**Properties/Types**  
 * NTFS-specific properties
     * Permissions
 * EXT2/3/4 specific properties
     * Permissions
 
 **Applicable use cases**
-
 * Malware characterization
 * Digital forensics
 
@@ -51,29 +59,33 @@ Deciding which file systems to model and capture properties of is a difficult ta
 
 #### 4. Operating-system specific properties
 
+**Properties/Types**
 * Windows-specific properties**
     * Device path
 * Unix-specific properties**
     * Mount point
 
 **Applicable use cases**
-
 * Malware characterization
 * Digital forensics
 
 **Comments**
-    
 Deciding which operating systems to capture file-related properties of is a difficult task owing to the many different operating systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support operating system specific file properties only via a user-defined extension point (e.g., as key/value pairs).
 
 #### 5. Generic file on disk properties
 
+**Properties/Types**
 * Sector allocation (i.e. the disk sectors that the file occupies)
 
 **Applicable use cases**
 * Digital forensics
 
+**Comments**
+There are likely other types of properties that can be captured here. We'll likely need to delve more into the digital forensics use cases before we understand whether our coverage in this respect is complete.
+
 #### 6. File metadata
 
+**Properties/Types**
 * Digital signature information
 * Computed information
     * Entropy
