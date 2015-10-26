@@ -31,13 +31,15 @@ Before delving into potential solutions for the issues highlighted above, it is 
 
 #### File-system specific properties
     
-* NTFS-specific properties
+* NTFS-specific properties**
     * Permissions
-* EXT2/3/4 specific properties
+* EXT2/3/4 specific properties**
     * Permissions
 * **Applicable use cases**:
     * Malware characterization
     * Digital forensics
+
+**Deciding which file systems to model and capture properties of is a difficult task owing to the many different file systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support file-system specific properties only via a user-defined extension point (e.g., as key/value pairs).
 
 #### Operating-system specific properties
 
