@@ -167,5 +167,9 @@ Supports capturing ONLY email addresses.
 
 #### Other Address Objects
 
+Besides those mentioned above, the Address Object supports characterizing the following types of addresses:
+
 * ASN
 * ATM
+* IPv4 Netmask
+* IPv6 Netmask
