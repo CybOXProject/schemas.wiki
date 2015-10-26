@@ -173,3 +173,5 @@ Besides those mentioned above, the Address Object supports characterizing the fo
 * ATM
 * IPv4 Netmask
 * IPv6 Netmask
+
+Accordingly, the question stands as to whether we should create new Objects for these address types. This revolves primarily around netmasks; the AS Object already captures AS numbers, and the likelihood of ATM addresses being exchanged using CybOX seems very low (though let us know if we're wrong!).
