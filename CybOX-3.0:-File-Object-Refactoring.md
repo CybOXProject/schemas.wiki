@@ -201,3 +201,17 @@ As alluded to above, one of the most sensible ways to support the different prop
 
 It's an open question as to whether we should specify default extensions for these classes or not; one possibility is to take the existing fields that fit into these categories and use them as the default extensions.
 
+#### Notional Implementation
+
+Given the changes proposed above, the File Object in CybOX 3.0 would have the following notional implementation. Note that this includes some other potential changes, such as the simplification of the Hashes structure from CybOX common.
+
+**FileObjectType**
+
+|Field|Type|Description|
+|-----|----|-----------|
+|MD5_Hash|string|The MD5 hash of the file.|
+|SHA1_Hash|string|The SHA1 hash of the file.|
+|SHA256_Hash|string|The SHA256 hash of the file.|
+|Size|int|The size of the file, in bytes.|
+|Format|string|The format of the file, as specified (for instance) by the UNIX file command.|
+
