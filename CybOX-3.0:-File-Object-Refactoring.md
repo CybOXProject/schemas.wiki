@@ -149,5 +149,12 @@ Before delving into our ideas for the refactoring of the File Object, it's impor
 1. Having a stable base of generic file and filesystem properties useful for a wide variety of use cases
 1. Defining the necessary extension points for other types of properties
 
+#### Generic vs. File system Properties
+
+The biggest issue around the conflation of generic vs. file system properties in the current File Object is that it isn't always clear whether an instance of the Object represents an abstract file, or one stored on a particular file system. Accordingly, we feel that this can be solved with the following modifications:
+
+1. Having a clear delineation between generic and file-system specific properties
+2. Having separate fields for related, but not the same, properties
+    1. File size vs. size on disk
 
 
