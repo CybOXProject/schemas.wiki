@@ -9,7 +9,7 @@ There are several existing issues around the current implementation of the [File
 
 Before delving into potential solutions for the issues highlighted above, it is useful to discuss the requirements around the File Object in CybOX, as we see them today. Based on our defined use cases, in an ideal scenario, the File Object should be able to capture: 
 
-#### Generic file properties (i.e., as a "chunk of bits")
+#### 1. Generic file properties (i.e., as a "chunk of bits")
 
 * Hashes
 * Size
@@ -19,7 +19,7 @@ Before delving into potential solutions for the issues highlighted above, it is 
     * Malware characterization
     * Digital forensics
 
-#### Generic file system properties
+#### 2. Generic file system properties
 
 * Name
 * Size on disk
@@ -29,7 +29,7 @@ Before delving into potential solutions for the issues highlighted above, it is 
     * Malware characterization
     * Digital forensics
 
-#### File-system specific properties
+#### 3. File-system specific properties
     
 * NTFS-specific properties**
     * Permissions
@@ -41,7 +41,7 @@ Before delving into potential solutions for the issues highlighted above, it is 
 
 **Deciding which file systems to model and capture properties of is a difficult task owing to the many different file systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support file-system specific properties only via a user-defined extension point (e.g., as key/value pairs).
 
-#### Operating-system specific properties
+#### 4. Operating-system specific properties
 
 * Windows-specific properties**
     * Device path
@@ -53,7 +53,7 @@ Before delving into potential solutions for the issues highlighted above, it is 
     
 **Deciding which operating systems to capture file-related properties of is a difficult task owing to the many different operating systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support operating system specific file properties only via a user-defined extension point (e.g., as key/value pairs).
 
-#### Generic file on disk properties
+#### 5. Generic file on disk properties
 
 * Sector allocation (i.e. the disk sectors that the file occupies)
 * **Applicable use cases**:
