@@ -118,7 +118,7 @@ The existing fields on the File Object and the corresponding requirement they ad
 |Magic_Number|1. Generic file properties|
 |File_Format|1. Generic file properties|
 |Hashes|1. Generic file properties|
-|Digital_Signatures|6.|
+|Digital_Signatures|6. File metadata|
 |Modified_Time|2. Generic file system properties|
 |Accessed_Time|2. Generic file system properties|
 |Created_Time|2. Generic file system properties|
