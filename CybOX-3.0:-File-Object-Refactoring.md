@@ -60,9 +60,9 @@ Deciding which file systems to model and capture properties of is a difficult ta
 #### 4. Operating-system specific properties
 
 **Properties/Types**
-* Windows-specific properties**
+* Windows-specific properties
     * Device path
-* Unix-specific properties**
+* Unix-specific properties
     * Mount point
 
 **Applicable use cases**
@@ -93,14 +93,19 @@ There are likely other types of properties that can be captured here. We'll like
     * Compression
     * Encryption
     * Binary packing
+* Extracted information
+    * Strings
 
 **Applicable use cases**
 * Malware characterization
 * Digital forensics
 
+**Comments**
+There exists the possibility for capturing a wide variety of metadata around files, most of which is specific to a particular domain (e.g., packing information is mostly relevant for malware characterization) or use case. Accordingly, we'll want to properly scope and define how we deal with this category and its corresponding properties. One possibility (similar to the capture of file system and operating system specific properties) is to have an extension point for file metadata, with a few standard key/value pairs, but that is largely left open for content producers.
+
 #### Existing Fields
 
-The existing fields on the File Object and the corresponding requirement it addresses are given in the table below.
+The existing fields on the File Object and the corresponding requirement they address are given in the table below.
 
 |Field|Applicable Requirement|
 |-----|--------------|
