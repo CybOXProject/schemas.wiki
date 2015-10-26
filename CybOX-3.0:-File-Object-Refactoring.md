@@ -43,11 +43,15 @@ Before delving into potential solutions for the issues highlighted above, it is 
 
 #### Operating-system specific properties
 
-* Physical/device paths
-    * Drive/mount points
+* Windows-specific properties**
+    * Device path
+* Unix-specific properties**
+    * Mount point
 * **Applicable use cases**:
     * Malware characterization
-    * Digital forensics    
+    * Digital forensics
+    
+**Deciding which operating systems to capture file-related properties of is a difficult task owing to the many different operating systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support operating system specific file properties only via a user-defined extension point (e.g., as key/value pairs).
 
 #### Generic file on disk properties
 
