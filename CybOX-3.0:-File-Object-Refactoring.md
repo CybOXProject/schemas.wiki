@@ -109,25 +109,25 @@ The existing fields on the File Object and the corresponding requirement they ad
 
 |Field|Applicable Requirement|
 |-----|--------------|
-|File_Name|2.|
-|File_Path|2.|
+|File_Name|2. Generic file system properties|
+|File_Path|2. Generic file system properties|
 |Device_Path|4.|
-|Full_Path|2.|
-|File_Extension|2.|
+|Full_Path|2. Generic file system properties|
+|File_Extension|2. Generic file system properties|
 |Size_In_Bytes|1.|
 |Magic_Number|1.|
 |File_Format|1.|
 |Hashes|1.|
 |Digital_Signatures|6.|
-|Modified_Time|2.|
-|Accessed_Time|2.|
-|Created_Time|2.|
+|Modified_Time|2. Generic file system properties|
+|Accessed_Time|2. Generic file system properties|
+|Created_Time|2. Generic file system properties|
 |File_Attributes_List|4.|
 |Permissions|3.|
 |User_Owner|4.|
 |Packer_List|6.|
 |Peak_Entropy|6.|
-|Sym_Links|2.|
+|Sym_Links|2. Generic file system properties|
 |Byte_Runs|5.|
 |Extracted_Features|6.|
 |Decryption_Key|6.|
