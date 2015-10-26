@@ -14,10 +14,11 @@ Before delving into potential solutions for the issues highlighted above, it is 
 * Hashes
 * Size
 * Format information (MIMEType, etc.)
-* **Applicable use cases**:
-    * Indicator sharing
-    * Malware characterization
-    * Digital forensics
+
+**Applicable use cases**
+* Indicator sharing
+* Malware characterization
+* Digital forensics
 
 #### 2. Generic file system properties
 
@@ -25,22 +26,28 @@ Before delving into potential solutions for the issues highlighted above, it is 
 * Size on disk
 * Location on disk
 * Symbolic links
-* **Applicable use cases**:
-    * Indicator sharing
-    * Malware characterization
-    * Digital forensics
+
+**Applicable use cases**
+
+* Indicator sharing
+* Malware characterization
+* Digital forensics
 
 #### 3. File-system specific properties
     
-* NTFS-specific properties**
+* NTFS-specific properties
     * Permissions
-* EXT2/3/4 specific properties**
+* EXT2/3/4 specific properties
     * Permissions
-* **Applicable use cases**:
-    * Malware characterization
-    * Digital forensics
 
-**Deciding which file systems to model and capture properties of is a difficult task owing to the many different file systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support file-system specific properties only via a user-defined extension point (e.g., as key/value pairs).
+**Applicable use cases**
+
+* Malware characterization
+* Digital forensics
+
+**Comments**
+
+Deciding which file systems to model and capture properties of is a difficult task owing to the many different file systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support file-system specific properties only via a user-defined extension point (e.g., as key/value pairs).
 
 #### 4. Operating-system specific properties
 
@@ -48,17 +55,22 @@ Before delving into potential solutions for the issues highlighted above, it is 
     * Device path
 * Unix-specific properties**
     * Mount point
-* **Applicable use cases**:
-    * Malware characterization
-    * Digital forensics
+
+**Applicable use cases**
+
+* Malware characterization
+* Digital forensics
+
+**Comments**
     
-**Deciding which operating systems to capture file-related properties of is a difficult task owing to the many different operating systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support operating system specific file properties only via a user-defined extension point (e.g., as key/value pairs).
+Deciding which operating systems to capture file-related properties of is a difficult task owing to the many different operating systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support operating system specific file properties only via a user-defined extension point (e.g., as key/value pairs).
 
 #### 5. Generic file on disk properties
 
 * Sector allocation (i.e. the disk sectors that the file occupies)
-* **Applicable use cases**:
-    * Digital forensics
+
+**Applicable use cases**
+* Digital forensics
 
 #### 6. File metadata
 
@@ -69,6 +81,10 @@ Before delving into potential solutions for the issues highlighted above, it is 
     * Compression
     * Encryption
     * Binary packing
+
+**Applicable use cases**
+* Malware characterization
+* Digital forensics
 
 #### Existing Fields
 
