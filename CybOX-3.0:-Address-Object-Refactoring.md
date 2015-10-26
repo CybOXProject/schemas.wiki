@@ -142,7 +142,7 @@ Supports capturing ONLY MAC addresses.
 
 ```json
 {
-    "mac_address" : "01-23-45-67-89-ab-cd-ef"}
+    "mac_address" : "01-23-45-67-89-ab-cd-ef"
 }
 ```
 
@@ -161,6 +161,6 @@ Supports capturing ONLY email addresses.
 
 ```json
 {
-    "email_address" : "bruce@batman.org"}
+    "email_address" : "bruce@batman.org"
 }
 ```
