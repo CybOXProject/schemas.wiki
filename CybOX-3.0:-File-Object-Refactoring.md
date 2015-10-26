@@ -113,6 +113,8 @@ The existing fields on the File Object and the corresponding requirement they ad
 
 |Field|Applicable Requirement|
 |-----|--------------|
+|is_packed|6. File metadata|
+|is_masqueraded|6. File metadata|
 |File_Name|2. Generic file system properties|
 |File_Path|2. Generic file system properties|
 |Device_Path|4. Operating-system specific properties|
@@ -139,5 +141,13 @@ The existing fields on the File Object and the corresponding requirement they ad
 |Compression_Version|6. File metadata|
 |Compression_Comment|6. File metadata|
 
-### Refactoring - File System/Disk Properties
+### Refactoring
+
+Before delving into our ideas for the refactoring of the File Object, it's important to discuss our planned scope for this refactoring, stemming from our principle of having CybOX 3.0 serve as a stable base for future CybOX releases going forward. Accordingly, our focus is on:
+
+1. Cleaning up and fixing the aforementioned issues
+1. Having a stable base of generic file and filesystem properties useful for a wide variety of use cases
+1. Defining the necessary extension points for other types of properties
+
+
 
