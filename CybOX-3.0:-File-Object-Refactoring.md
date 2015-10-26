@@ -7,37 +7,51 @@ There are several existing issues around the current implementation of the [File
 
 ### File Object Requirements
 
-Before delving into potential solutions for the issues highlighted above, it is useful to discuss the requirements around the File Object in CybOX, as we see them today. The File Object should be able to capture: 
+Before delving into potential solutions for the issues highlighted above, it is useful to discuss the requirements around the File Object in CybOX, as we see them today. Based on our defined use cases, in an ideal scenario, the File Object should be able to capture: 
 
-1. Generic file properties (i.e., as a "chunk of bits")
-    * Hashes
-    * Size
-    * Format information (MIMEType, etc.)
-    * **Applicable use cases**:
-        * Indicator sharing
-1. Generic file system properties
-    * Name
-    * Size on disk
-    * Location on disk
-    * **Applicable use cases**:
-        * Indicator sharing
-        * Malware characterization
-        * Digital forensics
-1. File-system specific properties
-    * NTFS-specific properties
-        * Permissions
-    * EXT2/3/4 specific properties
-        * Permissions
-    * etc.
-    * **Applicable use cases**:
-        * Malware characterization
-        * Digital forensics
-1. Operating-system specific properties
-    * Physical/device paths
-1. Generic file on disk properties
-    * Sector allocation (i.e. the disk sectors that the file occupies)
-    * **Applicable use cases**:
-        * Digital forensics 
+#### Generic file properties (i.e., as a "chunk of bits")
+
+* Hashes
+* Size
+* Format information (MIMEType, etc.)
+* **Applicable use cases**:
+    * Indicator sharing
+    * Malware characterization
+    * Digital forensics
+
+#### Generic file system properties
+
+* Name
+* Size on disk
+* Location on disk
+* **Applicable use cases**:
+    * Indicator sharing
+    * Malware characterization
+    * Digital forensics
+
+#### File-system specific properties
+    
+* NTFS-specific properties
+    * Permissions
+* EXT2/3/4 specific properties
+    * Permissions
+* **Applicable use cases**:
+    * Malware characterization
+    * Digital forensics
+
+#### Operating-system specific properties
+
+* Physical/device paths
+    * Drive/mount points
+* **Applicable use cases**:
+    * Malware characterization
+    * Digital forensics    
+
+#### Generic file on disk properties
+
+* Sector allocation (i.e. the disk sectors that the file occupies)
+* **Applicable use cases**:
+    * Digital forensics 
 
 #### Existing Fields
 
