@@ -143,7 +143,7 @@ The existing fields on the File Object and the corresponding requirement they ad
 
 ### Refactoring
 
-Before delving into our ideas for the refactoring of the File Object, it's important to discuss our planned scope for this refactoring, stemming from our principle of having CybOX 3.0 serve as a stable base for future CybOX releases going forward. Accordingly, our focus is on:
+Before delving into our ideas for the refactoring of the File Object, it's important to discuss our planned scope for this refactoring, stemming from our CybOX 3.0 principles of focusing on simplicity and reduction of ambiguity, along with having this release serve as a stable base for future CybOX releases going forward. Accordingly, our focus is on:
 
 1. Cleaning up and fixing the aforementioned issues
 1. Having a stable base of generic file and filesystem properties useful for a wide variety of use cases
