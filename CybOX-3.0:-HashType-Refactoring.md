@@ -41,17 +41,17 @@ Each existing CybOX Object that uses the `HashListType`, e.g. the File Object, w
 ##### Example
 
 ```xml
-  <file>
-    <common_hashes>
-      <md5_value>3773a88f65a5e780c8dff9cdc3a056f3</md5_value>
-    </common_hashes>
-    <custom_hashes>
-      <custom_hash>
-        <type>superhash</type>
-        <hash_value>f49125dac3:352bb35ffrca2:a123dc4599245</type>
-      </custom_hash>
-    </custom_hashes>
-  </file>
+<file>
+  <common_hashes>
+    <md5_value>3773a88f65a5e780c8dff9cdc3a056f3</md5_value>
+  </common_hashes>
+  <custom_hashes>
+    <custom_hash>
+      <type>superhash</type>
+      <hash_value>f49125dac3:352bb35ffrca2:a123dc4599245</type>
+    </custom_hash>
+  </custom_hashes>
+</file>
 ```
 
 
