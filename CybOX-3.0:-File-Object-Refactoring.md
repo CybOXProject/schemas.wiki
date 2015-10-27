@@ -183,7 +183,7 @@ Accordingly, this also leads to CybOX consumers having to understand how to deal
 
 |Field|Datatype|Description|
 |-----|--------|-----------|
-|File_Name|string|The File_Name field specifies the name of the file, including its path and extension (if known).|
+|file_name|string|The name of the file, including its path and extension (if known).|
 
 If one wishes to test for a particular component of the file, such as its name or extension, it is still possible to do so via regular expression. However, generating and parsing File Object instance data is now *vastly* simplified and less ambiguous. As far as device-path related fields, this is discussed in the next section.
 
@@ -209,9 +209,13 @@ Given the changes proposed above, the File Object in CybOX 3.0 would have the fo
 
 |Field|Type|Description|
 |-----|----|-----------|
-|MD5_Hash|string|The MD5 hash of the file.|
-|SHA1_Hash|string|The SHA1 hash of the file.|
-|SHA256_Hash|string|The SHA256 hash of the file.|
-|Size|int|The size of the file, in bytes.|
-|Format|string|The format of the file, as specified (for instance) by the UNIX file command.|
+|hashes|string|The cryptographic hashes of the file.|
+|size|int|The size of the file, in bytes.|
+|format|string|The format of the file, as specified (for instance) by the UNIX file command.|
+|file_system_properties|FileSystemPropertiesType|The basic properties associated with the storage of the file on a file system.|
 
+**FileSystemProperties**
+
+|Field|Type|Description|
+|-----|----|-----------|
+|file_name|string|The name of the file, including its path and extension (if known).|
