@@ -9,7 +9,7 @@ There are two main issues with the current structure for characterizing cryptogr
   <Simple_Hash_Value>3773a88f65a5e780c8dff9cdc3a056f3</Simple_Hash_Type>
 ```
 
-* The structure has separate fields for capturing simple and fuzzy hash values, both fundamentally string values. This seems an unnecessary distinction, as simply specifying the type of a hash (e.g., SSDeep) provides the necessary context for identifying it as simple or fuzzy.
+* The structure has separate fields for capturing simple and fuzzy hash values (`Simple_Hash_Value` and `Fuzzy_Hash_Value`, respectively), both fundamentally string values. This seems an unnecessary distinction, as simply specifying the type of a hash (e.g., SSDeep) provides the necessary context for identifying it as simple or fuzzy.
 
 ### Refactoring
 
