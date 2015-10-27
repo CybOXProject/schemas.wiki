@@ -13,29 +13,25 @@ There are two main issues with the current structure for characterizing cryptogr
 
 ### Refactoring
 
-For the capture of ubiquitous hash values, we propose the creation of a new `CommonHashesType` with the following fields:
+For the capture of ubiquitous hash values, we propose the creation of a new `CommonHashesType` with the following fields. Note that this essentially takes all of the values from the existing `HashNameVocab`:
 
 |Field|Type|Description|
 |-----|----|-----------|
 |md5_value|string|Specifies an MD5 hash value.|
+|md6_value|string|Specifies an MD5 hash value.|
 |sha1_value|string|Specifies a SHA1 hash value.|
 |sha256_value|string|Specifies a SHA256 hash value.|
+|sha224_value|string|Specifies a SHA224 hash value.|
+|sha384_value|string|Specifies a SHA384 hash value.|
+|sha512_value|string|Specifies a SHA512 hash value.|
+|ssdeep_value|string|Specifies an ssdeep fuzzy hash value.|
 
-Also, we propose refactoring the existing `HashType`, so that it has the following fields:
+Accordingly, we propose renaming the existing `HashType` to `CustomHashType` (and the existing `HashesType` to `CustomHashesType`) so that it is used exclusively for custom/non-standard hash values and has the following fields:
 
 |Field|Type|Description|
 |-----|----|-----------|
-|type|ControlledVocabularyStringType|Specifies the type of hash used in the hash_value field; the default vocabulary for this field is the HashNameVocab.|
+|type|string|Specifies the name of type cryptographic hashing algorithm used to generate the value captured in the hash_value field.|
 |hash_value|string|Specifies a single cryptographic hash value, of the type defined in the type field.|
 |fuzzy_hash_structure|FuzzyHashStructureType|Enables the characterization of the key internal components of a fuzzy hash calculation with a given block size.|
 
-Accordingly, the `HashNameVocab` will be updated to `HashNameVocab-1.1` and reduced to the following values:
-
-|Value|Description|
-|-----|-----------|
-|MD6|Specifies the MD6 hashing algorithm.|
-|SHA224|Specifies the SHA224 hashing algorithm.|
-|SHA384|Specifies the SHA384 hashing algorithm.|
-|SHA512|Specifies the SHA512 hashing algorithm.|
-|SSDEEP|Specifies the SSDEEP hashing algorithm.|
 
