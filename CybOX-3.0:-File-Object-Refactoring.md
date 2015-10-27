@@ -203,7 +203,7 @@ It's an open question as to whether we should specify default extensions for the
 
 #### Notional Implementation
 
-Given the changes proposed above, the File Object in CybOX 3.0 would have the following notional implementation. Note that this includes some other potential changes, such as the [simplification of the Hashes structure from CybOX common](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-HashType-Refactoring).
+Given the changes proposed above, the File Object in CybOX 3.0 would have the following notional implementation. Note that this includes some other potential changes, such as the [refactoring of the Hashes structure from CybOX common](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-HashType-Refactoring).
 
 **FileObjectType**
 
