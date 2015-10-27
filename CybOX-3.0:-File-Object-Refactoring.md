@@ -133,7 +133,7 @@ The existing fields on the File Object and the corresponding requirement they ad
 |User_Owner|4. Operating-system specific properties|
 |Packer_List|6. File metadata|
 |Peak_Entropy|6. File metadata|
-|Sym_Links|2. Generic file system properties|
+|Sym_Links|3. File system-specific properties|
 |Byte_Runs|5. Generic file on disk properties|
 |Extracted_Features|6. File metadata|
 |Decryption_Key|6. File metadata|
@@ -219,3 +219,6 @@ Given the changes proposed above, the File Object in CybOX 3.0 would have the fo
 |Field|Type|Description|
 |-----|----|-----------|
 |file_name|string|The name of the file, including its path and extension (if known).|
+|modified_time|string|The date/time the file was last modified.|
+|accessed_time|string|The date/time the file was last accessed.|
+|created_time|string|The date/time the file was created.|
