@@ -15,7 +15,7 @@ There are two main issues with the current structure for characterizing cryptogr
 
 ### Refactoring
 
-For the capture of ubiquitous hash values, we propose the creation of a new `CommonHashesType` with the following fields. Note that this essentially takes all of the values from the existing `HashNameVocab`:
+For the capture of ubiquitous hash values, we propose the creation of a new `HashesType` with the following fields. Note that this takes all of the values from the existing `HashNameVocab`, thus permitting the deprecation of this vocabulary:
 
 |Field|Type|Description|
 |-----|----|-----------|
@@ -38,15 +38,15 @@ Accordingly, we propose renaming the existing `HashType` to `CustomHashType` (an
 
 #### Impact
 
-Each existing CybOX Object that uses the `HashListType`, e.g. the File Object, will need to be updated as a result of this change. This will likely entail the deprecation of the existing `hashes` field and the addition of a new `common_hashes` field and also a new `custom_hashes` field.
+Each existing CybOX Object that uses the `HashListType`, e.g. the File Object, will need to be updated as a result of this change. This will likely entail updating the existing `hashes` to use the new `HashesType` and the addition of a new `custom_hashes` field for the capture of custom hash values.
 
 ##### Example
 
 ```xml
 <file>
-  <common_hashes>
+  <hashes>
     <md5_value>3773a88f65a5e780c8dff9cdc3a056f3</md5_value>
-  </common_hashes>
+  </hashes>
   <custom_hashes>
     <custom_hash>
       <type>superhash</type>
