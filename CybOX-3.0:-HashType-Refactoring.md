@@ -9,11 +9,21 @@ There are two main issues with the current structure for characterizing cryptogr
   <Simple_Hash_Value>3773a88f65a5e780c8dff9cdc3a056f3</Simple_Hash_Type>
 ```
 
-* The structure has separate fields for capturing simple and fuzzy hash values, both fundamentally string values. This seems an unnecessary distinction, as specifying the type of a hash (e.g., SSDeep) provides the necessary context for identifying it as simple or fuzzy.
+* The structure has separate fields for capturing simple and fuzzy hash values, both fundamentally string values. This seems an unnecessary distinction, as simply specifying the type of a hash (e.g., SSDeep) provides the necessary context for identifying it as simple or fuzzy.
 
 ### Refactoring
 
-We propose a refactored version of the `HashType` with the following fields:
+For the capture of ubiquitous hash values, we propose the creation of a new `CommonHashesType` with the following fields:
 
 |Field|Type|Description|
 |-----|----|-----------|
+|md5_value|string|Specifies an MD5 hash value.|
+|sha1_value|string|Specifies a SHA1 hash value.|
+|sha256_value|string|Specifies a SHA256 hash value.|
+
+Also, we propose refactoring the existing `HashType`, so that it has the following fields:
+
+|Field|Type|Description|
+|-----|----|-----------|
+|type|ControlledVocabularyStringType|Specifies the type of hash used in the hash_value field; the default vocabulary for this field is the HashNameVocab.|
+|hash_value|string|Specifies a single cryptographic hash value, of the type defined in the type field.|
