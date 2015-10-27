@@ -27,3 +27,5 @@ Also, we propose refactoring the existing `HashType`, so that it has the followi
 |-----|----|-----------|
 |type|ControlledVocabularyStringType|Specifies the type of hash used in the hash_value field; the default vocabulary for this field is the HashNameVocab.|
 |hash_value|string|Specifies a single cryptographic hash value, of the type defined in the type field.|
+|fuzzy_hash_structure|FuzzyHashStructureType|Enables the characterization of the key internal components of a fuzzy hash calculation with a given block size.|
+
