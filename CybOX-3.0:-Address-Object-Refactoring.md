@@ -63,6 +63,9 @@ Based on the requirements for characterizing network addresses derived from the 
 
 Accordingly, we propose the deprecation of the existing Address Object and the creation of the following Objects. There are two options with regards to structuring the capture of IP Addresses:
 
+* Option 1: defining separate IPv4 and IPv6 Address Objects, and a more general IP Address Object that makes use of them. The benefit to this approach is that IPv4 and IPv6 addresses are less verbose when captured by themselves (they use only a single field), but the overarching IP Address Object has a more complex structure and would have to be updated each time a new IP version is defined (though this is unlikely anytime soon!).
+* Option 2: defining a base IP Address Object that is then extended by the specific IPv4 and IPv6 Address Objects. This is closer to the classical object-oriented modeling approach, and the primary benefit is that all IP Addresses would have the same structure, whether they're used to capture IPv4 and IPv6, or just a single type. The downside is that it necessitates having a separate "version" field to specify the version of IP address being captured, and that this makes the logic for the IPv4 and IPv6 Objects more complicated because this field must be restricted to a specific value.
+
 #### IP Address Object - Option 1
 A general IP address object that supports capturing either IPv4 or IPv6 addresses and netmasks. This Object will import and use the IPv4 Address Object and IPv6 Address Object to represent a logical OR between an IPv4 address and IPv6 address.
 
@@ -151,7 +154,7 @@ A general IP address object that supports capturing either IPv4 or IPv6 addresse
 ```json
 {   
     "ip_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329/128",
-    "type" : "ipv6"
+    "version" : "ipv6"
 }
 ```
 
@@ -165,19 +168,19 @@ Supports capturing ONLY IPv4 addresses and netmasks. A restriction on the IP Add
 |Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
 |ip_address|string|A single IPv4 address value.|CIDR|
-|type|restricted to "ipv4"|n/a|n/a|
+|version|restricted to "ipv4"|n/a|n/a|
 
 ##### Examples
 
 ```json
 {
     "ip_address" : "192.168.1.1/32",
-    "type" : "ipv4"
+    "version" : "ipv4"
 }
 ```
 
 #### IPv6 Address Object - Option 2
-Supports capturing ONLY IPv6 addresses and netmasks. 
+Supports capturing ONLY IPv6 addresses and netmasks. A restriction on the IP Address Object.
 
 *Notional Implementation*
 
@@ -186,14 +189,14 @@ Supports capturing ONLY IPv6 addresses and netmasks.
 |Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
 |ip_address|string|A single IPv6 address value.|CIDR|
-|type|restricted to "ipv6"|n/a|n/a|
+|version|restricted to "ipv6"|n/a|n/a|
 
 ##### Examples
 
 ```json
 {
     "ip_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329/128",
-    "type" : "ipv6"
+    "version" : "ipv6"
 }
 ```
 
