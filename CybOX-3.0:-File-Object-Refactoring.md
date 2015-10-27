@@ -203,13 +203,14 @@ It's an open question as to whether we should specify default extensions for the
 
 #### Notional Implementation
 
-Given the changes proposed above, the File Object in CybOX 3.0 would have the following notional implementation. Note that this includes some other potential changes, such as the simplification of the Hashes structure from CybOX common.
+Given the changes proposed above, the File Object in CybOX 3.0 would have the following notional implementation. Note that this includes some other potential changes, such as the [simplification of the Hashes structure from CybOX common](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-HashType-Refactoring).
 
 **FileObjectType**
 
 |Field|Type|Description|
 |-----|----|-----------|
-|hashes|HashesType|The cryptographic hashes of the file.|
+|common_hashes|CommonHashesType|Common cryptographic hashes of the file, including MD5, SHA1, and SHA256.|
+|other_hashes|HashesType|Other, less common (including custom) hashes of the file.|
 |size|int|The size of the file, in bytes.|
 |format|string|The format of the file, as specified (for instance) by the UNIX file command.|
 |file_system_properties|FileSystemPropertiesType|The basic properties associated with the storage of the file on a file system.|
