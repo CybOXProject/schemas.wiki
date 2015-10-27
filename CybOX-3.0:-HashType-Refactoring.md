@@ -29,3 +29,13 @@ Also, we propose refactoring the existing `HashType`, so that it has the followi
 |hash_value|string|Specifies a single cryptographic hash value, of the type defined in the type field.|
 |fuzzy_hash_structure|FuzzyHashStructureType|Enables the characterization of the key internal components of a fuzzy hash calculation with a given block size.|
 
+Accordingly, the `HashNameVocab` will be updated to `HashNameVocab-1.1` and reduced to the following values:
+
+|Value|Description|
+|-----|-----------|
+|MD6|Specifies the MD6 hashing algorithm.|
+|SHA224|Specifies the SHA224 hashing algorithm.|
+|SHA384|Specifies the SHA384 hashing algorithm.|
+|SHA512|Specifies the SHA512 hashing algorithm.|
+|SSDEEP|Specifies the SSDEEP hashing algorithm.|
+
