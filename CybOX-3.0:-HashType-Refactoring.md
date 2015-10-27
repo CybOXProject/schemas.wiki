@@ -11,7 +11,7 @@ There are two main issues with the current structure for characterizing cryptogr
 
 * The structure has separate fields for capturing simple and fuzzy hash values (`Simple_Hash_Value` and `Fuzzy_Hash_Value`, respectively), both fundamentally string values. This seems an unnecessary distinction, as simply specifying the type of a hash (e.g., SSDeep) provides the necessary context for identifying it as simple or fuzzy.
 
-* Patterning against the structure is semantically confusing, since a pattern must be written against the `Type` and `*_Hash_Value` fields. 
+* Patterning against the structure is semantically confusing, since a pattern must be written against both the `Type` and `*_Hash_Value` fields. 
 
 ### Refactoring
 
