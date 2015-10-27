@@ -63,6 +63,32 @@ Based on the requirements for characterizing network addresses derived from the 
 
 Accordingly, we propose the deprecation of the existing Address Object and the creation of the following Objects:
 
+#### IP Address Object
+A general IP address object supports capturing either IPv4 or IPv6 addresses and netmasks. This Object will import and use the IPv4 Address Object and IPv6 Address Object to represent a logical OR between an IPv4 address and IPv6 address.
+
+*Notional Implementation*
+
+**IPAddressObject**
+
+|Field Name|Type|Description|
+|----|----|-----------|
+|ip_address|IPAddress|A single IPv4 or IPv6 address value.|
+
+**IPAddress**
+
+|Field Name|Type|Description|
+|----|----|-----------|
+|ipv4_address|IPv4AddressObject|A single IPv4 address value. This field OR the ipv6_address field may be used (not both).|
+|ipv6_address|IPv6AddressObject|A single IPv6 address value. This field OR the ipv4_address field may be used (not both).|
+
+##### Examples
+
+```json
+{
+    "ip_address" : {"ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329/128"}
+}
+```
+
 #### IPv4 Address Object
 Supports capturing ONLY IPv4 addresses and netmasks. 
 
@@ -98,32 +124,6 @@ Supports capturing ONLY IPv6 addresses and netmasks.
 ```json
 {
     "ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329/128"
-}
-```
-
-#### IP Address Object
-A general IP address object supports capturing either IPv4 or IPv6 addresses and netmasks. This Object will import and use the IPv4 Address Object and IPv6 Address Object to represent a logical OR between an IPv4 address and IPv6 address.
-
-*Notional Implementation*
-
-**IPAddressObject**
-
-|Field Name|Type|Description|
-|----|----|-----------|
-|ip_address|IPAddress|A single IPv4 or IPv6 address value.|
-
-**IPAddress**
-
-|Field Name|Type|Description|
-|----|----|-----------|
-|ipv4_address|IPv4AddressObject|A single IPv4 address value. This field OR the ipv6_address field may be used (not both).|
-|ipv6_address|IPv6AddressObject|A single IPv6 address value. This field OR the ipv4_address field may be used (not both).|
-
-##### Examples
-
-```json
-{
-    "ip_address" : {"ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329/128"}
 }
 ```
 
