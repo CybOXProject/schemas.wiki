@@ -36,7 +36,7 @@ Accordingly, we propose renaming the existing `HashType` to `CustomHashType` (an
 
 #### Impact
 
-Each existing CybOX Object that uses the `HashListType`, e.g. the File Object, will need to be updated as a result of this change. This will likely entail the deprecation of the existing 'Hashes' field and the addition of a new 'Common_Hashes' field and also a new 'Custom_Hashes' field.
+Each existing CybOX Object that uses the `HashListType`, e.g. the File Object, will need to be updated as a result of this change. This will likely entail the deprecation of the existing `hashes` field and the addition of a new `common_hashes` field and also a new `custom_hashes` field.
 
 ##### Example
 
