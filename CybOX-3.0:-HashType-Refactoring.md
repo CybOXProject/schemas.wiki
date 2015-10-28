@@ -1,6 +1,6 @@
 ### Issue Description
 
-There are two main issues with the current structure for characterizing cryptographic hashes in CybOX, the [HashType](http://stixproject.github.io/data-model/1.2/cyboxCommon/HashType/):
+There are several issues with the current structure for characterizing cryptographic hashes in CybOX, the [HashType](http://stixproject.github.io/data-model/1.2/cyboxCommon/HashType/):
 
 * The structure is overly verbose and heavyweight for the capture and parsing of ubiquitous types of hash values such as MD5, SHA1, and SHA256; it is arguable that these are by far the most prevalent types of hashes in cyber threat related characterization today. Currently, users must first specify the correct value from the default `HashNameVocab` vocabulary, populate the `Type` field with this value and set its xsi:type to point to the vocabulary, and then finally populate the `Simple_Hash_Value` field with the actual hash value:
 
