@@ -36,9 +36,6 @@ Accordingly, we propose renaming the existing `HashType` to `CustomHashType` (an
 |hash_value|string|Specifies a single cryptographic hash value, of the type defined in the type field.|
 |fuzzy_hash_structure|FuzzyHashStructureType|Enables the characterization of the key internal components of a fuzzy hash calculation with a given block size.|
 
-#### Impact
-
-Each existing CybOX Object that uses the `HashListType`, e.g. the File Object, will need to be updated as a result of this change. This will likely entail updating the existing `hashes` to use the new `HashesType` and the addition of a new `custom_hashes` field for the capture of custom hash values.
 
 ##### Example
 
@@ -51,5 +48,21 @@ Each existing CybOX Object that uses the `HashListType`, e.g. the File Object, w
 }
 ```
 
+#### Impact
 
+Each existing CybOX Object that uses the `HashListType` (full list below) will need to be updated as a result of this change. This will likely entail updating the existing `hashes` to use the new `HashesType` and the addition of a new `custom_hashes` field for the capture of custom hash values.
 
+The only discrepancy with this approach is that the `StreamType` in the Windows File Object is currently an *extension* of the `HashListType`. Accordingly, it will be updated to be an extension of the new `HashesType`.
+
+#### Object List
+
+|Object|Field|
+|------|-----|
+|Artifact|[Hashes](http://stixproject.github.io/data-model/1.2/ArtifactObj/ArtifactObjectType/)|
+|File|[Hashes](http://stixproject.github.io/data-model/1.2/FileObj/FileObjectType/)|
+|Memory|[Hashes](http://stixproject.github.io/data-model/1.2/MemoryObj/MemoryObjectType/)|
+|PDF File|[Hashes](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFIndirectObjectType/)|
+|PDF File|[Hashes](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFXRefTableType/)|
+|PDF File|[Hashes](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFTrailerType/)|
+|Win Executable File|[Hashes](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFTrailerType/)|
+|Win Service|[Service_DLL_Hashes](http://stixproject.github.io/data-model/1.2/WinServiceObj/WindowsServiceObjectType/)|
