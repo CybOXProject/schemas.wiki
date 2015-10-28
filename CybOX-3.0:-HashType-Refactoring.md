@@ -15,7 +15,7 @@ There are several issues with the current structure for characterizing cryptogra
 
 ### Refactoring
 
-For the capture of ubiquitous hash values, we propose the creation of a new `HashesType` with the following fields. Note that this takes all of the values from the existing `HashNameVocab`, thus permitting the deprecation of this vocabulary:
+For the capture of ubiquitous hash values, we propose the creation of a new `HashesType` with the following fields. Note that this takes all of the values from the existing `HashNameVocab-1.0`, thus permitting the deprecation of this vocabulary:
 
 |Field|Type|Description|
 |-----|----|-----------|
@@ -42,18 +42,13 @@ Each existing CybOX Object that uses the `HashListType`, e.g. the File Object, w
 
 ##### Example
 
-```xml
-<file>
-  <hashes>
-    <md5_value>3773a88f65a5e780c8dff9cdc3a056f3</md5_value>
-  </hashes>
-  <custom_hashes>
-    <custom_hash>
-      <type>superhash</type>
-      <hash_value>f49125dac3:352bb35ffrca2:a123dc4599245</type>
-    </custom_hash>
-  </custom_hashes>
-</file>
+```json
+{
+  "file" : {"hashes" : {"md5_value":"3773a88f65a5e780c8dff9cdc3a056f3"},
+            "custom_hashes" : [{"type" : "superhash",        
+                                         "hash_value":"f49125dac3:352bb35ffrca2:a123dc4599245"}]
+           }
+}
 ```
 
 
