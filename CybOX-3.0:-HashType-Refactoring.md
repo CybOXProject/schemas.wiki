@@ -52,7 +52,7 @@ Accordingly, we propose renaming the existing `HashType` to `CustomHashType` (an
 
 Each existing CybOX Object that uses the `HashListType` (full list below) will need to be updated as a result of this change. This will likely entail updating the existing `hashes` to use the new `HashesType` and the addition of a new `custom_hashes` field for the capture of custom hash values.
 
-The only discrepancy with this approach is that the `StreamType` in the Windows File Object is currently an *extension* of the `HashListType`. Accordingly, it will no longer be an extension of the `HashListType`, and instead will have the new `hashes` and `custom_hashes` fields added (as with the other Objects).
+The only discrepancy with this approach is that the `StreamType` in the Windows File Object is currently an *extension* of the `HashListType`. Accordingly, it will no longer be an extension of the `HashListType`, and instead will have the new `hashes` and `custom_hashes` fields added (as with the other Objects). This will also be more semantically accurate, as an NTFS alternate data stream is not a type of hash.
 
 #### Object List
 
