@@ -64,5 +64,12 @@ The only discrepancy with this approach is that the `StreamType` in the Windows 
 |PDF File|[Hashes](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFIndirectObjectType/)|
 |PDF File|[Hashes](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFXRefTableType/)|
 |PDF File|[Hashes](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFTrailerType/)|
-|Win Executable File|[Hashes](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFTrailerType/)|
+|Win Executable File|[Hashes](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/DOSHeaderType/)|
+|Win Executable File|[Hashes](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/PEOptionalHeaderType/)|
+|Win Executable File|[Header_Hashes](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/PESectionType/)|
+|Win Executable File|[Data_Hashes](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/PESectionType/)|
+|Win Executable File|[Hashes](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/PEFileHeaderType/)|
+|Win Executable File|[Hashes](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/PEResourceType/)|
+|Win Executable File|[Hashes](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/PEHeadersType/)|
 |Win Service|[Service_DLL_Hashes](http://stixproject.github.io/data-model/1.2/WinServiceObj/WindowsServiceObjectType/)|
+|Win Task|[Exec_Program_Hashes](http://stixproject.github.io/data-model/1.2/WinTaskObj/IExecActionType/)|
