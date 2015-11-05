@@ -20,7 +20,7 @@ For the capture of ubiquitous hash values, we propose the refactoring of the exi
 |Field|Type|Description|
 |-----|----|-----------|
 |type|CryptographicHashEnum|Specifies the name of a standard cryptographic hashing algorithm, as captured in the CryptographicHashEnum, used to generate the value captured in the hash_value field. This field OR the custom_type field must be used, but not both.|
-|custom_type|Specifies the name of a custom cryptographic hashing algorithm, or one whose name is not found in the CryptographicHashEnum. This field OR the type field must be used, but not both.
+|custom_type|string|Specifies the name of a custom cryptographic hashing algorithm, or one whose name is not found in the CryptographicHashEnum. This field OR the type field must be used, but not both.
 |hash_value|string|Specifies a single cryptographic hash value, of the type defined in the type or custom_type fields.|
 |fuzzy_hash_structure|FuzzyHashStructureType|Enables the characterization of the key internal components of a fuzzy hash calculation with a given block size.|
 
