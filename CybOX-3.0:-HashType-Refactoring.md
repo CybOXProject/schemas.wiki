@@ -15,7 +15,7 @@ There are several issues with the current structure for characterizing cryptogra
 
 ### Refactoring
 
-For the capture of ubiquitous hash values, we propose the refactoring of the existing `HashType` to contain only the following fields. 
+For simplifying the capture of hash values, we propose the refactoring of the existing `HashType` to contain only the following fields. 
 
 |Field|Type|Description|
 |-----|----|-----------|
