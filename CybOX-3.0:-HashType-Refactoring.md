@@ -15,44 +15,46 @@ There are several issues with the current structure for characterizing cryptogra
 
 ### Refactoring
 
-For the capture of ubiquitous hash values, we propose the creation of a new `HashesType` with the following fields. Note that this takes all of the values from the existing `HashNameVocab-1.0`, thus permitting the deprecation of this vocabulary:
+For the capture of ubiquitous hash values, we propose the refactoring of the existing `HashType` to contain only the following fields. 
 
 |Field|Type|Description|
 |-----|----|-----------|
-|md5_value|string|Specifies an MD5 hash value.|
-|md6_value|string|Specifies an MD5 hash value.|
-|sha1_value|string|Specifies a SHA1 hash value.|
-|sha256_value|string|Specifies a SHA256 hash value.|
-|sha224_value|string|Specifies a SHA224 hash value.|
-|sha384_value|string|Specifies a SHA384 hash value.|
-|sha512_value|string|Specifies a SHA512 hash value.|
-|ssdeep_value|string|Specifies an ssdeep fuzzy hash value.|
-
-Accordingly, we propose renaming the existing `HashType` to `CustomHashType` (and the existing `HashListType` to `CustomHashesType`) so that it is used exclusively for custom/non-standard hash values and has the following fields:
-
-|Field|Type|Description|
-|-----|----|-----------|
-|type|string|Specifies the name of type cryptographic hashing algorithm used to generate the value captured in the hash_value field.|
-|hash_value|string|Specifies a single cryptographic hash value, of the type defined in the type field.|
+|type|CryptographicHashEnum|Specifies the name of a standard cryptographic hashing algorithm, as captured in the CryptographicHashEnum, used to generate the value captured in the hash_value field. This field OR the custom_type field must be used, but not both.|
+|custom_type|Specifies the name of a custom cryptographic hashing algorithm, or one whose name is not found in the CryptographicHashEnum. This field OR the type field must be used, but not both.
+|hash_value|string|Specifies a single cryptographic hash value, of the type defined in the type or custom_type fields.|
 |fuzzy_hash_structure|FuzzyHashStructureType|Enables the characterization of the key internal components of a fuzzy hash calculation with a given block size.|
+
+Accordingly, the new `CryptographicHashEnum` will take all of the values from the existing `HashNameVocab-1.0`, thus permitting the deprecation of this vocabulary:
+
+|Value|Description|
+|-----|-----------|
+|md5|string|Specifies an MD5 hash value.|
+|md6|string|Specifies an MD5 hash value.|
+|sha1|string|Specifies a SHA1 hash value.|
+|sha256|string|Specifies a SHA256 hash value.|
+|sha224|string|Specifies a SHA224 hash value.|
+|sha384|string|Specifies a SHA384 hash value.|
+|sha512|string|Specifies a SHA512 hash value.|
+|ssdeep|string|Specifies an ssdeep fuzzy hash value.|
+
+Note that the structure of the existing `HashListType` will be unchanged, though it will make use of the updated `HashType`.
 
 
 ##### Example
 
 ```json
 {
-  "file" : {"hashes" : {"md5_value":"3773a88f65a5e780c8dff9cdc3a056f3"},
-            "custom_hashes" : [{"type" : "superhash",        
-                                         "hash_value":"f49125dac3:352bb35ffrca2:a123dc4599245"}]
+  "file" : {"hashes" : [{"type":"md5",
+                         "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"},
+                        {"custom_type" : "superhash",        
+                         "hash_value":"f49125dac3:352bb35ffrca2:a123dc4599245"}]
            }
 }
 ```
 
 #### Impact
 
-Each existing CybOX Object that uses the `HashListType` (full list below) will need to be updated as a result of this change. This will likely entail updating the existing `hashes` to use the new `HashesType` and the addition of a new `custom_hashes` field for the capture of custom hash values.
-
-The only discrepancy with this approach is that the `StreamType` in the Windows File Object is currently an *extension* of the `HashListType`. Accordingly, it will no longer be an extension of the `HashListType`, and instead will have the new `hashes` and `custom_hashes` fields added (as with the other Objects). This will also be more semantically accurate, as an NTFS alternate data stream is not a type of hash.
+The biggest direct impact is that existing users of the Objects that make use of the `HashType` or `HashListType` will have to update their code and/or tooling to take this approach into account. The Objects themselves will not need to be directly updated on account of this change, as they will still use the `HashListType` and/or `HashType` from CybOX Common.
 
 #### Object List
 
