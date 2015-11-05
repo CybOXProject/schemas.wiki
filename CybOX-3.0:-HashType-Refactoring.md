@@ -45,13 +45,12 @@ Note that the structure of the existing `HashListType` will be unchanged, though
 ```json
 {
   "$schema":"http://json-schema.org/draft-04/schema#",
-  "definitions":{ "CryptographicHashEnum":{"type":"string", "enum": ["md5", "md6", "sha1","sha256", "sha224", "sha384", "sha512", "ssdeep"]}
-   }
+  "definitions":{ "CryptographicHashEnum":{"type":"string", "enum": ["md5", "md6", "sha1","sha256", "sha224", "sha384", "sha512", "ssdeep"]}},
   "type":"object",
   "properties":{"type":{"$ref":"#/definitions/CryptographicHashEnum"}, 
                 "custom_hash":{"type":"string"},
                 "hash_value":{"type":"string"}},
-   "required":["hash_value"]
+   "required":["hash_value"],
    "oneOf":[{"required":["type"]}, 
             {"required":["custom_type"]}]
 }
