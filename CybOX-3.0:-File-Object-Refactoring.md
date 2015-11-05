@@ -209,8 +209,7 @@ Given the changes proposed above, the File Object in CybOX 3.0 would have the fo
 
 |Field|Type|Description|
 |-----|----|-----------|
-|common_hashes|CommonHashesType|Common cryptographic hashes of the file,  such as MD5 and SHA1.|
-|custom_hashes|HashesType|Custom or non-standard hashes of the file.|
+|hashes|HashListType|Cryptographic hashes of the file,  such as MD5 and SHA1.|
 |size|int|The size of the file, in bytes.|
 |format|string|The format of the file, as specified (for instance) by the UNIX file command.|
 |file_system_properties|FileSystemPropertiesType|The basic properties associated with the storage of the file on a file system.|
