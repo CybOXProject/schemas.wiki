@@ -15,8 +15,8 @@ The existing fields on the File Object and the corresponding requirement ([descr
 
 |Field|Applicable Requirement|
 |-----|--------------|
-|is_packed|6. File metadata|
-|is_masqueraded|6. File metadata|
+|is_packed|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
+|is_masqueraded|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 |File_Name|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
 |File_Path|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
 |Device_Path|4. Operating-system specific properties|
@@ -26,22 +26,22 @@ The existing fields on the File Object and the corresponding requirement ([descr
 |Magic_Number|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
 |File_Format|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
 |Hashes|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
-|Digital_Signatures|6. File metadata|
+|Digital_Signatures|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 |Modified_Time|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
 |Accessed_Time|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
 |Created_Time|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
 |File_Attributes_List|4. Operating-system specific properties|
 |Permissions|3. File system-specific properties|
 |User_Owner|4. Operating-system specific properties|
-|Packer_List|6. File metadata|
-|Peak_Entropy|6. File metadata|
+|Packer_List|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
+|Peak_Entropy|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 |Sym_Links|3. File system-specific properties|
 |Byte_Runs|5. Generic file on disk properties|
-|Extracted_Features|6. File metadata|
+|Extracted_Features|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 |Decryption_Key|6. File metadata|
-|Compression_Method|6. File metadata|
-|Compression_Version|6. File metadata|
-|Compression_Comment|6. File metadata|
+|Compression_Method|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
+|Compression_Version|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
+|Compression_Comment|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 
 ### Refactoring
 
