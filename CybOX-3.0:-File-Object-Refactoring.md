@@ -38,7 +38,7 @@ The existing fields on the File Object and the corresponding requirement ([descr
 |Sym_Links|3. File system-specific properties|
 |Byte_Runs|5. Generic file on disk properties|
 |Extracted_Features|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
-|Decryption_Key|6. File metadata|
+|Decryption_Key|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 |Compression_Method|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 |Compression_Version|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 |Compression_Comment|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
