@@ -22,10 +22,10 @@ The existing fields on the File Object and the corresponding requirement ([descr
 |Device_Path|4. Operating-system specific properties|
 |Full_Path|2. Generic file system properties|
 |File_Extension|2. Generic file system properties|
-|Size_In_Bytes|1. Generic file properties|
-|Magic_Number|1. Generic file properties|
-|File_Format|1. Generic file properties|
-|Hashes|1. Generic file properties|
+|Size_In_Bytes|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
+|Magic_Number|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
+|File_Format|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
+|Hashes|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
 |Digital_Signatures|6. File metadata|
 |Modified_Time|2. Generic file system properties|
 |Accessed_Time|2. Generic file system properties|
