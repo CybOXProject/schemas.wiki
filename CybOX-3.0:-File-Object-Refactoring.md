@@ -11,7 +11,7 @@ Before delving into potential solutions for the issues highlighted above, it is 
 
 #### Existing Fields
 
-The existing fields on the File Object and the corresponding requirement ([described here](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements)) they address are given in the table below.
+The existing fields on the File Object and the corresponding requirement they address are given in the table below.
 
 |Field|Applicable Requirement|
 |-----|--------------|
