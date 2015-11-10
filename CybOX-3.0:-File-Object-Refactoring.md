@@ -7,109 +7,11 @@ There are several existing issues around the current implementation of the [File
 
 ### File Object Requirements
 
-Before delving into potential solutions for the issues highlighted above, it is useful to discuss the requirements around the File Object in CybOX, as we see them today. Based on our defined use cases, in an ideal scenario, the File Object should be able to capture: 
-
-#### 1. Generic file properties (i.e., as a "chunk of bits")
-
-**Properties/Types**
-* Hashes
-* Size
-* Format information (MIMEType, etc.)
-
-**Applicable use cases**
-* Indicator sharing
-* Malware characterization
-* Digital forensics
-
-**Comments**
-
-These are the most basic and therefore widely-used file properties, so its critical that we model them correctly.
-
-#### 2. Generic file system properties
-
-**Properties/Types**
-* Name
-* Size on disk
-* Location on disk
-* Symbolic links
-
-**Applicable use cases**
-* Indicator sharing
-* Malware characterization
-* Digital forensics
-
-**Comments**
-
-These properties are also widely utilized and necessary for various use cases, so they're also important to model accurately. It may be useful to produce a cross-walk of various commonly used file systems and their properties to ensure that we're capturing the right set of properties that are common between them.
-
-#### 3. File-system specific properties
-
-**Properties/Types**  
-* NTFS-specific properties
-    * Permissions
-* EXT2/3/4 specific properties
-    * Permissions
-
-**Applicable use cases**
-* Malware characterization
-* Digital forensics
-
-**Comments**
-
-Deciding which file systems to model and capture properties of is a difficult task owing to the many different file systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support file-system specific properties only via a user-defined extension point (e.g., as key/value pairs).
-
-#### 4. Operating-system specific properties
-
-**Properties/Types**
-* Windows-specific properties
-    * Device path
-* Unix-specific properties
-    * Mount point
-
-**Applicable use cases**
-* Malware characterization
-* Digital forensics
-
-**Comments**
-
-Deciding which operating systems to capture file-related properties of is a difficult task owing to the many different operating systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support operating system specific file properties only via a user-defined extension point (e.g., as key/value pairs).
-
-#### 5. Generic file on disk properties
-
-**Properties/Types**
-* Sector allocation (i.e. the disk sectors that the file occupies)
-
-**Applicable use cases**
-* Digital forensics
-
-**Comments**
-
-There are likely other types of properties that can be captured here. We'll likely need to delve more into the digital forensics use cases before we understand whether our coverage in this respect is complete.
-
-#### 6. File metadata
-
-**Properties/Types**
-* Digital signature information
-* Computed information
-    * Entropy
-* File packaging information
-    * Compression
-    * Encryption
-    * Binary packing
-* Extracted information
-    * Strings
-
-**Applicable use cases**
-* Malware characterization
-* Digital forensics
-
-**Comments**
-
-There exists the possibility for capturing a wide variety of metadata around files, most of which is specific to a particular domain (e.g., packing information is mostly relevant for malware characterization) or use case. Accordingly, we'll want to properly scope and define how we deal with this category and its corresponding properties. One possibility (similar to the capture of file system and operating system specific properties) is to have an extension point for file metadata, with a few standard key/value pairs, but that is largely left open for content producers.
+Before delving into potential solutions for the issues highlighted above, it is useful to discuss the requirements around the File Object in CybOX, as we see them today. Based on our defined use cases, in an ideal scenario, the File Object should be able to capture the types of properties [described here](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements).
 
 #### Existing Fields
 
-The existing fields on the File Object and the corresponding requirement they address are given in the table below.
+The existing fields on the File Object and the corresponding requirement ([described here](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements)) they address are given in the table below.
 
 |Field|Applicable Requirement|
 |-----|--------------|
