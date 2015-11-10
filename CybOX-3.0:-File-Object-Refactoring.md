@@ -31,12 +31,12 @@ The existing fields on the File Object and the corresponding requirement ([descr
 |Accessed_Time|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
 |Created_Time|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
 |File_Attributes_List|4. [Operating-system specific properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#4-operating-system-specific-properties)|
-|Permissions|3. File system-specific properties|
+|Permissions|3. [File system-specific properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#3-file-system-specific-properties)|
 |User_Owner|4. [Operating-system specific properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#4-operating-system-specific-properties)|
 |Packer_List|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 |Peak_Entropy|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
-|Sym_Links|3. File system-specific properties|
-|Byte_Runs|5. Generic file on disk properties|
+|Sym_Links|3. [File system-specific properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#3-file-system-specific-properties)|
+|Byte_Runs|5. [Generic file on disk properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#5-generic-file-on-disk-properties)|
 |Extracted_Features|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 |Decryption_Key|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
 |Compression_Method|6. [File metadata](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#6-file-metadata)|
