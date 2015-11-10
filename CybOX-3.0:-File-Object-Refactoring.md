@@ -17,19 +17,19 @@ The existing fields on the File Object and the corresponding requirement ([descr
 |-----|--------------|
 |is_packed|6. File metadata|
 |is_masqueraded|6. File metadata|
-|File_Name|2. Generic file system properties|
-|File_Path|2. Generic file system properties|
+|File_Name|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
+|File_Path|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
 |Device_Path|4. Operating-system specific properties|
-|Full_Path|2. Generic file system properties|
-|File_Extension|2. Generic file system properties|
+|Full_Path|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
+|File_Extension|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
 |Size_In_Bytes|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
 |Magic_Number|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
 |File_Format|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
 |Hashes|1. [Generic file properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#1-generic-file-properties-ie-as-a-chunk-of-bits)|
 |Digital_Signatures|6. File metadata|
-|Modified_Time|2. Generic file system properties|
-|Accessed_Time|2. Generic file system properties|
-|Created_Time|2. Generic file system properties|
+|Modified_Time|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
+|Accessed_Time|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
+|Created_Time|2. [Generic file system properties](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Requirements#2-generic-file-system-properties)|
 |File_Attributes_List|4. Operating-system specific properties|
 |Permissions|3. File system-specific properties|
 |User_Owner|4. Operating-system specific properties|
