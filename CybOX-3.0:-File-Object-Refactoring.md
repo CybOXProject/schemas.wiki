@@ -1,9 +1,10 @@
 ### Issue Description
-There are several existing issues around the current implementation of the [File Object](http://stixproject.github.io/data-model/1.2/FileObj/FileObjectType/):
+There are several existing issues around the current implementation of the [File Object](http://stixproject.github.io/data-model/1.2/FileObj/FileObjectType/) and its subclasses:
 
 1. It conflates generic properties of a file (e.g., hashes) with those that are specific to its representation on a file system or disk (e.g., file_name).
 1. The current file path related fields (e.g., file_path, full_path) overlap and are difficult to use consistently.
 1. There are certain fields  (e.g., device_path) that may be specific to Windows and no other platforms.
+1. There currently exist many subclasses of the File Object, making it difficult to understand which Object should be used in which situation, and also leading to some semantic inconsistencies (e.g., should the Windows Executable File Object really be a subclass of the Windows File Object?).
 
 ### File Object Requirements
 
@@ -92,6 +93,18 @@ If one wishes to test for a particular component of the file, such as its name o
 #### Operating system-specific fields
 
 This is primarily in relation to the Device_Path field - the concept of devices and corresponding device paths is one that is exclusive to Windows. Accordingly, it doesn't make sense to have as part of a generic File Object. The most sensible solution is to have an extension point on the File Object for these types of properties, and to relegate such properties to this extension point. 
+
+#### Excessive subclassing
+
+The following represents the full hierarchy of File-related Objects as they exist in CybOX:
+
+* File
+  * Archive File
+  * Image File
+  * PDF File
+  * Unix File
+  * Windows File
+      * Windows Executable File
 
 #### Extension points
 
