@@ -19,7 +19,7 @@ These are the most basic and therefore widely-used file properties, so its criti
 **Properties/Types**
 * Name
 * Size on disk
-* Location on disk
+* Location on disk (path)
 * Symbolic links
 
 **Applicable use cases**
@@ -45,7 +45,10 @@ These properties are also widely utilized and necessary for various use cases, s
 
 **Comments**
 
-Deciding which file systems to model and capture properties of is a difficult task owing to the many different file systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support file-system specific properties only via a user-defined extension point (e.g., as key/value pairs).
+Deciding which file systems to model and capture properties of is a difficult task owing to the many different file systems in use today. Accordingly, we feel that we realistically have two options in this regard:
+
+* Support file-system specific properties ONLY via a user-defined extension point (e.g., as key/value pairs).
+* Include some default, commonly used extensions (e.g., NTFS and EXT3), but leave the rest to be implemented via a user-defined extension point (e.g., as key/value pairs)
 
 #### 4. Operating-system specific properties
 
@@ -61,7 +64,10 @@ Deciding which file systems to model and capture properties of is a difficult ta
 
 **Comments**
 
-Deciding which operating systems to capture file-related properties of is a difficult task owing to the many different operating systems in use today. Accordingly, it may be sensible to keep this out of the scope of the CybOX File Object, and support operating system specific file properties only via a user-defined extension point (e.g., as key/value pairs).
+Deciding which operating systems to capture file-related properties of is a difficult task owing to the many different operating systems in use today. Accordingly, we feel that we realistically have two options in this regard:
+
+* Support operating-system specific properties ONLY via a user-defined extension point (e.g., as key/value pairs).
+* Include some default, commonly used extensions (e.g., Windows and Unix), but leave the rest to be implemented via a user-defined extension point (e.g., as key/value pairs)
 
 #### 5. Generic file on disk properties
 
