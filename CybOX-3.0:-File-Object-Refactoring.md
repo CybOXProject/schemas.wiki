@@ -163,10 +163,11 @@ A basic set of common file system properties.
 
 #### NTFSFileExtension
 
-A default extension point for capturing properties specific to the storage of the file on the NTFS file system.
+A default extension point for capturing properties specific to the storage of the file on the NTFS file system. An extension of the `FileExtension` class.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
+|type|string|1|Specifies the type of this extension; required and MUST be set to 'NTFSFileExtension'|
 |sid|string|0-1|The security ID (SID) value assigned to the file.|
 |alternate_data_stream|AlternateDataStream|0-N|An NTFS alternate data stream that exists for the file.|
 
@@ -177,3 +178,8 @@ Specifies the properties associated with NTFS alternate data streams. Contains t
 #### PEBinaryFileExtension
 
 A default extension point for capturing PE-binary specific properties that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [WindowsExecutableFileObject](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/WindowsExecutableFileObjectType/).
+
+|Field|Type|Multiplicity|Description|
+|-----|----|------------|-----------|
+|type|string|1|Specifies the type of this extension; required and MUST be set to 'PEBinaryFileExtension'|
+
