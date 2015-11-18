@@ -135,6 +135,8 @@ It's an open question as to whether we should specify default extensions for eac
 
 Given the changes proposed above, the File Object in CybOX 3.0 would have the following notional implementation, consisting of a set of default properties that cover basic file properties and file system properties, with extension points for everything else. Note that this includes some other potential changes, such as the [refactoring of the Hashes structure from CybOX common](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-HashType-Refactoring).
 
+![Refactored File Object](https://raw.githubusercontent.com/CybOXProject/cyboxproject.github.io/9682ce28c09c65bfb136a26baf59e26fbe03bd53/cybox3.0/file_object_refactoring.png)
+
 **FileObject**
 
 |Field|Type|Description|
