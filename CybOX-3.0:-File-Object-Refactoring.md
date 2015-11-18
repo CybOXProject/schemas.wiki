@@ -123,6 +123,7 @@ As alluded to above, one of the most sensible ways to support the different prop
     * Unix-specific properties
 * File system-specific properties
 * File metadata
+    * Generic file metadata
     * Image file metadata
     * Document file metadata
     * Executable binary file metadata
