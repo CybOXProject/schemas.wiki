@@ -139,6 +139,8 @@ Given the changes proposed above, the File Object in CybOX 3.0 would have the fo
 
 **FileObject**
 
+The new top-level File Object.
+
 |Field|Type|Description|
 |-----|----|-----------|
 |hashes|HashListType|Cryptographic hashes of the file,  such as MD5 and SHA1.|
@@ -147,6 +149,8 @@ Given the changes proposed above, the File Object in CybOX 3.0 would have the fo
 |file_system_properties|FileSystemProperties|The basic properties associated with the storage of the file on a file system.|
 
 **FileSystemProperties**
+
+A basic set of common file system properties.
 
 |Field|Type|Description|
 |-----|----|-----------|
