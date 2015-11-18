@@ -81,7 +81,7 @@ Deciding which operating systems to capture file-related properties of is a diff
 
 There are likely other types of properties that can be captured here. We'll likely need to delve more into the digital forensics use cases before we understand whether our coverage in this respect is complete.
 
-#### 6. File metadata
+#### 6. Generic File metadata
 
 **Properties/Types**
 * Digital signature information
@@ -101,3 +101,24 @@ There are likely other types of properties that can be captured here. We'll like
 **Comments**
 
 There exists the possibility for capturing a wide variety of metadata around files, most of which is specific to a particular domain (e.g., packing information is mostly relevant for malware characterization) or use case. Accordingly, we'll want to properly scope and define how we deal with this category and its corresponding properties. One possibility (similar to the capture of file system and operating system specific properties) is to have an extension point for file metadata, with a few standard key/value pairs, but that is largely left open for content producers.
+
+#### 7. Context-specific file metadata
+
+**Properties/Types**
+* Image file metadata
+    * EXIF
+* Document file metadata
+    * PDF
+    * DOCX
+* Executable binary file metadata
+    * PE
+    * ELF
+
+**Applicable use cases**
+* Malware characterization
+* Digital forensics
+
+**Comments**
+
+Context-specific file metadata revolves around the capture of metadata applicable to specific types of file formats, such as image files. This is currently captured via the various sub-classes of the File Object, so our thought is that we can take these classes and have them serve as the default extension point for context-specific file metadata. Future types of file formats could then be added as new extension points, as necessary. 
+
