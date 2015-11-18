@@ -169,6 +169,15 @@ An abstract class that is sub-classed and overridden by the various default exte
 
 The list of default extensions below is still TBD - the following are intended primarily to provide some examples of our current thinking and to help drive future discussion and development.
 
+##### EXT3FileExtension
+
+A default extension point for capturing properties specific to the storage of the file on the EXT3 file system. A sub-class of the `FileExtension` class.
+
+|Field|Type|Multiplicity|Description|
+|-----|----|------------|-----------|
+|type|string|1|Specifies the type of this extension; required and MUST be set to 'EXT3FileExtension'|
+|inode|string|0-1|The index node (inode) value assigned to the file (usually an integer).|
+
 ##### NTFSFileExtension
 
 A default extension point for capturing properties specific to the storage of the file on the NTFS file system. A sub-class of the `FileExtension` class.
