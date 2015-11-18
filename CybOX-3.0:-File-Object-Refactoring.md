@@ -106,6 +106,12 @@ The following represents the full hierarchy of File-related Objects as they exis
   * Windows File
       * Windows Executable File
 
+From a modeling perspective, it is logical to build up a tree of classes and sub-classes that represent the taxonomy of files in the cyber domain. However, there are a number of issues that stem from this approach:
+
+* Cascading changes. Due to the use of sub-classing, any change made to the top-level File Object necessitates a new version of its sub-classes; this is also true for any intermediate classes and their children, such as the Windows File and Windows Executable File.
+* Object management. Given the current use of sub-classing and the wide variety of potential Files that we may want to characterize, any new File Objects would also need to be added as sub-classes. This makes maintaining and managing them difficult, due to the sheer number of Objects but also as a result of any cascading changes as described above.
+* 
+
 #### Extension points
 
 As alluded to above, one of the most sensible ways to support the different properties (and associated domains and use cases) would be to have extension points for the more specific classes of file properties:
