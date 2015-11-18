@@ -128,13 +128,13 @@ As alluded to above, one of the most sensible ways to support the different prop
     * Document file metadata
     * Executable binary file metadata
 
-It's an open question as to whether we should specify default extensions for these classes of properties or not; one possibility is to take the fields from the existing sub-classes of the File Object (e.g., the Image File) and use them as a default extension.
+It's an open question as to whether we should specify default extensions for each of these classes of properties or not; one possibility is to take the fields from the existing sub-classes of the File Object (e.g., the Image File) and use them as a default extension.
 
 #### Notional Implementation
 
 Given the changes proposed above, the File Object in CybOX 3.0 would have the following notional implementation. Note that this includes some other potential changes, such as the [refactoring of the Hashes structure from CybOX common](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-HashType-Refactoring).
 
-**FileObjectType**
+**FileObject**
 
 |Field|Type|Description|
 |-----|----|-----------|
