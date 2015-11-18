@@ -118,11 +118,16 @@ As described below, the solution to this and some of the other aforementioned is
 
 As alluded to above, one of the most sensible ways to support the different properties (and associated domains and use cases) would be to have extension points for the more specific classes of file properties:
 
-1. Operating system-specific properties
-1. File system-specific properties
-1. File metadata
+* Operating system-specific properties
+    * Windows-specific properties
+    * Unix-specific properties
+* File system-specific properties
+* File metadata
+    * Image file metadata
+    * Document file metadata
+    * Executable binary file metadata
 
-It's an open question as to whether we should specify default extensions for these classes or not; one possibility is to take the existing fields that fit into these categories and use them as the default extensions.
+It's an open question as to whether we should specify default extensions for these classes of properties or not; one possibility is to take the fields from the existing sub-classes of the File Object (e.g., the Image File) and use them as a default extension.
 
 #### Notional Implementation
 
