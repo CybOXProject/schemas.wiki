@@ -120,5 +120,5 @@ There exists the possibility for capturing a wide variety of metadata around fil
 
 **Comments**
 
-Context-specific file metadata revolves around the capture of metadata applicable to specific types of file formats, such as image files. This is currently captured via the various sub-classes of the File Object, so our thought is that we can take these classes and have them serve as the default extension point for context-specific file metadata. Future types of file formats could then be added as new extension points, as necessary. 
+Context-specific file metadata revolves around the capture of metadata applicable to specific types of file formats, such as image files. This is currently captured via the various sub-classes of the File Object, so our thought is that we can take these classes and have them serve as the default extension point for context-specific file metadata. In future CybOX releases, more file formats could then be added as new extension points, as necessary. 
 
