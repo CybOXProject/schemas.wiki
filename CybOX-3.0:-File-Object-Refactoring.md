@@ -249,7 +249,7 @@ Besides the basic identifying properties, those relating to the storage of a fil
   "hashes" : [{"type":"md5",
                "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537,
-  "file_system_properties":{"file_name":"C:\windows\test.dll"}
+  "file_system_properties":{"file_name":"C:\\windows\\test.dll"}
 }
 
 ```
