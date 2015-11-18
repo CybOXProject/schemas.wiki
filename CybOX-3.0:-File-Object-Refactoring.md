@@ -122,6 +122,7 @@ As alluded to above, one of the most sensible ways to support the different prop
     * Windows-specific properties
     * Unix-specific properties
 * File system-specific properties
+* File on disk properties
 * File metadata
     * Generic file metadata
     * Image file metadata
