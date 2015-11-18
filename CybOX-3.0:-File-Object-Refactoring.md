@@ -224,3 +224,18 @@ A default extension point for capturing PE-binary specific properties that may b
 |-----|----|------------|-----------|
 |type|string|1|Specifies the type of this extension; required and MUST be set to 'PEBinaryFileExtension'|
 
+#### Examples
+
+Here are some examples to help illustrate how the new File Object and its extensions would be used.
+
+##### Basic characterization
+
+The majority of file characterization involves capturing the most basic, identifying properties of a file.
+
+```json
+{ 
+  "hashes" : [{}],
+  "size" : 25537
+}
+
+```
