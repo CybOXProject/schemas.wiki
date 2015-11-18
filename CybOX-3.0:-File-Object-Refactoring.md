@@ -137,7 +137,7 @@ Given the changes proposed above, the File Object in CybOX 3.0 would have the fo
 
 ![Refactored File Object](https://raw.githubusercontent.com/CybOXProject/cyboxproject.github.io/9682ce28c09c65bfb136a26baf59e26fbe03bd53/cybox3.0/file_object_refactoring.png)
 
-**FileObject**
+#### FileObject
 
 The new top-level File Object.
 
@@ -150,13 +150,30 @@ The new top-level File Object.
 |size|int|0-1|The size of the file, in bytes.|
 |extension|FileExtension|0-N|An extension point for specifying domain or context-specific file properties, such as those relating to operating systems, file systems, etc.|
 
-**FileSystemProperties**
+##### FileSystemProperties
 
 A basic set of common file system properties.
 
-|Field|Type|Description|
-|-----|----|-----------|
-|file_name|string|The name of the file, including its path and extension (if known).|
-|modified_time|string|The date/time the file was last modified.|
-|accessed_time|string|The date/time the file was last accessed.|
-|created_time|string|The date/time the file was created.|
+|Field|Type|Multiplicity|Description|
+|-----|----|------------|-----------|
+|file_name|string|0-1|The name of the file, including its path and extension (if known).|
+|modified_time|string|0-1|The date/time the file was last modified.|
+|accessed_time|string|0-1|The date/time the file was last accessed.|
+|created_time|string|0-1|The date/time the file was created.|
+
+#### NTFSFileExtension
+
+A default extension point for capturing properties specific to the storage of the file on the NTFS file system.
+
+|Field|Type|Multiplicity|Description|
+|-----|----|------------|-----------|
+|sid|string|0-1|The security ID (SID) value assigned to the file.|
+|alternate_data_stream|AlternateDataStream|0-N|An NTFS alternate data stream that exists for the file.|
+
+##### AlternateDataStream
+
+Specifies the properties associated with NTFS alternate data streams. Contains the same properties as the existing [StreamObjectType](http://stixproject.github.io/data-model/1.2/WinFileObj/StreamObjectType/).
+
+#### PEBinaryFileExtension
+
+A default extension point for capturing PE-binary specific properties that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [WindowsExecutableFileObject](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/WindowsExecutableFileObjectType/).
