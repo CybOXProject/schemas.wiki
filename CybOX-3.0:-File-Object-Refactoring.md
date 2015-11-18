@@ -161,9 +161,13 @@ A basic set of common file system properties.
 |accessed_time|string|0-1|The date/time the file was last accessed.|
 |created_time|string|0-1|The date/time the file was created.|
 
+##### FileExtension
+
+An abstract class that is sub-classed and overridden by the various default extensions. 
+
 #### NTFSFileExtension
 
-A default extension point for capturing properties specific to the storage of the file on the NTFS file system. An extension of the `FileExtension` class.
+A default extension point for capturing properties specific to the storage of the file on the NTFS file system. A sub-class of the `FileExtension` class.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
@@ -174,6 +178,14 @@ A default extension point for capturing properties specific to the storage of th
 ##### AlternateDataStream
 
 Specifies the properties associated with NTFS alternate data streams. Contains the same properties as the existing [StreamObjectType](http://stixproject.github.io/data-model/1.2/WinFileObj/StreamObjectType/).
+
+#### ImageFileExtension
+
+A default extension point for capturing image file specific metadata that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [ImageFileObject](http://stixproject.github.io/data-model/1.2/ImageFileObj/ImageFileObjectType/).
+
+|Field|Type|Multiplicity|Description|
+|-----|----|------------|-----------|
+|type|string|1|Specifies the type of this extension; required and MUST be set to 'ImageFileExtension'|
 
 #### PEBinaryFileExtension
 
