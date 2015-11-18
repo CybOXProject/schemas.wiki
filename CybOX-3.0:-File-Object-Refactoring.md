@@ -187,6 +187,22 @@ A default extension point for capturing image file specific metadata that may be
 |-----|----|------------|-----------|
 |type|string|1|Specifies the type of this extension; required and MUST be set to 'ImageFileExtension'|
 
+#### PDFFileExtension
+
+A default extension point for capturing PDF file specific metadata that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [PDFFileObject](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFFileObjectType/).
+
+|Field|Type|Multiplicity|Description|
+|-----|----|------------|-----------|
+|type|string|1|Specifies the type of this extension; required and MUST be set to 'PDFFileExtension'|
+
+#### ArchiveFileExtension
+
+A default extension point for capturing PDF file specific metadata that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [ArchiveFileObject](http://stixproject.github.io/data-model/1.2/ArchiveFileObj/ArchiveFileObjectType/).
+
+|Field|Type|Multiplicity|Description|
+|-----|----|------------|-----------|
+|type|string|1|Specifies the type of this extension; required and MUST be set to 'ArchiveFileExtension'|
+
 #### PEBinaryFileExtension
 
 A default extension point for capturing PE-binary specific properties that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [WindowsExecutableFileObject](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/WindowsExecutableFileObjectType/).
