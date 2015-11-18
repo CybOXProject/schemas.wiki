@@ -110,7 +110,9 @@ From a modeling perspective, it is logical to build up a tree of classes and sub
 
 * Cascading changes. Due to the use of sub-classing, any change made to the top-level File Object necessitates a new version of its sub-classes; this is also true for any intermediate classes and their children, such as the Windows File and Windows Executable File.
 * Object management. Given the current use of sub-classing and the wide variety of potential Files that we may want to characterize, any new File Objects would also need to be added as sub-classes. This makes maintaining and managing them difficult, due to the sheer number of Objects but also as a result of any cascading changes as described above.
-* 
+* Object usage. As a consumer, it's difficult to determine whether the File Object or one of its children should be used in different types of situations, unless there are fields that are explicit to a particular Object that need to be used. For example, if one is characterizing a PDF File without knowledge of any PDF-specific properties of the file, one could use either the File Object or the PDF File Object - the resulting characterization would be identical.
+
+As described below, the solution to this and some of the other aforementioned issues would be to have a single File Object that supports a number of context-specific extension points.
 
 #### Extension points
 
