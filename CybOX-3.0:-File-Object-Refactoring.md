@@ -147,7 +147,6 @@ The new top-level File Object.
 |size|int|0-1|The size of the file, in bytes.|
 |format|string|0-1|The format of the file, as specified (for instance) by the UNIX file command.|
 |file_system_properties|FileSystemProperties|0-1|The basic properties associated with the storage of the file on a file system.|
-|size|int|0-1|The size of the file, in bytes.|
 |extension|FileExtension|0-N|An extension point for specifying domain or context-specific file properties, such as those relating to operating systems, file systems, etc.|
 
 ##### FileSystemProperties
@@ -234,8 +233,42 @@ The majority of file characterization involves capturing the most basic, identif
 
 ```json
 { 
-  "hashes" : [{}],
+  "hashes" : [{"type":"md5",
+               "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537
 }
 
 ```
+
+##### Basic file system properties
+
+Besides the basic identifying properties, those relating to the storage of a file on a file system are also often captured, especially for use cases around malware characterization and digital forensics.
+
+```json
+{ 
+  "hashes" : [{"type":"md5",
+               "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
+  "size" : 25537,
+  "file_system_properties":{"file_name":"C:\windows\test.dll"}
+}
+
+```
+
+##### Extension-specific properties
+
+One of the key advantages of this new structure is that it provides a great deal of flexibility for specifying the various extensions, so that any combination of extension-specific properties can be captured. In this case, let's say we want to capture some properties of a PE binary file that is stored on an EXT3 file system.
+
+```json
+{ 
+  "hashes" : [{"type":"md5",
+               "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
+  "size" : 25537,
+  "file_system_properties":{"file_name":"/usr/tmp/foo.exe"},
+  "extensions": [{"type":"EXT3FileExtension",
+                  "inode":"34483923"},
+                 {"type":"PEBinaryFileExtension",
+                  "exports":[{"name":"foo_app"}]}]
+}
+
+```
+
