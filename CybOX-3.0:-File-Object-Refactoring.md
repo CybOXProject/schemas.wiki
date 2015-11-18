@@ -141,12 +141,14 @@ Given the changes proposed above, the File Object in CybOX 3.0 would have the fo
 
 The new top-level File Object.
 
-|Field|Type|Description|
-|-----|----|-----------|
-|hashes|HashListType|Cryptographic hashes of the file,  such as MD5 and SHA1.|
-|size|int|The size of the file, in bytes.|
-|format|string|The format of the file, as specified (for instance) by the UNIX file command.|
-|file_system_properties|FileSystemProperties|The basic properties associated with the storage of the file on a file system.|
+|Field|Type|Multiplicity|Description|
+|-----|----|------------|-----------|
+|hashes|HashListType|0-1|Cryptographic hashes of the file,  such as MD5 and SHA1.|
+|size|int|0-1|The size of the file, in bytes.|
+|format|string|0-1|The format of the file, as specified (for instance) by the UNIX file command.|
+|file_system_properties|FileSystemProperties|0-1|The basic properties associated with the storage of the file on a file system.|
+|size|int|0-1|The size of the file, in bytes.|
+|extension|FileExtension|0-N|An extension point for specifying domain or context-specific file properties, such as those relating to operating systems, file systems, etc.|
 
 **FileSystemProperties**
 
