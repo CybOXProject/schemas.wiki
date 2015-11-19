@@ -225,7 +225,7 @@ A default extension point for capturing PDF file specific metadata that may be a
 
 ##### ArchiveFileExtension
 
-A default extension point for capturing PDF file specific metadata that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [ArchiveFileObject](http://stixproject.github.io/data-model/1.2/ArchiveFileObj/ArchiveFileObjectType/).
+A default extension point for capturing archive file specific metadata that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [ArchiveFileObject](http://stixproject.github.io/data-model/1.2/ArchiveFileObj/ArchiveFileObjectType/).
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
