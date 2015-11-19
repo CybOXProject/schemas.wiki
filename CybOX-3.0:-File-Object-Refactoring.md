@@ -82,7 +82,15 @@ As can be seen in their descriptions, these fields can all overlap in various wa
 <File_Extension>dll</File_Extension>
 ```
 
-Accordingly, this also leads to CybOX consumers having to understand how to deal with each of these fields upon parsing. The primary argument in favor this granular approach in the past has been that it gives the ability to key off and specify patterns against particular file name/path components, such as testing for the presence of a file with a particular extension. However, we feel that the benefits of this approach are significantly outweighed by the complexity that it brings, and that we can meet the majority of use cases by collapsing these fields into a single one:
+Accordingly, this also leads to CybOX consumers having to understand
+how to deal with each of these fields upon parsing. The primary
+argument in favor of this granular approach in the past has been that
+it gives the ability to key off and specify patterns against
+particular file name/path components, such as testing for the presence
+of a file with a particular extension. However, we feel that the
+benefits of this approach are significantly outweighed by the
+complexity that it brings, and that we can meet the majority of use
+cases by collapsing these fields into a single one:
 
 |Field|Datatype|Description|
 |-----|--------|-----------|
