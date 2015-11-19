@@ -253,7 +253,7 @@ Here are some examples to help illustrate how the new File Object and its extens
 
 ##### Basic characterization
 
-The majority of file characterization involves capturing the most basic, identifying properties of a file.
+The majority (~80%) of file characterization involves capturing the most basic, identifying properties of a file.
 
 ```json
 { 
