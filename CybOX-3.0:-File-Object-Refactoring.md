@@ -172,10 +172,17 @@ A basic set of common file system properties.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|file_name|string|0-1|The name of the file, including its path and extension (if known).|
+|file_name|FileName|0-1|The name of the file, including its path and extension (if known).|
 |modified_time|string|0-1|The date/time the file was last modified.|
 |accessed_time|string|0-1|The date/time the file was last accessed.|
 |created_time|string|0-1|The date/time the file was created.|
+
+**FileName**
+
+|Field|Datatype|Description|
+|-----|--------|-----------|
+|delimiter|string|The delimiter used in the file name/path string.|
+|components|list|A list of strings that represent the components of the file name/path string, when split using the delimiter specified in the 'delimiter' field. A value of 'null' at the end of the list specifies a directory.|
 
 ##### FileExtension
 
@@ -226,7 +233,7 @@ A default extension point for capturing PDF file specific metadata that may be a
 
 ##### ArchiveFileExtension
 
-A default extension point for capturing PDF file specific metadata that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [ArchiveFileObject](http://stixproject.github.io/data-model/1.2/ArchiveFileObj/ArchiveFileObjectType/).
+A default extension point for capturing archive file specific metadata that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [ArchiveFileObject](http://stixproject.github.io/data-model/1.2/ArchiveFileObj/ArchiveFileObjectType/).
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
