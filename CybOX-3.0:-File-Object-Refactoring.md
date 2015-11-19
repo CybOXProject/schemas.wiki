@@ -86,7 +86,16 @@ Accordingly, this also leads to CybOX consumers having to understand how to deal
 
 |Field|Datatype|Description|
 |-----|--------|-----------|
-|file_name|string|The name of the file, including its path and extension (if known).|
+|file_name|FileName|The name of the file, including its path and extension (if known).|
+
+To make it easier to deal with file names on different operating systems, we believe that it may make sense to have a special type that breaks up the file name/path into a list of delimited components:
+
+**FileName**
+
+|Field|Datatype|Description|
+|-----|--------|-----------|
+|delimiter|string|The delimiter used in the file name/path string.|
+|components|list|A list of strings that represent the components of the file name/path string, when split using the delimiter specified in the 'delimiter' field. A value of 'null' at the end of the list specifies a directory.|
 
 If one wishes to test for a particular component of the file, such as its name or extension, it is still possible to do so via regular expression. However, generating and parsing File Object instance data is now *vastly* simplified and less ambiguous. As far as device-path related fields, this is discussed in the next section.
 
