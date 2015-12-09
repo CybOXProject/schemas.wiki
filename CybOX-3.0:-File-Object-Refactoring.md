@@ -182,8 +182,8 @@ A basic set of common file system properties.
 
 |Field|Datatype|Description|
 |-----|--------|-----------|
-|delimiter|string|The delimiter used in the file name/path string.|
-|components|list|A list of strings that represent the components of the file name/path string, when split using the delimiter specified in the 'delimiter' field. A value of 'null' at the end of the list specifies a directory.|
+|delimiter|string|The delimiter used in the file path string.|
+|components|list|A list of strings that represent the components of the file path string, when split using the delimiter specified in the 'delimiter' field.|
 
 ##### FileExtension
 
