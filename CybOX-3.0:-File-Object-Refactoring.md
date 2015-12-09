@@ -173,7 +173,7 @@ A basic set of common file system properties.
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
 |file_name|string|0-1|The name of the file, including its extension (if known) but excluding its path.|
-|file_path|FilePath|0-1|The path to the file on the file system, excluding its name and extension.|
+|file_path|FilePath|0-1|The path to the file on the file system, excluding its name and extension. If this field is included without the file_name field, the file object instance specifies a directory.|
 |modified_time|string|0-1|The date/time the file was last modified.|
 |accessed_time|string|0-1|The date/time the file was last accessed.|
 |created_time|string|0-1|The date/time the file was created.|
