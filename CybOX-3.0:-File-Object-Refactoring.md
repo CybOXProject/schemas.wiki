@@ -172,12 +172,13 @@ A basic set of common file system properties.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|file_name|FileName|0-1|The name of the file, including its path and extension (if known).|
+|file_name|string|0-1|The name of the file, including its extension (if known) but excluding its path.|
+|file_path|FilePath|0-1|The path to the file on the file system, excluding its name and extension.|
 |modified_time|string|0-1|The date/time the file was last modified.|
 |accessed_time|string|0-1|The date/time the file was last accessed.|
 |created_time|string|0-1|The date/time the file was created.|
 
-**FileName**
+**FilePath**
 
 |Field|Datatype|Description|
 |-----|--------|-----------|
@@ -273,8 +274,9 @@ Besides the basic identifying properties, those relating to the storage of a fil
   "hashes" : [{"type":"md5",
                "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537,
-  "file_system_properties":{"file_name": {"delimiter":"\\", 
-                                          "components":["C:","windows","test.dll"]}}
+  "file_system_properties":{"file_name": "test.dll",
+                            "file_path": {"delimiter":"\\", 
+                                          "components":["C:","windows"]}}
 }
 
 ```
@@ -288,8 +290,9 @@ One of the key advantages of this new structure is that it provides a great deal
   "hashes" : [{"type":"md5",
                "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537,
-  "file_system_properties":{"file_name":{"delimiter":"/", 
-                                         "components":["usr","tmp","foo.exe"]}},
+  "file_system_properties":{"file_name": "foo.exe",
+                            "file_path": {"delimiter":"/", 
+                                          "components":["usr","tmp"]}},
   "extensions": [{"type":"EXT3FileExtension",
                   "inode":"34483923"},
                  {"type":"PEBinaryFileExtension",
@@ -297,4 +300,3 @@ One of the key advantages of this new structure is that it provides a great deal
 }
 
 ```
-
