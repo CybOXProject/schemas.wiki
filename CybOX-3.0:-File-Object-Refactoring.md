@@ -200,7 +200,7 @@ A default extension point for capturing general classes of file metadata. A sub-
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'EXT3FileExtension'|
+|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'FileMetadataExtension'|
 |mime_type|string|0-1|The MIME type name from the IANA media type registry (http://www.iana.org/assignments/media-types/media-types.xhtml) specified for the file, e.g., "msword".|
 
 ##### EXT3FileExtension
@@ -209,7 +209,7 @@ A default extension point for capturing properties specific to the storage of th
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'FileMetadatExtension'|
+|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'EXT3FileExtension'|
 |inode|string|0-1|The index node (inode) value assigned to the file (usually an integer).|
 
 ##### NTFSFileExtension
