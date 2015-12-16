@@ -172,7 +172,8 @@ A basic set of common file system properties.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|file_name|string|0-1|The name of the file, including its extension (if known) but excluding its path.|
+|is_directory|boolean|1|A required flag that indicates whether the file object instance represents a directory (if TRUE) or a file (if FALSE).|
+|file_name|string|0-1|The name of the file, including its extension (if known) but excluding its path. This field may only be included ONLY IF the is_directory property is set to FALSE.|
 |file_path|FilePath|0-1|The path to the file on the file system, excluding its name and extension. If this field is included without the file_name field, the file object instance specifies a directory.|
 |modified_time|string|0-1|The date/time the file was last modified.|
 |accessed_time|string|0-1|The date/time the file was last accessed.|
@@ -193,13 +194,22 @@ An abstract class that is sub-classed and overridden by the various default exte
 
 The list of default extensions below is still TBD - the following are intended primarily to provide some examples of our current thinking and to help drive future discussion and development.
 
+##### FileMetadataExtension
+
+A default extension point for capturing general classes of file metadata. 
+
+|Field|Type|Multiplicity|Description|
+|-----|----|------------|-----------|
+|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'EXT3FileExtension'|
+|mime_type|string|0-1|The MIME type name from the IANA media type registry (http://www.iana.org/assignments/media-types/media-types.xhtml) specified for the file, e.g., "msword".|
+
 ##### EXT3FileExtension
 
 A default extension point for capturing properties specific to the storage of the file on the EXT3 file system. A sub-class of the `FileExtension` class.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|type|string|1|Specifies the type of this extension; required and MUST be set to 'EXT3FileExtension'|
+|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'EXT3FileExtension'|
 |inode|string|0-1|The index node (inode) value assigned to the file (usually an integer).|
 
 ##### NTFSFileExtension
@@ -208,7 +218,7 @@ A default extension point for capturing properties specific to the storage of th
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|type|string|1|Specifies the type of this extension; required and MUST be set to 'NTFSFileExtension'|
+|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'NTFSFileExtension'|
 |sid|string|0-1|The security ID (SID) value assigned to the file.|
 |alternate_data_stream|AlternateDataStream|0-N|An NTFS alternate data stream that exists for the file.|
 
@@ -222,7 +232,7 @@ A default extension point for capturing image file specific metadata that may be
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|type|string|1|Specifies the type of this extension; required and MUST be set to 'ImageFileExtension'|
+|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'ImageFileExtension'|
 
 ##### PDFFileExtension
 
@@ -230,7 +240,7 @@ A default extension point for capturing PDF file specific metadata that may be a
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|type|string|1|Specifies the type of this extension; required and MUST be set to 'PDFFileExtension'|
+|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'PDFFileExtension'|
 
 ##### ArchiveFileExtension
 
@@ -238,7 +248,7 @@ A default extension point for capturing archive file specific metadata that may 
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|type|string|1|Specifies the type of this extension; required and MUST be set to 'ArchiveFileExtension'|
+|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'ArchiveFileExtension'|
 
 ##### PEBinaryFileExtension
 
@@ -246,7 +256,7 @@ A default extension point for capturing PE-binary specific properties that may b
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|type|string|1|Specifies the type of this extension; required and MUST be set to 'PEBinaryFileExtension'|
+|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'PEBinaryFileExtension'|
 
 #### Examples
 
@@ -293,9 +303,9 @@ One of the key advantages of this new structure is that it provides a great deal
   "file_system_properties":{"file_name": "foo.exe",
                             "file_path": {"delimiter":"/", 
                                           "components":["usr","tmp"]}},
-  "extensions": [{"type":"EXT3FileExtension",
+  "extensions": [{"extension_type":"EXT3FileExtension",
                   "inode":"34483923"},
-                 {"type":"PEBinaryFileExtension",
+                 {"extension_type":"PEBinaryFileExtension",
                   "exports":[{"name":"foo_app"}]}]
 }
 
