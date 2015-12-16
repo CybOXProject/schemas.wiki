@@ -284,7 +284,8 @@ Besides the basic identifying properties, those relating to the storage of a fil
   "hashes" : [{"type":"md5",
                "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537,
-  "file_system_properties":{"file_name": "test.dll",
+  "file_system_properties":{"is_directory":false,
+                            "file_name": "test.dll",
                             "file_path": {"delimiter":"\\", 
                                           "components":["C:","windows"]}}
 }
@@ -300,7 +301,8 @@ One of the key advantages of this new structure is that it provides a great deal
   "hashes" : [{"type":"md5",
                "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537,
-  "file_system_properties":{"file_name": "foo.exe",
+  "file_system_properties":{"is_directory":false,
+                            "file_name": "foo.exe",
                             "file_path": {"delimiter":"/", 
                                           "components":["usr","tmp"]}},
   "extensions": [{"extension_type":"FileMetadataExtension",
