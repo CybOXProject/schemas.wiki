@@ -209,7 +209,7 @@ A default extension point for capturing properties specific to the storage of th
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'EXT3FileExtension'|
+|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'FileMetadatExtension'|
 |inode|string|0-1|The index node (inode) value assigned to the file (usually an integer).|
 
 ##### NTFSFileExtension
