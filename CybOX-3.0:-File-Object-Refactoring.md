@@ -196,7 +196,7 @@ The list of default extensions below is still TBD - the following are intended p
 
 ##### FileMetadataExtension
 
-A default extension point for capturing general classes of file metadata. 
+A default extension point for capturing general classes of file metadata. A sub-class of the `FileExtension` class.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
@@ -303,7 +303,9 @@ One of the key advantages of this new structure is that it provides a great deal
   "file_system_properties":{"file_name": "foo.exe",
                             "file_path": {"delimiter":"/", 
                                           "components":["usr","tmp"]}},
-  "extensions": [{"extension_type":"EXT3FileExtension",
+  "extensions": [{"extension_type":"FileMetadataExtension",
+                  "mime_type":"vnd.microsoft.portable-executable"},
+                 {"extension_type":"EXT3FileExtension",
                   "inode":"34483923"},
                  {"extension_type":"PEBinaryFileExtension",
                   "exports":[{"name":"foo_app"}]}]
