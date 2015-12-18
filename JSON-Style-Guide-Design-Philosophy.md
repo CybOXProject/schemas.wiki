@@ -301,7 +301,7 @@ added to the containing object.
 
 ##### Observable composition
 
-An ‘observable composition’ structure does not result in a nested object for 
+An `observable composition` structure does not result in a nested object for 
 the composition itself. Instead, the `composition` key contains the child
 objects, and the `composition_operator` specifies the operator:
 
