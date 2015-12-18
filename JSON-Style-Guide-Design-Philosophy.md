@@ -1,4 +1,4 @@
-All credit goes to [EclecticIQ](https://www.eclecticiq.com/) - thanks for sharing this!
+**All credit goes to [EclecticIQ](https://www.eclecticiq.com/) - thanks for sharing this!**
 
 ### JSON Format
 
@@ -27,8 +27,6 @@ structure:
 
 Each of the main STIX constructs (see the `STIX architecture`) is represented
 as a JSON object. The ``type`` keys used are:
-
-__ http://stixproject.github.io/getting-started/whitepaper/#architecture
 
 |Defining Schema|XML Schema Type|Object `type` field|
 |---------------|---------------|-------------------|
