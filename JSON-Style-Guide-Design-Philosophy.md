@@ -83,13 +83,12 @@ Secondary constructs use these additional types:
 |CybOX Common|`ToolInformationType`|`tool-information`|
 
 
-Attributes and child elements are key/value pairs
--------------------------------------------------
+#### Attributes and child elements are key/value pairs
 
 Both the attributes and child elements defined for a compound structure usually
 map to additional key/value pairs of the JSON objects:
 
-.. code-block:: json
+```json
 
   {
     "type": "indicator",
@@ -97,14 +96,14 @@ map to additional key/value pairs of the JSON objects:
     "title": "This is the title."
   }
 
+```
 
-Relations are nested objects (or arrays of objects)
----------------------------------------------------
+#### Relations are nested objects (or arrays of objects)
 
 For one-to-one relations, the value is a nested object, and the key is a
-singular noun (``observable`` in the example):
+singular noun (`observable` in the example):
 
-.. code-block:: json
+```json
 
   {
     "type": "indicator",
@@ -115,10 +114,12 @@ singular noun (``observable`` in the example):
     "...": "..."
   }
 
-For one-to-many relations, the value is a JSON array containing the child
-objects, and the key is a plural noun (``indicators`` in the example):
+```
 
-.. code-block:: json
+For one-to-many relations, the value is a JSON array containing the child
+objects, and the key is a plural noun (`indicators` in the example):
+
+```json
 
   {
     "type": "package",
@@ -135,12 +136,14 @@ objects, and the key is a plural noun (``indicators`` in the example):
     "...": "..."
   }
 
-Additionally, the many ``RelatedXYZ`` constructs (and the surrounding container
+```
+
+Additionally, the many `RelatedXYZ` constructs (and the surrounding container
 objects) in STIX are also flattened: the target of the relation is the child
 object (or a list of those), and any additional relationship information is
 embedded into the child object(s):
 
-.. code-block:: json
+```json
 
   {
     "type": "indicator",
@@ -161,10 +164,11 @@ embedded into the child object(s):
     "...": "..."
   }
 
+```
+
 See also the notes about nesting below.
 
-Flat is better than nested
---------------------------
+#### Flat is better than nested
 
 The STIX XML representation is deeply nested, partly due to the way XML is
 typically used. The JSON representation tries to be a bit more pragmatic and
@@ -172,7 +176,7 @@ adheres to the "flat is better than nested" adage.
 
 In practice, this means that nested container structures are flattened as much
 as possible. Unnecessary container structures are simply removed. For example,
-the ``<stix:Indicators>`` container structure used in the XML representation
+the `<stix:Indicators>` container structure used in the XML representation
 does not exist as such in the JSON representation, since using an array is
 sufficient.
 
@@ -180,11 +184,11 @@ To further reduce the number of nested objects, various XML constructs using
 container elements with (optional) attributes are flattened into the parent
 object by using multiple related keys. This is best explained using an example.
 
-For example, the ``StructuredTextType`` used in both STIX and CybOX is basically
-a string that can optionally carry a ``structuring_format`` attribute. A naive
+For example, the `StructuredTextType` used in both STIX and CybOX is basically
+a string that can optionally carry a `structuring_format` attribute. A naive
 conversion would require a nested object to represent this:
 
-.. code-block:: json
+```json
 
   {
     "type": "...",
@@ -195,12 +199,14 @@ conversion would require a nested object to represent this:
     "...": "..."
   }
 
-Since the ``structuring_format`` is optional, this approach would often result
-in a small nested object with only a single key/value pair (the ``value``). To
+```
+
+Since the `structuring_format` is optional, this approach would often result
+in a small nested object with only a single key/value pair (the `value`). To
 avoid this, *objectivistix* takes an alternative approach using two related keys
 in the containing object:
 
-.. code-block:: json
+```json
 
   {
     "type": "...",
@@ -209,10 +215,12 @@ in the containing object:
     "...": "..."
   }
 
-In case the ``structuring_format`` is not specified, the
-``description_structuring_format`` key/value pair would simply not be present:
+```
 
-.. code-block:: json
+In case the `structuring_format` is not specified, the
+`description_structuring_format` key/value pair would simply not be present:
+
+```json
 
   {
     "type": "...",
@@ -220,26 +228,24 @@ In case the ``structuring_format`` is not specified, the
     "...": "..."
   }
 
+```
 
-ID handling
------------
+#### ID handling
 
-All ``id`` and ``idref`` attributes in STIX XML are not simply string values,
+All `id` and `idref` attributes in STIX XML are not simply string values,
 but qualified names (QName in XML), meaning that they contain a namespace prefix
 which resolves to a namespace URI. To avoid any explicit mappings for these
 prefixes and their associated namespace URI, the JSON representation always
-expresses ``id`` and ``idref`` values in their canonical form using the
-so-called `Clark notation`__, which looks like this:
-``{http://example.com/ns/uri}local-name``.
+expresses `id` and `idref` values in their canonical form using the
+so-called `Clark notation`, which looks like this:
+`{http://example.com/ns/uri}local-name`.
 
-__ http://www.jclark.com/xml/xmlns.htm
-
-The top level object may optionally contain an ``id_namespaces`` mapping that
+The top level object may optionally contain an `id_namespaces` mapping that
 maps prefixes to namespace URIs. This mapping will be used to determine the
-prefixes used for ``id`` and ``idref`` attribute values when converting the
+prefixes used for `id` and `idref` attribute values when converting the
 object to XML, as illustrated by the example below:
 
-.. code-block:: json
+```json
 
   {
     "type": "package",
@@ -249,7 +255,9 @@ object to XML, as illustrated by the example below:
     }
   }
 
-.. code-block:: xml
+```
+
+```xml
 
   <stix:STIX_Package
     xmlns:stix="http://stix.mitre.org/stix-1"
@@ -258,23 +266,24 @@ object to XML, as illustrated by the example below:
     …
   </stix:STIX_Package>
 
-In case no ``id_namespaces`` mapping is present, a unique namespace prefix will
-be used instead. The ``id_namespaces`` can safely be left out with no semantical
+```
+
+In case no `id_namespaces` mapping is present, a unique namespace prefix will
+be used instead. The `id_namespaces` can safely be left out with no semantical
 loss, since the prefix is arbitrary and only used for serialized XML data, and
 not for the in-memory model.
 
 
-Special conversion notes
-------------------------
+#### Special conversion notes
 
-* STIX package header
+##### STIX package header
 
-  The package header is not treated as a first-class structure. Since the
-  ``STIX_Header`` construct only applies to ``STIX_Package``, it is merged
-  completely into the main ``package`` object (this avoids having an additional
-  nested object for the header):
+The package header is not treated as a first-class structure. Since the
+`STIX_Header` construct only applies to `STIX_Package`, it is merged
+completely into the main `package` object (this avoids having an additional
+nested object for the header):
 
-  .. code-block:: json
+```json
 
     {
       "type": "package",
@@ -282,19 +291,21 @@ Special conversion notes
       "...": "..."
     }
 
-* Structured text
+```  
 
-  The ``StructuredTextType`` construct is not transformed into a child object.
-  Instead, the keys ``foo`` and  (optionally) ``foo_structuring_format`` are
-  added to the containing object.
+##### Structured text
 
-* Observable composition
+The `StructuredTextType` construct is not transformed into a child object.
+Instead, the keys `foo` and  (optionally) `foo_structuring_format` are
+added to the containing object.
 
-  An ‘observable composition’ structure does not result in a nested object for
-  the composition itself. Instead, the ``composition`` key contains the child
-  objects, and the ``composition_operator`` specifies the operator:
+##### Observable composition
 
-  .. code-block:: json
+An ‘observable composition’ structure does not result in a nested object for 
+the composition itself. Instead, the `composition` key contains the child
+objects, and the `composition_operator` specifies the operator:
+
+```json
 
     {
       "type": "indicator",
@@ -313,3 +324,5 @@ Special conversion notes
       },
       "...": "..."
     }
+
+```
