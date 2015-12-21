@@ -204,15 +204,15 @@ A default extension point for capturing general classes of file metadata. A sub-
 |mime_type|string|0-1|The MIME type name from the IANA media type registry (http://www.iana.org/assignments/media-types/media-types.xhtml) specified for the file, e.g., "msword".|
 |magic_number|string|0-1|The particular magic number (typically a hexadecimal constant used to identify a file format) corresponding to the file, if applicable.|
 |has_mismatch|boolean|0-1|Indicates that there is a mismatch between one or more stated and reported properties of the file. For example, a mismatch between the MIME type of the file its file extension.|
-|mismatch_type|FileMismatchEnum|0-N|Specifies the specific type of file mismatch that was found. May only be specified if the `has_mismatch` property is set to `true`.|
+|mismatch_type|FileMismatchEnum|0-N|Specifies the specific type of file mismatch that was found. This field is required if the `has_mismatch` property is set to `true`.|
 
 ##### FileMismatchEnum 
 
 |Value|Description|
 |-----|-----------|
-|MIME type/file extension|A mismatch between the MIME type reported for the file and its file extension. For example, if the reported MIME type (as captured in the `mime_type` property) for the file is 'vnd.microsoft.portable-executable' and the file extension (as captured in the `file_name` property) is 'txt'.|
-|magic number/file extension|A mismatch between the magic number reported for the file and its file extension. For example, if the reported magic number (as captured in the `magic_number` property) for the file is '25504446', indicating a PDF file, and the file extension (as captured in the `file_name` property) is 'txt'.|
-|MIME type/magic number|A mismatch between the reported MIME type and magic number for the file. For example, if the reported MIME type (as captured in the `mime_type` property) for the file is 'JPEG' and the reported magic number is '424D' (as captured in the `magic_number` property, indicating a bitmap file). 
+|extension/type|A mismatch between the MIME type reported for the file and its file extension. For example, if the reported MIME type (as captured in the `mime_type` property) for the file is 'vnd.microsoft.portable-executable' and the file extension (as captured in the `file_name` property) is 'txt'.|
+|magic/extension|A mismatch between the magic number reported for the file and its file extension. For example, if the reported magic number (as captured in the `magic_number` property) for the file is '25504446', indicating a PDF file, and the file extension (as captured in the `file_name` property) is 'txt'.|
+|magic/type|A mismatch between the reported MIME type and magic number for the file. For example, if the reported MIME type (as captured in the `mime_type` property) for the file is 'JPEG' and the reported magic number is '424D' (as captured in the `magic_number` property, indicating a bitmap file). 
 
 ##### EXT3FileExtension
 
