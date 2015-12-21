@@ -212,7 +212,7 @@ A default extension point for capturing general classes of file metadata. A sub-
 |-----|-----------|
 |MIME type/file extension|A mismatch between the MIME type reported for the file and its file extension. For example, if the reported MIME type (as captured in the `mime_type` property) for the file is 'vnd.microsoft.portable-executable' and the file extension (as captured in the `file_name` property) is 'txt'.|
 |magic number/file extension|A mismatch between the magic number reported for the file and its file extension. For example, if the reported magic number (as captured in the `magic_number` property) for the file is '25504446', indicating a PDF file, and the file extension (as captured in the `file_name` property) is 'txt'.|
-|MIME type/magic number|A mismatch between the reported MIME type and magic number for the file. For example, if the reported MIME type (as captured in the `mime_type` property) for the file is 'JPEG' and the reported magic number is '424D' (indicating a bitmap file). 
+|MIME type/magic number|A mismatch between the reported MIME type and magic number for the file. For example, if the reported MIME type (as captured in the `mime_type` property) for the file is 'JPEG' and the reported magic number is '424D' (as captured in the `magic_number` property, indicating a bitmap file). 
 
 ##### EXT3FileExtension
 
