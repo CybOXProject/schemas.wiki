@@ -206,7 +206,7 @@ A default extension point for capturing general classes of file metadata. A sub-
 |has_mismatch|boolean|0-1|Indicates that there is a mismatch between one or more stated and reported properties of the file. For example, a mismatch between the MIME type of the file its file extension.|
 |mismatch_type|FileMismatchEnum|0-N|Specifies the specific type of file mismatch that was found. May only be specified if the `has_mismatch` property is set to `true`.|
 
-**FileMismatchEnum** 
+##### FileMismatchEnum 
 
 |Value|Description|
 |-----|-----------|
