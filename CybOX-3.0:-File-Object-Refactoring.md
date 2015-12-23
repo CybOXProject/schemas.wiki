@@ -317,11 +317,11 @@ One of the key advantages of this new structure is that it provides a great deal
                             "file_path": {"delimiter":"/", 
                                           "components":["usr","tmp"]}},
   "extended_properties": [{"type":"FileMetadataExtension",
-                  "mime_type":"vnd.microsoft.portable-executable"},
-                 {"type":"EXT3FileExtension",
-                  "inode":"34483923"},
-                 {"type":"PEBinaryFileExtension",
-                  "exports":[{"name":"foo_app"}]}]
+                           "mime_type":"vnd.microsoft.portable-executable"},
+                          {"type":"EXT3FileExtension",
+                           "inode":"34483923"},
+                          {"type":"PEBinaryFileExtension",
+                           "exports":[{"name":"foo_app"}]}]
 }
 
 ```
