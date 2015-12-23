@@ -201,7 +201,7 @@ A default extension point for capturing general classes of file metadata. A sub-
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
 |type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'FileMetadataExtension'|
-|mime_type|string|0-1|The MIME type name specified for the file, e.g., "msword". This value MUST come from the IANA media type registry (http://www.iana.org/assignments/media-types/media-types.xhtml).|
+|mime_type|string|0-1|The MIME type name specified for the file, e.g., "msword". This value MUST be one of the values found in the IANA media type registry (http://www.iana.org/assignments/media-types/media-types.xhtml).|
 |magic_number|string|0-1|The hexadecimal constant ("magic number") associated with a specific file format that corresponds to the file, if applicable.|
 |has_mismatch|boolean|0-1|Indicates that there is a mismatch between one or more stated and reported properties of the file. For example, a mismatch between the MIME type of the file its file extension.|
 |mismatch_type|FileMismatchEnum|0-N|Specifies the specific type of file mismatch that was found. This field is required if the `has_mismatch` property is set to `true`.|
