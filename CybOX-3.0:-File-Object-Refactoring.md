@@ -239,11 +239,11 @@ Specifies the properties associated with NTFS alternate data streams. Contains t
 
 ##### ImageFileExtension
 
-A default extension point for capturing image file specific metadata that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [ImageFileObject](http://stixproject.github.io/data-model/1.2/ImageFileObj/ImageFileObjectType/).
+A default extension point for capturing image file specific metadata that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [ImageFileObject](http://stixproject.github.io/data-model/1.2/ImageFileObj/ImageFileObjectType/).
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'ImageFileExtension'|
+|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'ImageFileExtension'|
 
 ##### PDFFileExtension
 
