@@ -33,7 +33,7 @@ as a JSON object. The ``type`` keys used are:
 |STIX Core|`STIXType`|`package`|
 |STIX Campaign|`CampaignType`|`campaign`|
 |STIX COA|`CourseOfActionType`|`course-of-action`|
-|STIX Exploit Target|`ExploitTargetType`|`exploit-target|
+|STIX Exploit Target|`ExploitTargetType`|`exploit-target`|
 |STIX Incident|`IncidentType`|`incident`|
 |STIX Indicator|`IndicatorType`|`indicator`|
 |STIX Report|`ReportType`|`report`|
