@@ -186,7 +186,7 @@ A basic set of common file system properties.
 |delimiter|string|The delimiter used in the file path string.|
 |components|list|A list of strings that represent the components of the file path string, when split using the delimiter specified in the 'delimiter' field.|
 
-##### FileExtension
+##### ExtendedFileProperties
 
 An abstract class that is sub-classed and overridden by the various default extensions. 
 
@@ -196,11 +196,11 @@ The list of default extensions below is still TBD - the following are intended p
 
 ##### FileMetadataExtension
 
-A default extension point for capturing general classes of file metadata. A sub-class of the `FileExtension` class.
+A default extension point for capturing general classes of file metadata. A sub-class of the `ExtendedFileProperties` class.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'FileMetadataExtension'|
+|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'FileMetadataExtension'|
 |mime_type|string|0-1|The MIME type name from the IANA media type registry (http://www.iana.org/assignments/media-types/media-types.xhtml) specified for the file, e.g., "msword".|
 |magic_number|string|0-1|The particular magic number (typically a hexadecimal constant used to identify a file format) corresponding to the file, if applicable.|
 |has_mismatch|boolean|0-1|Indicates that there is a mismatch between one or more stated and reported properties of the file. For example, a mismatch between the MIME type of the file its file extension.|
@@ -216,20 +216,20 @@ A default extension point for capturing general classes of file metadata. A sub-
 
 ##### EXT3FileExtension
 
-A default extension point for capturing properties specific to the storage of the file on the EXT3 file system. A sub-class of the `FileExtension` class.
+A default extension point for capturing properties specific to the storage of the file on the EXT3 file system. A sub-class of the `ExtendedFileProperties` class.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'EXT3FileExtension'|
+|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'EXT3FileExtension'|
 |inode|string|0-1|The index node (inode) value assigned to the file (usually an integer).|
 
 ##### NTFSFileExtension
 
-A default extension point for capturing properties specific to the storage of the file on the NTFS file system. A sub-class of the `FileExtension` class.
+A default extension point for capturing properties specific to the storage of the file on the NTFS file system. A sub-class of the `ExtendedFileProperties` class.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'NTFSFileExtension'|
+|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'NTFSFileExtension'|
 |sid|string|0-1|The security ID (SID) value assigned to the file.|
 |alternate_data_stream|AlternateDataStream|0-N|An NTFS alternate data stream that exists for the file.|
 
@@ -247,31 +247,31 @@ A default extension point for capturing image file specific metadata that may be
 
 ##### PDFFileExtension
 
-A default extension point for capturing PDF file specific metadata that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [PDFFileObject](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFFileObjectType/).
+A default extension point for capturing PDF file specific metadata that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [PDFFileObject](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFFileObjectType/).
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'PDFFileExtension'|
+|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'PDFFileExtension'|
 
 ##### ArchiveFileExtension
 
-A default extension point for capturing archive file specific metadata that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [ArchiveFileObject](http://stixproject.github.io/data-model/1.2/ArchiveFileObj/ArchiveFileObjectType/).
+A default extension point for capturing archive file specific metadata that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [ArchiveFileObject](http://stixproject.github.io/data-model/1.2/ArchiveFileObj/ArchiveFileObjectType/).
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'ArchiveFileExtension'|
+|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'ArchiveFileExtension'|
 
 ##### PEBinaryFileExtension
 
-A default extension point for capturing PE-binary specific properties that may be associated with the file. An extension of the `FileExtension` class, which otherwise contains the same properties as the existing [WindowsExecutableFileObject](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/WindowsExecutableFileObjectType/).
+A default extension point for capturing PE-binary specific properties that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [WindowsExecutableFileObject](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/WindowsExecutableFileObjectType/).
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|extension_type|string|1|Specifies the type of this extension; required and MUST be set to 'PEBinaryFileExtension'|
+|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'PEBinaryFileExtension'|
 
 #### Examples
 
-Here are some examples to help illustrate how the new File Object and its extensions would be used.
+Here are some examples to help illustrate how the new File Object and its extended properties would be used.
 
 ##### Basic characterization
 
@@ -303,9 +303,9 @@ Besides the basic identifying properties, those relating to the storage of a fil
 
 ```
 
-##### Extension-specific properties
+##### Extended properties
 
-One of the key advantages of this new structure is that it provides a great deal of flexibility for specifying the various extensions, so that any combination of extension-specific properties can be captured. In this case, let's say we want to capture some properties of a PE binary file that is stored on an EXT3 file system.
+One of the key advantages of this new structure is that it provides a great deal of flexibility for specifying the various extended properties, so that any combination of such properties can be captured. In this case, let's say we want to capture some properties of a PE binary file that is stored on an EXT3 file system.
 
 ```json
 { 
@@ -316,11 +316,11 @@ One of the key advantages of this new structure is that it provides a great deal
                             "file_name": "foo.exe",
                             "file_path": {"delimiter":"/", 
                                           "components":["usr","tmp"]}},
-  "extensions": [{"extension_type":"FileMetadataExtension",
+  "extended_properties": [{"type":"FileMetadataExtension",
                   "mime_type":"vnd.microsoft.portable-executable"},
-                 {"extension_type":"EXT3FileExtension",
+                 {"type":"EXT3FileExtension",
                   "inode":"34483923"},
-                 {"extension_type":"PEBinaryFileExtension",
+                 {"type":"PEBinaryFileExtension",
                   "exports":[{"name":"foo_app"}]}]
 }
 
