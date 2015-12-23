@@ -163,7 +163,7 @@ The new top-level File Object.
 |hashes|HashListType|0-1|Cryptographic hashes of the file,  such as MD5 and SHA1.|
 |size|int|0-1|The size of the file, in bytes.|
 |format|string|0-1|The format of the file, as specified (for instance) by the UNIX file command.|
-|file_system_properties|FileSystemProperties|0-1|The basic properties associated with the storage of the file on a file system.|
+|file-system-properties|FileSystemProperties|0-1|The basic properties associated with the storage of the file on a file system.|
 |extension|FileExtension|0-N|An extension point for specifying domain or context-specific file properties, such as those relating to operating systems, file systems, etc.|
 
 ##### FileSystemProperties
@@ -172,12 +172,12 @@ A basic set of common file system properties.
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|is_directory|boolean|1|A required flag that indicates whether the file object instance represents a directory (if TRUE) or a file (if FALSE).|
-|file_name|string|0-1|The name of the file, including its extension (if known) but excluding its path. This field may only be included ONLY IF the is_directory property is set to FALSE.|
-|file_path|FilePath|0-1|The path to the file on the file system, excluding its name and extension. If this field is included without the file_name field, the file object instance specifies a directory.|
-|modified_time|string|0-1|The date/time the file was last modified.|
-|accessed_time|string|0-1|The date/time the file was last accessed.|
-|created_time|string|0-1|The date/time the file was created.|
+|is-directory|boolean|1|A required flag that indicates whether the file object instance represents a directory (if TRUE) or a file (if FALSE).|
+|file-name|string|0-1|The name of the file, including its extension (if known) but excluding its path. This field may only be included ONLY IF the is-directory property is set to FALSE.|
+|file-path|FilePath|0-1|The path to the file on the file system, excluding its name and extension. If this field is included without the file-name field, the file object instance specifies a directory.|
+|modified-time|string|0-1|The date/time the file was last modified.|
+|accessed-time|string|0-1|The date/time the file was last accessed.|
+|created-time|string|0-1|The date/time the file was created.|
 
 **FilePath**
 
@@ -201,18 +201,18 @@ A default extension point for capturing general classes of file metadata. A sub-
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
 |type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'FileMetadataExtension'|
-|mime_type|string|0-1|The MIME type name specified for the file, e.g., "msword". This value MUST be one of the values found in the IANA media type registry (http://www.iana.org/assignments/media-types/media-types.xhtml).|
-|magic_number|string|0-1|The hexadecimal constant ("magic number") associated with a specific file format that corresponds to the file, if applicable.|
-|has_mismatch|boolean|0-1|Indicates that there is a mismatch between one or more stated and reported properties of the file. For example, a mismatch between the MIME type of the file its file extension.|
-|mismatch_type|FileMismatchEnum|0-N|Specifies the specific type of file mismatch that was found. This field is required if the `has_mismatch` property is set to `true`.|
+|mime-type|string|0-1|The MIME type name specified for the file, e.g., "msword". This value MUST be one of the values found in the IANA media type registry (http://www.iana.org/assignments/media-types/media-types.xhtml).|
+|magic-number|string|0-1|The hexadecimal constant ("magic number") associated with a specific file format that corresponds to the file, if applicable.|
+|has-mismatch|boolean|0-1|Indicates that there is a mismatch between one or more stated and reported properties of the file. For example, a mismatch between the MIME type of the file its file extension.|
+|mismatch-type|FileMismatchEnum|0-N|Specifies the specific type of file mismatch that was found. This field is required if the `has-mismatch` property is set to `true`.|
 
 ##### FileMismatchEnum 
 
 |Value|Description|
 |-----|-----------|
-|extension/type|A mismatch between the MIME type reported for the file and its file extension. For example, if the reported MIME type (as captured in the `mime_type` property) for the file is 'vnd.microsoft.portable-executable' and the file extension (as captured in the `file_name` property) is 'txt'.|
-|magic/extension|A mismatch between the magic number reported for the file and its file extension. For example, if the reported magic number (as captured in the `magic_number` property) for the file is '25504446', indicating a PDF file, and the file extension (as captured in the `file_name` property) is 'txt'.|
-|magic/type|A mismatch between the reported MIME type and magic number for the file. For example, if the reported MIME type (as captured in the `mime_type` property) for the file is 'JPEG' and the reported magic number is '424D' (as captured in the `magic_number` property, indicating a bitmap file). 
+|extension/type|A mismatch between the MIME type reported for the file and its file extension. For example, if the reported MIME type (as captured in the `mime-type` property) for the file is 'vnd.microsoft.portable-executable' and the file extension (as captured in the `file-name` property) is 'txt'.|
+|magic/extension|A mismatch between the magic number reported for the file and its file extension. For example, if the reported magic number (as captured in the `magic-number` property) for the file is '25504446', indicating a PDF file, and the file extension (as captured in the `file-name` property) is 'txt'.|
+|magic/type|A mismatch between the reported MIME type and magic number for the file. For example, if the reported MIME type (as captured in the `mime-type` property) for the file is 'JPEG' and the reported magic number is '424D' (as captured in the `magic-number` property, indicating a bitmap file). 
 
 ##### EXT3FileExtension
 
@@ -280,7 +280,7 @@ The majority (~80%) of file characterization involves capturing the most basic, 
 ```json
 { 
   "hashes" : [{"type":"md5",
-               "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
+               "hash-value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537
 }
 
@@ -293,11 +293,11 @@ Besides the basic identifying properties, those relating to the storage of a fil
 ```json
 { 
   "hashes" : [{"type":"md5",
-               "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
+               "hash-value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537,
-  "file_system_properties":{"is_directory":false,
-                            "file_name": "test.dll",
-                            "file_path": {"delimiter":"\\", 
+  "file-system-properties":{"is-directory":false,
+                            "file-name": "test.dll",
+                            "file-path": {"delimiter":"\\", 
                                           "components":["C:","windows"]}}
 }
 
@@ -310,14 +310,14 @@ One of the key advantages of this new structure is that it provides a great deal
 ```json
 { 
   "hashes" : [{"type":"md5",
-               "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
+               "hash-value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537,
-  "file_system_properties":{"is_directory":false,
-                            "file_name": "foo.exe",
-                            "file_path": {"delimiter":"/", 
+  "file-system-properties":{"is-directory":false,
+                            "file-name": "foo.exe",
+                            "file-path": {"delimiter":"/", 
                                           "components":["usr","tmp"]}},
-  "extended_properties": [{"type":"FileMetadataExtension",
-                           "mime_type":"vnd.microsoft.portable-executable"},
+  "extended-properties": [{"type":"FileMetadataExtension",
+                           "mime-type":"vnd.microsoft.portable-executable"},
                           {"type":"EXT3FileExtension",
                            "inode":"34483923"},
                           {"type":"PEBinaryFileExtension",
