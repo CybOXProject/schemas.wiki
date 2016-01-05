@@ -84,3 +84,12 @@ The table below provides more detail about each embedded object:
 |Windows Computer Account|Port|[KerberosServiceType/Port](http://stixproject.github.io/data-model/1.2/WinComputerAccountObj/KerberosServiceType/)|
 |Windows Event|Windows Handle|[WindowsEventObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinEventObj/WindowsEventObjectType/)|
 |Windows Filemapping|Windows Handle|[WindowsFilemappingObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinEventObj/WindowsEventObjectType/)|
+|Windows Hook|Windows Handle|[WindowsHookObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinHookObj/WindowsHookObjectType/)|
+|Windows Hook|Library|[WindowsHookObjectType/Hooking_Module](http://stixproject.github.io/data-model/1.2/WinHookObj/WindowsHookObjectType/)|
+|Windows Mailslot|Windows Handle|[WindowsMailslotObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinMailslotObj/WindowsMailslotObjectType/)|
+|Windows Mutex|Windows Handle|[WindowsMutexObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinMutexObj/WindowsMutexObjectType/)|
+|Windows Pipe|Windows Handle|[WindowsPipeObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinPipeObj/WindowsPipeObjectType/)|
+|Windows Prefetch|Windows Volume|[VolumeType/VolumeItem](http://stixproject.github.io/data-model/1.2/WinPrefetchObj/VolumeType/)
+|Windows Prefetch|Device|[VolumeType/DeviceItem](http://stixproject.github.io/data-model/1.2/WinPrefetchObj/VolumeType/)
+|Windows Process|Windows Handle|[WindowsProcessObjectType/Handle_List](http://stixproject.github.io/data-model/1.2/WinProcessObj/WindowsProcessObjectType/)|
+|Windows Process|Memory|[MemorySectionListType/Memory_Section](http://stixproject.github.io/data-model/1.2/WinProcessObj/MemorySectionListType/)|
