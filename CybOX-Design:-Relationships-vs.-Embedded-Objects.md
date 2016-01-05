@@ -100,3 +100,27 @@ The table below provides more detail about each embedded object:
 |Windows Task|Email Message|[TaskActionType/IEmailAction](http://stixproject.github.io/data-model/1.2/WinTaskObj/TaskActionType/)|
 |Windows Thread|Windows Handle|[WindowsThreadObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinThreadObj/WindowsThreadObjectType/)|
 |Windows Waitable Timer|Windows Handle|[WindowsWaitableTimerObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinWaitableTimerObj/WindowsWaitableTimerObjectType/)|
+
+### Possible Refactoring
+
+Given that explicit relationships between CybOX are one of its key components, there are two possible solutions to making their representation and expression more consistent:
+
+1. Removing *all* embedded Objects and allowing for relationship expression solely through Object Relationships.
+2. A hybrid approach, where a few select Objects are still related by being embedded, while the vast majority are related through explicit Object Relationships.
+
+Our current preference is option 2, the hybrid approach, as we feel that option 1 would make certain common relationships excessively verbose without much benefit in the way of added consistency. For instance, imagine needing to relate an IP Address as part of a Socket Address:
+
+```json
+{ 
+  "objects":[{"id":"object-1",
+              "type":"IPAddress",
+              "value":"192.168.0.1"},
+             {"id":"object-2",
+              "type":"SocketAddress"}],
+  "relationships":[{"id":"relationship-1"
+                    "source":"object-2",
+                    "target":"object-1",
+                    "value":"hasAddress"}]
+}
+
+```
