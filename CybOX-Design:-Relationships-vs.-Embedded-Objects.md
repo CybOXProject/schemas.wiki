@@ -63,6 +63,7 @@ The table below provides more detail about each embedded object:
 |HTTP Session|URI|[HostFieldType/Domain_Name](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HostFieldType/), others|
 |Network Connection|HTTP Session|[Layer7ConnectionsType/HTTP_Session](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/Layer7ConnectionsType/)|
 |Network Connection|DNS Query|[Layer7ConnectionsType/DNS_Query](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/Layer7ConnectionsType/)|
-|Network Connection|Socket Address|[NetworkConnectionObjectType/Source_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/)|
-|Network Connection|Socket Address|[NetworkConnectionObjectType/Destination_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/)|
+|Network Connection|Socket Address|[NetworkConnectionObjectType/Source_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/), [NetworkConnectionObjectType/Destination_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/)|
+|Network Flow|Address|[NetflowV5FlowRecordType/Nexthop_IPv4_Addr](http://stixproject.github.io/data-model/1.2/NetFlowObj/NetflowV5FlowRecordType/), many others|
+|Network Flow|Socket Address|[NetworkLayerInfoType/Src_Socket_Address](http://stixproject.github.io/data-model/1.2/NetFlowObj/NetworkLayerInfoType/), [NetworkLayerInfoType/Dest_Socket_Address](http://stixproject.github.io/data-model/1.2/NetFlowObj/NetworkLayerInfoType/)|
 
