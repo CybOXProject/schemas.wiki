@@ -123,7 +123,7 @@ Our current preference is option 2, the hybrid approach, as we feel that option 
 #### Hybrid Approach
 The goal of the hybrid approach is to relate CybOX Objects exclusively using Object Relationships, with the exception of a few commonly used/related Objects which will remain embedded. Based on the existing set of embedded Objects, it seems like the following rationale would be reasonable:
 
-* All "atomic" Objects that are currently embedded will remain embedded. These are exclusively networking-related and include the following:
+* Any "atomic" Objects that are currently embedded will remain embedded. These are exclusively networking-related and include the following:
    * Address
    * URI
    * Port
@@ -131,6 +131,7 @@ The goal of the hybrid approach is to relate CybOX Objects exclusively using Obj
    * Hostname
    * Domain Name
 * All other Objects that are currently embedded would be related through newly defined Object Relationships, and their existing fields would be deprecated.
+* Any new Objects defined in the futrue will follow this same pattern.
 
 Accordingly, this would result in the following set of embedded Objects:
 
