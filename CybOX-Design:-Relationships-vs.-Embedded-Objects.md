@@ -66,4 +66,8 @@ The table below provides more detail about each embedded object:
 |Network Connection|Socket Address|[NetworkConnectionObjectType/Source_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/), [NetworkConnectionObjectType/Destination_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/)|
 |Network Flow|Address|[NetflowV5FlowRecordType/Nexthop_IPv4_Addr](http://stixproject.github.io/data-model/1.2/NetFlowObj/NetflowV5FlowRecordType/), many others|
 |Network Flow|Socket Address|[NetworkLayerInfoType/Src_Socket_Address](http://stixproject.github.io/data-model/1.2/NetFlowObj/NetworkLayerInfoType/), [NetworkLayerInfoType/Dest_Socket_Address](http://stixproject.github.io/data-model/1.2/NetFlowObj/NetworkLayerInfoType/)|
-
+|Network Packet|Address|[EthernetHeaderType/Destination_MAC_Addr](http://stixproject.github.io/data-model/1.2/PacketObj/EthernetHeaderType/), many others|
+|Network Packet|Port|[TCPHeaderType/Src_Port](http://stixproject.github.io/data-model/1.2/PacketObj/TCPHeaderType/), many others|
+|Network Route Entry|Address|[NetworkRouteEntryObjectType/Destination_Address](http://stixproject.github.io/data-model/1.2/NetworkRouteEntryObj/NetworkRouteEntryObjectType/), many others|
+|Network Route|Network Route Entry|[NetworkRouteEntriesType/Network_Route_Entry](http://stixproject.github.io/data-model/1.2/NetworkRouteObj/NetworkRouteEntriesType/)|
+|Network Socket|Socket Address|[NetworkSocketObjectType/Local_Address](http://stixproject.github.io/data-model/1.2/NetworkSocketObj/NetworkSocketObjectType/), [NetworkSocketObjectType/Remote_Address](http://stixproject.github.io/data-model/1.2/NetworkSocketObj/NetworkSocketObjectType/), |
