@@ -1,1 +1,44 @@
-empty
+### Issue Description
+
+One of the biggest existing issues with CybOX that leads to multiple ways of producing semantically identical content is with regards to the inconsistent design around how CybOX Objects are related. What this boils down to that there are two different ways that CybOX Objects are related - directly inside of an Object, via an explicit Object Relationship, or both. 
+
+To help illustrate, here are examples of existing implementations of each approach:
+
+* Direct embedding: For characterizing the partitions that exist on a disk, the [Disk Object](http://cybox.mitre.org/language/version2.1/xsddocs/objects/Disk_Object.html) imports and uses the [Disk Partition Object](http://cybox.mitre.org/language/version2.1/xsddocs/objects/Disk_Partition_Object.html) in its `Partition_List` field.
+* Object relationships: Using the [Process Object](http://cybox.mitre.org/language/version2.1/xsddocs/objects/Process_Object.html) to characterize processes that were spawned by or parents of an existing process, one must an Object Relationship with values of `Child_Of` and `Parent_Of`, respectively. There is no field with an embedded Object for this purpose.
+
+#### Example
+
+As previously mentioned, this inconsistency in CybOX design can lead to cases where two users of CybOX can create semantically identical but syntactically different CybOX content. As an example, let's look at how two users may create valid content for characterizing a particular partition that exists on a disk.
+
+##### User A - embedded objects
+
+User A chooses to use the embedded Disk Partition Object via the `Partition_List` field.
+
+```xml
+<Disk>
+  <Partition_List>
+    <Partition>
+      <Device_Name>Part.1</Device_Name>
+    </Partition>
+  </Partition_List>
+</Disk>
+
+```
+
+##### User B - object relationships
+
+User B is more familiar with CybOX Object Relationships, and seeing that the `Partition_List` field is optional, choose to use this approach (with a "Contains" relationship), which is completely valid per the CybOX schema.
+
+```xml
+<Disk>
+  <Related_Objects>
+    <Properties xsi:type="DiskPartitionObj:DiskPartitionObjectType">
+      <Device_Name>Part.1</Device_Name>
+    </Properties>
+    <Relationship>Contains</Relationship>
+  </Related_Objects>
+</Disk>
+
+```
+
