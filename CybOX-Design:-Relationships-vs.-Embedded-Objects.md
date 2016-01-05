@@ -58,3 +58,11 @@ The table below provides more detail about each embedded object:
 |DNS Query|DNS Record|[DNSResourceRecordsType/Resource_Record](http://stixproject.github.io/data-model/1.2/DNSQueryObj/DNSResourceRecordsType/)
 |DNS Record|URI|[DNSRecordObjectType/Domain_Name](http://stixproject.github.io/data-model/1.2/DNSRecordObj/DNSRecordObjectType/)
 |DNS Record|Address|[DNSRecordObjectType/IP_Address](http://stixproject.github.io/data-model/1.2/DNSRecordObj/DNSRecordObjectType/)
+|HTTP Session|Address|[HTTPRequestHeaderFieldsType](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HTTPRequestHeaderFieldsType/)|
+|HTTP Session|Port|[HostFieldType/Port](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HostFieldType/)|
+|HTTP Session|URI|[HostFieldType/Domain_Name](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HostFieldType/), others|
+|Network Connection|HTTP Session|[Layer7ConnectionsType/HTTP_Session](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/Layer7ConnectionsType/)|
+|Network Connection|DNS Query|[Layer7ConnectionsType/DNS_Query](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/Layer7ConnectionsType/)|
+|Network Connection|Socket Address|[NetworkConnectionObjectType/Source_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/)|
+|Network Connection|Socket Address|[NetworkConnectionObjectType/Destination_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/)|
+
