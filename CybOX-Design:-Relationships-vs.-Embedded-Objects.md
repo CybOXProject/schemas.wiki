@@ -1,6 +1,6 @@
 ### Issue Description
 
-One of the biggest existing issues with CybOX that leads to multiple ways of producing semantically identical content is with regards to the inconsistent design around how CybOX Objects are related. What this boils down to that there are two different ways that CybOX Objects can are related - directly inside of an Object, or via an explicit Object Relationship. 
+One of the biggest existing issues with CybOX that leads to multiple ways of producing semantically identical content is with regards to the inconsistent design around how CybOX Objects are related. What this boils down to that there are two different ways that CybOX Objects can be related - directly inside of another Object, or via an explicit Object Relationship. 
 
 To help illustrate, here are examples of existing implementations of each approach:
 
