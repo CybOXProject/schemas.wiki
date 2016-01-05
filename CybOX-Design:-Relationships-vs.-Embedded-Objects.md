@@ -77,3 +77,10 @@ The table below provides more detail about each embedded object:
 |Socket Address|Address|[SocketAddressType/IP_Address](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|
 |Socket Address|Hostname|[SocketAddressType/Hostname](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|
 |Socket Address|Port|[SocketAddressType/Port](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|
+|System|Address|[DHCPServerListType/DHCP_Server_Address](http://stixproject.github.io/data-model/1.2/SystemObj/DHCPServerListType/), others|
+|URL History|URI|[URLHistoryEntryType/URL](http://stixproject.github.io/data-model/1.2/URLHistoryObj/URLHistoryEntryType/), others|
+|Whois|URI|[WhoisObjectType/Domain_Name](http://stixproject.github.io/data-model/1.2/WhoisObj/WhoisObjectType/), others|
+|Whois|Address|[WhoisObjectType/IP_Address](http://stixproject.github.io/data-model/1.2/WhoisObj/WhoisObjectType/), others|
+|Windows Computer Account|Port|[KerberosServiceType/Port](http://stixproject.github.io/data-model/1.2/WinComputerAccountObj/KerberosServiceType/)|
+|Windows Event|Windows Handle|[WindowsEventObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinEventObj/WindowsEventObjectType/)|
+|Windows Filemapping|Windows Handle|[WindowsFilemappingObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinEventObj/WindowsEventObjectType/)|
