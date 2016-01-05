@@ -133,7 +133,7 @@ The goal of the hybrid approach is to relate CybOX Objects exclusively using Obj
    * Hostname
    * Domain Name
 * All other Objects that are currently embedded would be related through newly defined Object Relationships, and their existing fields would be deprecated.
-* Any new Objects defined in the futrue will follow this same pattern.
+* Any new Objects defined in the future will follow this same pattern.
 
 Accordingly, this would result in the following set of embedded Objects:
 
