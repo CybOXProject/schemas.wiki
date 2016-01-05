@@ -112,15 +112,10 @@ Our current preference is option 2, the hybrid approach, as we feel that option 
 
 ```json
 { 
-  "objects":[{"id":"object-1",
-              "type":"IPAddress",
-              "value":"192.168.0.1"},
-             {"id":"object-2",
-              "type":"SocketAddress"}],
-  "relationships":[{"id":"relationship-1"
-                    "source":"object-2",
-                    "target":"object-1",
-                    "value":"hasAddress"}]
+  "objects":[{"id":"object-1", "type":"IPAddress", "value":"192.168.0.1"},
+             {"id":"object-2", "type":"SocketAddress"}],
+  "relationships":[{"id":"relationship-1", "source":"object-2", 
+                    "target":"object-1", "value":"hasAddress"}]
 }
 
 ```
