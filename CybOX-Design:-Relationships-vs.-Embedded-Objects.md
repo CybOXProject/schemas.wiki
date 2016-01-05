@@ -28,7 +28,7 @@ User A chooses to use the embedded Disk Partition Object via the `Partition_List
 
 ##### User B - object relationships
 
-User B is more familiar with CybOX Object Relationships, and seeing that the `Partition_List` field is optional, choose to use this approach (with a "Contains" relationship), which is completely valid per the CybOX schema.
+User B is more familiar with CybOX Object Relationships, and seeing that the `Partition_List` field is optional, choose to use an Object Relationship (with a "Contains" value), which is completely valid per the CybOX schema.
 
 ```xml
 <Disk>
