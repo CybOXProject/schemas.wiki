@@ -33,10 +33,12 @@ User B is more familiar with CybOX Object Relationships, and seeing that the `Pa
 ```xml
 <Disk>
   <Related_Objects>
-    <Properties xsi:type="DiskPartitionObj:DiskPartitionObjectType">
-      <Device_Name>Part.1</Device_Name>
-    </Properties>
-    <Relationship>Contains</Relationship>
+    <Related_Object>
+      <Properties xsi:type="DiskPartitionObj:DiskPartitionObjectType">
+        <Device_Name>Part.1</Device_Name>
+      </Properties>
+      <Relationship>Contains</Relationship>
+    </Related_Object>
   </Related_Objects>
 </Disk>
 
