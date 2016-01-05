@@ -47,3 +47,9 @@ User B is more familiar with CybOX Object Relationships, and seeing that the `Pa
 Given that Object Relationships can be defined for ANY Object, this issue is really scoped around the CybOX Objects that embed other Objects. Accordingly, the diagram below helps illustrate this (as of CybOX v2.1) - each dashed arrow (- -  - >) represents an Object that embeds another in one of its fields.
 
 ![Embedded CybOX Objects](http://cyboxproject.github.io/cybox3.0/cybox_object_imports.png)
+
+The table below provides more detail about each embedded object:
+
+|Parent Object|Embedded Object|Field(s)|
+|-------------|---------------|--------|
+|ARP Cache|Address|[ARPCacheEntryType/Address](http://stixproject.github.io/data-model/1.2/ARPCacheObj/ARPCacheEntryType/)|
