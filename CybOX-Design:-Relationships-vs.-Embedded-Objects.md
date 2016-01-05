@@ -54,4 +54,4 @@ The table below provides more detail about each embedded object:
 |-------------|---------------|--------|
 |ARP Cache|Address|[ARPCacheEntryType/Address](http://stixproject.github.io/data-model/1.2/ARPCacheObj/ARPCacheEntryType/)|
 |Disk|Disk Partition|[PartitionListType/Partition](http://stixproject.github.io/data-model/1.2/DiskObj/PartitionListType/)|
-|DNS Cache|DNS Cache Entry|[DNSCacheEntryType](http://stixproject.github.io/data-model/1.2/DNSCacheObj/DNSCacheEntryType/)
+|DNS Cache|DNS Cache Entry|[DNSCacheEntryType/DNS_Entry](http://stixproject.github.io/data-model/1.2/DNSCacheObj/DNSCacheEntryType/)
