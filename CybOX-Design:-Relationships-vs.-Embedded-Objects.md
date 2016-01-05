@@ -93,3 +93,10 @@ The table below provides more detail about each embedded object:
 |Windows Prefetch|Device|[VolumeType/DeviceItem](http://stixproject.github.io/data-model/1.2/WinPrefetchObj/VolumeType/)
 |Windows Process|Windows Handle|[WindowsProcessObjectType/Handle_List](http://stixproject.github.io/data-model/1.2/WinProcessObj/WindowsProcessObjectType/)|
 |Windows Process|Memory|[MemorySectionListType/Memory_Section](http://stixproject.github.io/data-model/1.2/WinProcessObj/MemorySectionListType/)|
+|Windows Process|Windows Thread|[WindowsProcessObjectType/Thread](http://stixproject.github.io/data-model/1.2/WinProcessObj/WindowsProcessObjectType/)|
+|Windows Registry Key|Windows Handle|[WindowsRegistryKeyObjectType/Handle_List](http://stixproject.github.io/data-model/1.2/WinRegistryKeyObj/WindowsRegistryKeyObjectType/)|
+|Windows Semaphore|Windows Handle|[WindowsSemaphoreObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinSemaphoreObj/WindowsSemaphoreObjectType/)|
+|Windows System|Windows Handle|[WindowsSystemObjectType/Open_Handle_List](http://stixproject.github.io/data-model/1.2/WinSystemObj/WindowsSystemObjectType/)|
+|Windows Task|Email Message|[TaskActionType/IEmailAction](http://stixproject.github.io/data-model/1.2/WinTaskObj/TaskActionType/)|
+|Windows Thread|Windows Handle|[WindowsThreadObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinThreadObj/WindowsThreadObjectType/)|
+|Windows Waitable Timer|Windows Handle|[WindowsWaitableTimerObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinWaitableTimerObj/WindowsWaitableTimerObjectType/)|
