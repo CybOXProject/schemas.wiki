@@ -108,7 +108,7 @@ Given that explicit relationships between CybOX are one of its key components, t
 1. Removing *all* embedded Objects and allowing for relationship expression solely through Object Relationships.
 2. A hybrid approach, where a few select Objects are still related by being embedded, while the vast majority are related through explicit Object Relationships.
 
-Our current preference is option 2, the hybrid approach, as we feel that option 1 would make certain common relationships excessively verbose without much benefit in the way of added consistency. For instance, imagine needing to relate an IP Address as part of a Socket Address:
+Our current preference is option 2, the hybrid approach, as we feel that option 1 would make certain common relationships excessively verbose without much benefit in the way of added consistency, and would also make certain objects empty when defined. For instance, imagine needing to relate an IP Address as part of a Socket Address:
 
 ```json
 { 
@@ -119,3 +119,8 @@ Our current preference is option 2, the hybrid approach, as we feel that option 
 }
 
 ```
+
+#### Hybrid Approach
+The goal of the hybrid approach is to relate CybOX Objects exclusively using Object Relationships, with the exception of a few commonly used/related Objects. 
+
+![Refactored Embedded Objects](http://cyboxproject.github.io/cybox3.0/cybox_object_imports_refactored.png)
