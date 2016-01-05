@@ -70,4 +70,10 @@ The table below provides more detail about each embedded object:
 |Network Packet|Port|[TCPHeaderType/Src_Port](http://stixproject.github.io/data-model/1.2/PacketObj/TCPHeaderType/), many others|
 |Network Route Entry|Address|[NetworkRouteEntryObjectType/Destination_Address](http://stixproject.github.io/data-model/1.2/NetworkRouteEntryObj/NetworkRouteEntryObjectType/), many others|
 |Network Route|Network Route Entry|[NetworkRouteEntriesType/Network_Route_Entry](http://stixproject.github.io/data-model/1.2/NetworkRouteObj/NetworkRouteEntriesType/)|
-|Network Socket|Socket Address|[NetworkSocketObjectType/Local_Address](http://stixproject.github.io/data-model/1.2/NetworkSocketObj/NetworkSocketObjectType/), [NetworkSocketObjectType/Remote_Address](http://stixproject.github.io/data-model/1.2/NetworkSocketObj/NetworkSocketObjectType/), |
+|Network Socket|Socket Address|[NetworkSocketObjectType/Local_Address](http://stixproject.github.io/data-model/1.2/NetworkSocketObj/NetworkSocketObjectType/), [NetworkSocketObjectType/Remote_Address](http://stixproject.github.io/data-model/1.2/NetworkSocketObj/NetworkSocketObjectType/)|
+|Network Subnet|Network Route Entry|[RoutesType/Route](http://stixproject.github.io/data-model/1.2/NetworkSubnetObj/RoutesType/)|
+|Process|Port|[PortListType/Port](http://stixproject.github.io/data-model/1.2/ProcessObj/PortListType/)|
+|Process|Network Connection|[NetworkConnectionListType/Network_Connection](http://stixproject.github.io/data-model/1.2/ProcessObj/NetworkConnectionListType/)|
+|Socket Address|Address|[SocketAddressType/IP_Address](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|
+|Socket Address|Hostname|[SocketAddressType/Hostname](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|
+|Socket Address|Port|[SocketAddressType/Port](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|
