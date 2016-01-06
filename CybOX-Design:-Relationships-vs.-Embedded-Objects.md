@@ -118,7 +118,7 @@ There are several key components to this approach, in the way of CybOX changes:
 
 #### New Relationships
 
-We propose the following notional set of Object relationships to replace those expressed via embedded Objects. New relationships (i.e. those not existing in the current [ObjectRelationshipVocab](http://stixproject.github.io/data-model/1.2/cyboxVocabs/ObjectRelationshipVocab-1.1/)) are italicized.
+We propose the following notional (still a work in progress!) set of Object relationships to replace those expressed via embedded Objects. New relationships (i.e. those not existing in the current [ObjectRelationshipVocab](http://stixproject.github.io/data-model/1.2/cyboxVocabs/ObjectRelationshipVocab-1.1/)) are italicized.
 
 |Parent Object|Embedded Object|Field(s)|Relationship|
 |-------------|---------------|--------|------------|
