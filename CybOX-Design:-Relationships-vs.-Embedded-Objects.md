@@ -136,8 +136,13 @@ We propose the following notional set of Object relationships to replace those e
 |Network Connection|Socket Address|[NetworkConnectionObjectType/Source_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/), [NetworkConnectionObjectType/Destination_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/)|*Source Of*/*Destination Of*|
 |Network Route Entry|Address|[NetworkRouteEntryObjectType/Destination_Address](http://stixproject.github.io/data-model/1.2/NetworkRouteEntryObj/NetworkRouteEntryObjectType/), many others|*Destination Of*/*Origin Of*/*Netmask Of*/*Gateway Of*|
 |Network Route|Network Route Entry|[NetworkRouteEntriesType/Network_Route_Entry](http://stixproject.github.io/data-model/1.2/NetworkRouteObj/NetworkRouteEntriesType/)|Contains|
+|Network Socket|Socket Address|[NetworkSocketObjectType/Local_Address](http://stixproject.github.io/data-model/1.2/NetworkSocketObj/NetworkSocketObjectType/), [NetworkSocketObjectType/Remote_Address](http://stixproject.github.io/data-model/1.2/NetworkSocketObj/NetworkSocketObjectType/)|*Bound To*, *Destination Of*|
 |Network Subnet|Network Route Entry|[RoutesType/Route](http://stixproject.github.io/data-model/1.2/NetworkSubnetObj/RoutesType/)|Contains|
+|Process|Port|[PortListType/Port](http://stixproject.github.io/data-model/1.2/ProcessObj/PortListType/)|**TBD** [1]|
 |Process|Network Connection|[NetworkConnectionListType/Network_Connection](http://stixproject.github.io/data-model/1.2/ProcessObj/NetworkConnectionListType/)|*Initiated*|
+|Socket Address|Address|[SocketAddressType/IP_Address](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|**TBD** [2]|
+|Socket Address|Hostname|[SocketAddressType/Hostname](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|**TBD** [2]|
+|Socket Address|Port|[SocketAddressType/Port](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|**TBD** [2]|
 |Windows Event|Windows Handle|[WindowsEventObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinEventObj/WindowsEventObjectType/)|*Referenced By*|
 |Windows Filemapping|Windows Handle|[WindowsFilemappingObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinEventObj/WindowsEventObjectType/)|*Referenced By*|
 |Windows Hook|Windows Handle|[WindowsHookObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinHookObj/WindowsHookObjectType/)|*Referenced By*|
@@ -157,6 +162,7 @@ We propose the following notional set of Object relationships to replace those e
 |Windows Waitable Timer|Windows Handle|[WindowsWaitableTimerObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinWaitableTimerObj/WindowsWaitableTimerObjectType/)|*Referenced By*|
 
 [1] This relationship is between a nested property of an Object and another Object - we need to determine how to best deal with such relationships, which could involve changes to the relationship structure.
+[2] Given that the Socket Address is really a container for other Objects, it will need to be refactored to work with this approach.
 
 #### Potential Downsides
 
