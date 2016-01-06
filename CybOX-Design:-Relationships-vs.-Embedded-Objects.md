@@ -105,45 +105,16 @@ The table below provides more detail about each embedded object:
 
 ### Possible Refactoring
 
-Given that explicit relationships between CybOX are one of its key components, there are two possible solutions to making their representation and expression more consistent:
+Given that explicit relationships between CybOX are one of its key components, the most reasonable approach would be to remove *all* embedded Objects and allowing for relationship expression solely through Object Relationships. While this would be a significant departure from the current CybOX implementation, it would allow for the most consistent representation of relationships between CybOX Objects.
 
-1. Removing *all* embedded Objects and allowing for relationship expression solely through Object Relationships.
-2. A hybrid approach, where a few select Objects are still related by being embedded, while the vast majority are related through explicit Object Relationships.
+### Object-Relationship Driven Approach
 
-Our current preference is option 2, the hybrid approach, as we feel that option 1 would make certain common relationships excessively verbose without much benefit in the way of added consistency, and would also make certain objects empty when defined. For instance, imagine needing to relate an IP Address as part of a Socket Address:
+There are several key components to this approach, in the way of CybOX changes:
 
-```json
-{ 
-  "objects":[{"id":"object-1", 
-              "type":"IPAddress", 
-              "value":"192.168.0.1"},
-             {"id":"object-2", 
-              "type":"SocketAddress"}],
-  "relationships":[{"id":"relationship-1", 
-                    "source":"object-2", 
-                    "target":"object-1", 
-                    "value":"hasAddress"}]
-}
+* Removing all embedded CybOX Objects and their corresponding fields from their parent Objects.
+* Defining new Object Relationships for expressing those relationships previously expressed with embedded Objects (for those that aren't capable of being expressed with the existing relationships vocabulary).
+* Due to the above changes with respect to embedded Objects, refactoring any Objects that were significantly altered due to their use of embedded Objects. For example, the Socket Address Object, would need to be rethought.
 
-```
-
-#### Hybrid Approach
-The goal of the hybrid approach is to relate CybOX Objects exclusively using Object Relationships, with the exception of a few commonly used/related Objects which will remain embedded. Based on the existing set of embedded Objects, the following rationale would be reasonable:
-
-* Any "atomic" Objects that are currently embedded will remain embedded. These are exclusively networking-related and include the following:
-   * Address
-   * URI
-   * Port
-   * Socket Address
-   * Hostname
-   * Domain Name
-* All other Objects (with **some exceptions** - see below) that are currently embedded would be related through newly defined Object Relationships, and their existing usage and corresponding fields would be deprecated.
-    * Exceptions/corner cases would include places where the semantics of a relationship would be lost or degraded if defined solely through an Object Relationship. For instance, the Windows Task Object may have multiple task "items", each of which may generate an Email Message. It would be difficult to accurately relate multiple such Email Messages to their corresponding task item(s) without vastly complicating the Object Relationship structure.
-* Any new Objects defined in the future will follow this above pattern.
-
-Accordingly, this would result in the following set of embedded Objects:
-
-![Refactored Embedded Objects](http://cyboxproject.github.io/cybox3.0/cybox_object_imports_refactored.png)
 
 #### New Relationships
 
@@ -186,4 +157,4 @@ The upside of this approach is two-fold:
 
 However, there are downsides as well:
  * This would place an additional burden on the CybOX content producer to understand how to construct relationships
- * This could substantially increase the size of the Object Relationship Vocabulary, also placing a burden on the content producer to understand which relationships are valid between which objects. However, this second issue is something that can likely be resolved through proper documentation. 
+ * This will substantially increase the size of the Object Relationship Vocabulary, also placing a burden on the content producer to understand which relationships are valid between which objects. However, this second issue is something that can likely be resolved through proper documentation. 
