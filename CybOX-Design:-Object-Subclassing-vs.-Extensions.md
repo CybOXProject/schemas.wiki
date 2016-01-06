@@ -77,4 +77,13 @@ Given this approach, the CybOX Object Hierarchy would look like the following. N
 * GUI Window
 * HTTP Request
 * HTTP Response
+* Mutex
+    * *Windows Mutex Extension*
+* Network Connection
+* Network Flow
+* Network Packet
+* Network Route Entry
+    * *Unix Network Route Entry Extension*
+    * *Windows Network Route Entry Extension*
+* Network Route
 
