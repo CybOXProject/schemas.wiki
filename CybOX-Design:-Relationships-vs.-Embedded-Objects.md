@@ -126,8 +126,14 @@ We propose the following notional set of Object relationships to replace those e
 |Disk|Disk Partition|[PartitionListType/Partition](http://stixproject.github.io/data-model/1.2/DiskObj/PartitionListType/)|Contains|
 |DNS Cache|DNS Record|[DNSCacheEntryType/DNS_Entry](http://stixproject.github.io/data-model/1.2/DNSCacheObj/DNSCacheEntryType/)|Contains|
 |DNS Query|DNS Record|[DNSResourceRecordsType/Resource_Record](http://stixproject.github.io/data-model/1.2/DNSQueryObj/DNSResourceRecordsType/)|N/A - this depends on whether the DNS Query Object will be split up into a [Query/Response pairing](https://github.com/CybOXProject/schemas/issues/332).|
+|DNS Record|URI|[DNSRecordObjectType/Domain_Name](http://stixproject.github.io/data-model/1.2/DNSRecordObj/DNSRecordObjectType/)|*Associated With*|
+|DNS Record|Address|[DNSRecordObjectType/IP_Address](http://stixproject.github.io/data-model/1.2/DNSRecordObj/DNSRecordObjectType/)|*Associated With*|
+|HTTP Session|Address|[HTTPRequestHeaderFieldsType](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HTTPRequestHeaderFieldsType/)|TBD [1]|
+|HTTP Session|Port|[HostFieldType/Port](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HostFieldType/)|TBD [1]|
+|HTTP Session|URI|[HostFieldType/Domain_Name](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HostFieldType/), others|TBD [1]|
 |Network Connection|HTTP Session|[Layer7ConnectionsType/HTTP_Session](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/Layer7ConnectionsType/)|*Part Of*|
 |Network Connection|DNS Query|[Layer7ConnectionsType/DNS_Query](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/Layer7ConnectionsType/)|*Part Of*|
+|Network Connection|Socket Address|[NetworkConnectionObjectType/Source_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/), [NetworkConnectionObjectType/Destination_Socket_Address](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/NetworkConnectionObjectType/)|*Source Of*/*Destination Of*|
 |Network Route|Network Route Entry|[NetworkRouteEntriesType/Network_Route_Entry](http://stixproject.github.io/data-model/1.2/NetworkRouteObj/NetworkRouteEntriesType/)|Contains|
 |Network Subnet|Network Route Entry|[RoutesType/Route](http://stixproject.github.io/data-model/1.2/NetworkSubnetObj/RoutesType/)|Contains|
 |Process|Network Connection|[NetworkConnectionListType/Network_Connection](http://stixproject.github.io/data-model/1.2/ProcessObj/NetworkConnectionListType/)|*Initiated*|
@@ -148,6 +154,8 @@ We propose the following notional set of Object relationships to replace those e
 |Windows System|Windows Handle|[WindowsSystemObjectType/Open_Handle_List](http://stixproject.github.io/data-model/1.2/WinSystemObj/WindowsSystemObjectType/)|*Referenced By*|
 |Windows Thread|Windows Handle|[WindowsThreadObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinThreadObj/WindowsThreadObjectType/)|*Referenced By*|
 |Windows Waitable Timer|Windows Handle|[WindowsWaitableTimerObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinWaitableTimerObj/WindowsWaitableTimerObjectType/)|*Referenced By*|
+
+[1] This relationship is between a nested property of an Object and another Object - we need to determine how to best deal with such relationships, which could involve changes to the relationship structure.
 
 #### Potential Downsides
 
