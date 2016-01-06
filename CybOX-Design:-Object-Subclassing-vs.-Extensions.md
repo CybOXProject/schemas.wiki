@@ -19,4 +19,23 @@ As we see it, there are two possible avenues that we could take for solving this
 
 Given the its potential benefits as outlined above, this proposal will focus on the specifics of refactoring the CybOX Objects into an extension-based model.
 
+### Extension-based Approach
+
+The basic model that this approach is based on is defining a single "base" Object for each type of Object that we wish to characterize in CybOX. Each such "base" Object would then have 0-N extensions, for defining properties that may be specific to an implementation, platform, or domain:
+
+* Object
+    * *Extensions* [0-N]
+
+Accordingly, the key principles of the extension-based approach are the following:
+
+* Only a single base Object will exist for each type of Object. Wherever possible, this Object will be platform/implementation agnostic, so that any platform or implementation specific properties can be covered by extensions.
+* Extensions specific to a platform or implementation can be defined for each base Object.
+    * Extensions may be mutually exclusive in CybOX instances, so that conflicting sets of extensions cannot be defined.
+    * Extensions may not inherit from each other.
+
+#### Object Hierarchy
+
+Given this approach, the CybOX Object Hierarchy would look like the following. Note that this also incorporates some of the proposed refactoring around the [File]() and [Address]() Objects.
+
+ 
 
