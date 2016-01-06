@@ -184,4 +184,6 @@ The upside of this approach is two-fold:
 * It makes the expression of relationships between Objects much more consistent (one way of doing things)
 * It reduces the dependencies in the CybOX Objects, making them easier to manage and update in the future
 
-However, there are downsides as well - the biggest of which is that this could substantially increase the size of the Object Relationship Vocabulary. This would therefore place an additional burden on the CybOX content producer to understand how to construct relationships between Objects and also the appropriate vocabulary terms that may be used between specific types of Objects. However, this second issue is something that can likely be resolved through proper documentation. 
+However, there are downsides as well:
+ * This would place an additional burden on the CybOX content producer to understand how to construct relationships
+ * This could substantially increase the size of the Object Relationship Vocabulary, also placing a burden on the content producer to understand which relationships are valid between which objects. However, this second issue is something that can likely be resolved through proper documentation. 
