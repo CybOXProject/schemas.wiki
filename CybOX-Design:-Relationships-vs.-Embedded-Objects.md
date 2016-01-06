@@ -143,3 +143,35 @@ The goal of the hybrid approach is to relate CybOX Objects exclusively using Obj
 Accordingly, this would result in the following set of embedded Objects:
 
 ![Refactored Embedded Objects](http://cyboxproject.github.io/cybox3.0/cybox_object_imports_refactored.png)
+
+#### New Relationships
+
+We propose the following notional set of Object relationships to replace those expressed via embedded Objects. New relationships (i.e. those not existing in the current [ObjectRelationshipVocab](http://stixproject.github.io/data-model/1.2/cyboxVocabs/ObjectRelationshipVocab-1.1/)) are italicized.
+
+|Parent Object|Embedded Object|Field(s)|Relationship|
+|-------------|---------------|--------|------------|
+|Disk|Disk Partition|[PartitionListType/Partition](http://stixproject.github.io/data-model/1.2/DiskObj/PartitionListType/)|Contains|
+|DNS Cache|DNS Record|[DNSCacheEntryType/DNS_Entry](http://stixproject.github.io/data-model/1.2/DNSCacheObj/DNSCacheEntryType/)|Contains|
+|DNS Query|DNS Record|[DNSResourceRecordsType/Resource_Record](http://stixproject.github.io/data-model/1.2/DNSQueryObj/DNSResourceRecordsType/)|N/A - this depends on whether the DNS Query Object will be split up into a [Query/Response pairing](https://github.com/CybOXProject/schemas/issues/332).|
+|Network Connection|HTTP Session|[Layer7ConnectionsType/HTTP_Session](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/Layer7ConnectionsType/)|*Part Of*|
+|Network Connection|DNS Query|[Layer7ConnectionsType/DNS_Query](http://stixproject.github.io/data-model/1.2/NetworkConnectionObj/Layer7ConnectionsType/)|*Part Of*|
+|Network Route|Network Route Entry|[NetworkRouteEntriesType/Network_Route_Entry](http://stixproject.github.io/data-model/1.2/NetworkRouteObj/NetworkRouteEntriesType/)|Contains|
+|Network Subnet|Network Route Entry|[RoutesType/Route](http://stixproject.github.io/data-model/1.2/NetworkSubnetObj/RoutesType/)|Contains|
+|Process|Network Connection|[NetworkConnectionListType/Network_Connection](http://stixproject.github.io/data-model/1.2/ProcessObj/NetworkConnectionListType/)|*Initiated*|
+|Windows Event|Windows Handle|[WindowsEventObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinEventObj/WindowsEventObjectType/)|*Referenced By*|
+|Windows Filemapping|Windows Handle|[WindowsFilemappingObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinEventObj/WindowsEventObjectType/)|*Referenced By*|
+|Windows Hook|Windows Handle|[WindowsHookObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinHookObj/WindowsHookObjectType/)|*Referenced By*|
+|Windows Hook|Library|[WindowsHookObjectType/Hooking_Module](http://stixproject.github.io/data-model/1.2/WinHookObj/WindowsHookObjectType/)|*Defined In*|
+|Windows Mailslot|Windows Handle|[WindowsMailslotObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinMailslotObj/WindowsMailslotObjectType/)|*Referenced By*|
+|Windows Mutex|Windows Handle|[WindowsMutexObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinMutexObj/WindowsMutexObjectType/)|*Referenced By*|
+|Windows Pipe|Windows Handle|[WindowsPipeObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinPipeObj/WindowsPipeObjectType/)|*Referenced By*|
+|Windows Prefetch|Windows Volume|[VolumeType/VolumeItem](http://stixproject.github.io/data-model/1.2/WinPrefetchObj/VolumeType/)|*Executed From*|
+|Windows Prefetch|Device|[VolumeType/DeviceItem](http://stixproject.github.io/data-model/1.2/WinPrefetchObj/VolumeType/)|*Executed From*|
+|Windows Process|Windows Handle|[WindowsProcessObjectType/Handle_List](http://stixproject.github.io/data-model/1.2/WinProcessObj/WindowsProcessObjectType/)|Used|
+|Windows Process|Memory|[MemorySectionListType/Memory_Section](http://stixproject.github.io/data-model/1.2/WinProcessObj/MemorySectionListType/)|Used|
+|Windows Process|Windows Thread|[WindowsProcessObjectType/Thread](http://stixproject.github.io/data-model/1.2/WinProcessObj/WindowsProcessObjectType/)|Created|
+|Windows Registry Key|Windows Handle|[WindowsRegistryKeyObjectType/Handle_List](http://stixproject.github.io/data-model/1.2/WinRegistryKeyObj/WindowsRegistryKeyObjectType/)|*Referenced By*|
+|Windows Semaphore|Windows Handle|[WindowsSemaphoreObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinSemaphoreObj/WindowsSemaphoreObjectType/)|*Referenced By*|
+|Windows System|Windows Handle|[WindowsSystemObjectType/Open_Handle_List](http://stixproject.github.io/data-model/1.2/WinSystemObj/WindowsSystemObjectType/)|*Referenced By*|
+|Windows Thread|Windows Handle|[WindowsThreadObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinThreadObj/WindowsThreadObjectType/)|*Referenced By*|
+|Windows Waitable Timer|Windows Handle|[WindowsWaitableTimerObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinWaitableTimerObj/WindowsWaitableTimerObjectType/)|*Referenced By*|
