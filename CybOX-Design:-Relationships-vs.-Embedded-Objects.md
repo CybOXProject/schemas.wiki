@@ -167,6 +167,7 @@ We propose the following notional (still a work in progress!) set of Object rela
 |Windows Waitable Timer|Windows Handle|[WindowsWaitableTimerObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinWaitableTimerObj/WindowsWaitableTimerObjectType/)|*Referenced By*|
 
 [1] This relationship is between a nested property of an Object and another Object - we need to determine how to best deal with such relationships, which could involve changes to the relationship structure.
+
 [2] Given that the Socket Address is really a container for other Objects, it will need to be refactored to work with this approach.
 
 #### Potential Downsides
