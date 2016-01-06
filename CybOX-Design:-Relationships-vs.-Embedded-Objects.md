@@ -114,16 +114,21 @@ Our current preference is option 2, the hybrid approach, as we feel that option 
 
 ```json
 { 
-  "objects":[{"id":"object-1", "type":"IPAddress", "value":"192.168.0.1"},
-             {"id":"object-2", "type":"SocketAddress"}],
-  "relationships":[{"id":"relationship-1", "source":"object-2", 
-                    "target":"object-1", "value":"hasAddress"}]
+  "objects":[{"id":"object-1", 
+              "type":"IPAddress", 
+              "value":"192.168.0.1"},
+             {"id":"object-2", 
+              "type":"SocketAddress"}],
+  "relationships":[{"id":"relationship-1", 
+                    "source":"object-2", 
+                    "target":"object-1", 
+                    "value":"hasAddress"}]
 }
 
 ```
 
 #### Hybrid Approach
-The goal of the hybrid approach is to relate CybOX Objects exclusively using Object Relationships, with the exception of a few commonly used/related Objects which will remain embedded. Based on the existing set of embedded Objects, it seems like the following rationale would be reasonable:
+The goal of the hybrid approach is to relate CybOX Objects exclusively using Object Relationships, with the exception of a few commonly used/related Objects which will remain embedded. Based on the existing set of embedded Objects, the following rationale would be reasonable:
 
 * Any "atomic" Objects that are currently embedded will remain embedded. These are exclusively networking-related and include the following:
    * Address
@@ -132,8 +137,8 @@ The goal of the hybrid approach is to relate CybOX Objects exclusively using Obj
    * Socket Address
    * Hostname
    * Domain Name
-* All other Objects that are currently embedded would be related through newly defined Object Relationships, and their existing fields would be deprecated.
-* Any new Objects defined in the future will follow this same pattern.
+* All other Objects that are currently embedded would be related through newly defined Object Relationships, and their existing usage and corresponding fields would be deprecated.
+* Any new Objects defined in the future will follow this above pattern.
 
 Accordingly, this would result in the following set of embedded Objects:
 
