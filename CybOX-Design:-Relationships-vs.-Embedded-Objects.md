@@ -177,5 +177,6 @@ The upside of this approach is two-fold:
 * It reduces the dependencies in the CybOX Objects, making them easier to manage and update in the future
 
 However, there are downsides as well:
+ * This would move the semantics that exist between certain Object relationships from the Objects themselves into Object Relationships, potentially leading to loss of accuracy in relationship expression. However, this is something that can likely be resolved through proper naming of Object Relationships and additional documentation.
  * This would place an additional burden on the CybOX content producer to understand how to construct relationships
  * This will substantially increase the size of the Object Relationship Vocabulary, also placing a burden on the content producer to understand which relationships are valid between which objects. However, this second issue is something that can likely be resolved through proper documentation. 
