@@ -138,7 +138,7 @@ The goal of the hybrid approach is to relate CybOX Objects exclusively using Obj
    * Hostname
    * Domain Name
 * All other Objects (with **some exceptions** - see below) that are currently embedded would be related through newly defined Object Relationships, and their existing usage and corresponding fields would be deprecated.
-    * Exceptions would include places where the semantics of a relationship would be lost or degraded if defined solely through an Object Relationship. For instance, the Windows Task Object may have multiple task "items", each of which may generate an Email Message. It would be difficult to accurately relate multiple such Email Messages to their corresponding task item(s) without vastly complicating the Object Relationship structure.
+    * Exceptions/corner cases would include places where the semantics of a relationship would be lost or degraded if defined solely through an Object Relationship. For instance, the Windows Task Object may have multiple task "items", each of which may generate an Email Message. It would be difficult to accurately relate multiple such Email Messages to their corresponding task item(s) without vastly complicating the Object Relationship structure.
 * Any new Objects defined in the future will follow this above pattern.
 
 Accordingly, this would result in the following set of embedded Objects:
@@ -176,3 +176,12 @@ We propose the following notional set of Object relationships to replace those e
 |Windows System|Windows Handle|[WindowsSystemObjectType/Open_Handle_List](http://stixproject.github.io/data-model/1.2/WinSystemObj/WindowsSystemObjectType/)|*Referenced By*|
 |Windows Thread|Windows Handle|[WindowsThreadObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinThreadObj/WindowsThreadObjectType/)|*Referenced By*|
 |Windows Waitable Timer|Windows Handle|[WindowsWaitableTimerObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinWaitableTimerObj/WindowsWaitableTimerObjectType/)|*Referenced By*|
+
+#### Potential Downsides
+
+The upside of this approach is two-fold:
+
+* It makes the expression of relationships between Objects much more consistent (one way of doing things)
+* It reduces the dependencies in the CybOX Objects, making them easier to manage and update in the future
+
+However, there are downsides as well - the biggest of which is that this could substantially increase the size of the Object Relationship Vocabulary. This would therefore place an additional burden on the CybOX content producer to understand how to construct relationships between Objects and also the appropriate vocabulary terms that may be used between specific types of Objects. However, this second issue is something that can likely be resolved through proper documentation. 
