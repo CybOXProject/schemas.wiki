@@ -137,7 +137,8 @@ The goal of the hybrid approach is to relate CybOX Objects exclusively using Obj
    * Socket Address
    * Hostname
    * Domain Name
-* All other Objects that are currently embedded would be related through newly defined Object Relationships, and their existing usage and corresponding fields would be deprecated.
+* All other Objects (with **some exceptions** - see below) that are currently embedded would be related through newly defined Object Relationships, and their existing usage and corresponding fields would be deprecated.
+    * Exceptions would include places where the semantics of a relationship would be lost or degraded if defined solely through an Object Relationship. For instance, the Windows Task Object may have multiple task "items", each of which may generate an Email Message. It would be difficult to accurately relate multiple such Email Messages to their corresponding task item(s) without vastly complicating the Object Relationship structure.
 * Any new Objects defined in the future will follow this above pattern.
 
 Accordingly, this would result in the following set of embedded Objects:
