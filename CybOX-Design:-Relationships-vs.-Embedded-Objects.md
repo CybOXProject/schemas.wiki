@@ -143,6 +143,11 @@ We propose the following notional set of Object relationships to replace those e
 |Socket Address|Address|[SocketAddressType/IP_Address](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|**TBD** [2]|
 |Socket Address|Hostname|[SocketAddressType/Hostname](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|**TBD** [2]|
 |Socket Address|Port|[SocketAddressType/Port](http://stixproject.github.io/data-model/1.2/SocketAddressObj/SocketAddressObjectType/)|**TBD** [2]|
+|System|Address|[DHCPServerListType/DHCP_Server_Address](http://stixproject.github.io/data-model/1.2/SystemObj/DHCPServerListType/), others|**TBD** [1]|
+|URL History|URI|[URLHistoryEntryType/URL](http://stixproject.github.io/data-model/1.2/URLHistoryObj/URLHistoryEntryType/), others|*Associated With*|
+|Whois|URI|[WhoisObjectType/Domain_Name](http://stixproject.github.io/data-model/1.2/WhoisObj/WhoisObjectType/), others|*Associated With*|
+|Whois|Address|[WhoisObjectType/IP_Address](http://stixproject.github.io/data-model/1.2/WhoisObj/WhoisObjectType/), others|*Associated With*|
+|Windows Computer Account|Port|[KerberosServiceType/Port](http://stixproject.github.io/data-model/1.2/WinComputerAccountObj/KerberosServiceType/)|**TBD** [1]|
 |Windows Event|Windows Handle|[WindowsEventObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinEventObj/WindowsEventObjectType/)|*Referenced By*|
 |Windows Filemapping|Windows Handle|[WindowsFilemappingObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinEventObj/WindowsEventObjectType/)|*Referenced By*|
 |Windows Hook|Windows Handle|[WindowsHookObjectType/Handle](http://stixproject.github.io/data-model/1.2/WinHookObj/WindowsHookObjectType/)|*Referenced By*|
