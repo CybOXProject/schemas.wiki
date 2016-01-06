@@ -6,6 +6,15 @@ As currently designed, CybOX makes extensive use of subclassing in defining its 
 
 There are two main issues that exist around this implementation: 
 
-* Excessive sub-classing. Objects such as the Windows Driver are three levels deep in their respective class hierarchy, which means that changes to any of their parents cascade to their "leaf" Objects. Accordingly, this makes maintenance and versioning difficult, as it means that the version of any "leaf" Objects needs to be updated in conjunction with their parents.
-* Inconsistent class-based design. Currently, CybOX is inconsistent with the way it uses sub-classing in its Objects. For instance, there are cases (such as with the Windows Thread Object) where a parent Object should be defined (i.e., a Thread Object) to serve as the base class and yet is not. Conversely, there are cases where a parent Object is defined only to serve as a base class and is unlikely to be ever used by itself, such as with the GUI Object.
+* *Excessive sub-classing*. Objects such as the Windows Driver are three levels deep in their respective class hierarchy, which means that changes to any of their parents cascade to their "leaf" Objects. Accordingly, this makes maintenance and versioning difficult, as it means that the version of any "leaf" Objects needs to be updated in conjunction with their parents. Accordingly, if one considers the future potential for CybOX to incorporate additional types of system-specific Objects (e.g., Android, iOS), etc., this could lead to even more complicated and deep Object hierarchies. 
+* *Inconsistent class-based design*. Currently, CybOX is inconsistent with the way it uses sub-classing in its Objects. For instance, there are cases (such as with the Windows Thread Object) where a parent Object should be defined (i.e., a Thread Object) to serve as the base class and yet is not. Conversely, there are cases where a parent Object is defined only to serve as a base class and is unlikely to be ever used by itself, such as with the GUI Object.
+* *Restrictive classing*. The nature of sub-classing means that when creating content, an Object is either an instance of one class or another - it cannot be both. For instance, one cannot define an instance of an Archive File with Windows-specific properties, since these Objects do not inherit from each other.
+
+### Potential Refactoring
+
+As we see it, there are two possible avenues that we could take for solving this issue:
+
+* Keep the class-based approach, and fix the issues around the inconsistent class-based design by refactoring the existing Objects as necessary. Develop a set of guidelines as to when sub-classes should be defined, and potentially set a hard-limit on the maximum depth of any Object hierarchy. However, the issue of restrictive classing would still remain.
+* Adopt an extension-based approach, as outlined in the [File Object Refactoring](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Refactoring#extension-points) proposal. This would do away with the existing class-based design, and instead "flatten" the existing CybOX Object model in favor of one without any subclassing. This would solve the issues outlined above, but would represent a significant departure in CybOX design.
+
 
