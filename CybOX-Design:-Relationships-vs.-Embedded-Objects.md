@@ -56,10 +56,10 @@ The table below provides more detail about each embedded object:
 |-------------|---------------|--------|
 |ARP Cache|Address|[ARPCacheEntryType/Address](http://stixproject.github.io/data-model/1.2/ARPCacheObj/ARPCacheEntryType/)|
 |Disk|Disk Partition|[PartitionListType/Partition](http://stixproject.github.io/data-model/1.2/DiskObj/PartitionListType/)|
-|DNS Cache|DNS Record|[DNSCacheEntryType/DNS_Entry](http://stixproject.github.io/data-model/1.2/DNSCacheObj/DNSCacheEntryType/)
-|DNS Query|DNS Record|[DNSResourceRecordsType/Resource_Record](http://stixproject.github.io/data-model/1.2/DNSQueryObj/DNSResourceRecordsType/)
-|DNS Record|URI|[DNSRecordObjectType/Domain_Name](http://stixproject.github.io/data-model/1.2/DNSRecordObj/DNSRecordObjectType/)
-|DNS Record|Address|[DNSRecordObjectType/IP_Address](http://stixproject.github.io/data-model/1.2/DNSRecordObj/DNSRecordObjectType/)
+|DNS Cache|DNS Record|[DNSCacheEntryType/DNS_Entry](http://stixproject.github.io/data-model/1.2/DNSCacheObj/DNSCacheEntryType/)|
+|DNS Query|DNS Record|[DNSResourceRecordsType/Resource_Record](http://stixproject.github.io/data-model/1.2/DNSQueryObj/DNSResourceRecordsType/)|
+|DNS Record|URI|[DNSRecordObjectType/Domain_Name](http://stixproject.github.io/data-model/1.2/DNSRecordObj/DNSRecordObjectType/)|
+|DNS Record|Address|[DNSRecordObjectType/IP_Address](http://stixproject.github.io/data-model/1.2/DNSRecordObj/DNSRecordObjectType/)|
 |HTTP Session|Address|[HTTPRequestHeaderFieldsType](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HTTPRequestHeaderFieldsType/)|
 |HTTP Session|Port|[HostFieldType/Port](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HostFieldType/)|
 |HTTP Session|URI|[HostFieldType/Domain_Name](http://stixproject.github.io/data-model/1.2/HTTPSessionObj/HostFieldType/), others|
@@ -113,7 +113,7 @@ There are several key components to this approach, in the way of CybOX changes:
 
 * Removing all embedded CybOX Objects and their corresponding fields from their parent Objects.
 * Defining new Object Relationships for expressing those relationships previously expressed with embedded Objects (for those that aren't capable of being expressed with the existing relationships vocabulary).
-* Due to the above changes with respect to embedded Objects, refactoring any Objects that were significantly altered due to their use of embedded Objects. For example, the Socket Address Object, would need to be rethought.
+* Due to the above changes with respect to embedded Objects, refactoring any Objects that were significantly altered due to their use of embedded Objects. For example, the Socket Address Object would need to be rethought.
 
 
 #### New Relationships
@@ -122,6 +122,7 @@ We propose the following notional set of Object relationships to replace those e
 
 |Parent Object|Embedded Object|Field(s)|Relationship|
 |-------------|---------------|--------|------------|
+|ARP Cache|Address|[ARPCacheEntryType/Address](http://stixproject.github.io/data-model/1.2/ARPCacheObj/ARPCacheEntryType/)|*Associated With*|
 |Disk|Disk Partition|[PartitionListType/Partition](http://stixproject.github.io/data-model/1.2/DiskObj/PartitionListType/)|Contains|
 |DNS Cache|DNS Record|[DNSCacheEntryType/DNS_Entry](http://stixproject.github.io/data-model/1.2/DNSCacheObj/DNSCacheEntryType/)|Contains|
 |DNS Query|DNS Record|[DNSResourceRecordsType/Resource_Record](http://stixproject.github.io/data-model/1.2/DNSQueryObj/DNSResourceRecordsType/)|N/A - this depends on whether the DNS Query Object will be split up into a [Query/Response pairing](https://github.com/CybOXProject/schemas/issues/332).|
