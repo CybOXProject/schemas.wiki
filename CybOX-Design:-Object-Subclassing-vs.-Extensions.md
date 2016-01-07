@@ -21,17 +21,19 @@ Given the its potential benefits as outlined above, this proposal will focus on 
 
 ### Extension-based Approach
 
-The basic model that this approach is based on is defining a single "base" Object for each type of Object that we wish to characterize in CybOX. Each such "base" Object would then have 0-N extensions, for defining properties that may be specific to an implementation, platform, or domain:
-
-* Object
-    * *Extensions* [0-N]
-
-Accordingly, the key principles of the extension-based approach are the following:
+The key principles of the extension-based approach are the following:
 
 * Only a single base Object will exist for each type of Object. Wherever possible, this Object will be platform/implementation agnostic, so that any platform or implementation specific properties can be covered by extensions.
 * Extensions specific to a platform or implementation can be defined for each base Object.
     * Extensions may be mutually exclusive in CybOX instances, so that conflicting sets of extensions cannot be defined.
     * Extensions may not inherit from each other.
+
+#### Object Model
+
+Another important aspect of this approach is the refactoring the existing CybOX Object model into one where a single "base" Object is defined for each type of Object that we wish to characterize in CybOX. Each such "base" Object may have 0-N extensions, for defining properties that may be specific to an implementation, platform, or domain:
+
+* Object
+    * *Extensions* [0-N]
 
 #### Object Hierarchy
 
