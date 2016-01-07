@@ -161,6 +161,7 @@ There are also a few important open questions around extensions:
          * If so, does updating an extension necessitate an update to the version of the Base Object?
 * How should mutually exclusive extensions be handled?
     * Should it be done at a schema/structural level, or at a specification/documentation level? 
+* How would extensions work with patterning? 
 
 #### Example
 
