@@ -143,3 +143,13 @@ As a comparison to CybOX v2.1, here are some raw numbers:
 
 * Number of Objects: 61
 * Number of Extensions: 30
+
+#### Potential Issues/Open Questions
+
+While we feel that this approach is a substantial improvement over the existing sub-classing approach in flexibility and simplicity, there are a few potential issues around it worth noting:
+
+* Duplicate fields. In some cases with conceptually related Objects, such as with the GUI Objects, because there is no longer Object inheritance, there may exist some duplicate fields. Note that this is in rare cases where it does not make sense to define a "base" Object because it is too abstract.
+* Additional verbosity in content. With the sub-class based approach, all properties of an Object instance are defined inline, as they are inherited from their parent Object. With the extension-based approach, any properties that are part of an extension need to be defined separately, likely in their own structure, leading to slightly more verbose content. 
+
+There are also a few important open questions around extensions:
+
