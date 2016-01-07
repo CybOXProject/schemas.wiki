@@ -61,6 +61,7 @@ Given this approach, the CybOX Object Hierarchy would look like the following. N
     * *PE Binary File Extension*
     * *Library File Extension*
     * *Linux Package Extension*
+    * *Windows Driver Extension*
 * Artifact
 * Code
 * Custom
@@ -77,6 +78,8 @@ Given this approach, the CybOX Object Hierarchy would look like the following. N
 * GUI Window
 * **HTTP Request**
 * **HTTP Response**
+* Memory
+    * *Windows Memory Page Region Extension*
 * Mutex
     * *Windows Mutex Extension*
 * Network Connection
@@ -94,13 +97,14 @@ Given this approach, the CybOX Object Hierarchy would look like the following. N
 * **Process**
     * *Unix Process Extension*
     * *Windows Process Extension*
+    * *Windows Service Extension*
 * Product
 * SMS Message
 * **Semaphore**
     * *Windows Semaphore Extension*
 * Socket Address
 * **System**
-    * **Windows System Extension**
+    * *Windows System Extension*
 * URI
 * URL History
 * User Session
@@ -108,4 +112,14 @@ Given this approach, the CybOX Object Hierarchy would look like the following. N
     * *Unix Volume Extension*
     * *Windows Volume Extension*
 * Windows Critical Section
-
+* Windows Event Log
+* Windows Event
+* Windows Filemapping
+* Windows Handle
+* Windows Hook
+* Windows Kernel Hook
+* Windows Kernel
+* Windows Mailslot
+* Windows Network Share
+* Windows Registry Key
+* 
