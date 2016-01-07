@@ -160,4 +160,8 @@ There are also a few important open questions around extensions:
     * Should extensions be versioned separately from Base Objects?
          * If so, does updating an extension necessitate an update to the version of the Base Object?
 * How should mutually exclusive extensions be handled?
-    * Should it be done at a schema/structural level, or at a documentation level? 
+    * Should it be done at a schema/structural level, or at a specification/documentation level? 
+
+#### Example
+
+As an example, here's how the Volume Object and its extensions would be defined using this approach.
