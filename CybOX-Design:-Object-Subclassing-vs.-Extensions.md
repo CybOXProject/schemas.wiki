@@ -131,3 +131,15 @@ Given this approach, the CybOX Object Hierarchy would look like the following. N
 * Windows Task
 * Windows Waitable Timer
 * X509 Certificate
+
+As a comparison to CybOX v2.1, here are some raw numbers:
+
+**CybOX v2.1**
+
+* Number of Objects: 87
+* Number of Extensions: 0
+
+**CybOX v3.0**
+
+* Number of Objects: 61
+* Number of Extensions: 30
