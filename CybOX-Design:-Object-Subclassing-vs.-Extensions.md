@@ -166,3 +166,84 @@ There are also a few important open questions around extensions:
 #### Example
 
 As an example, here's how the Volume Object and its extensions would be defined using this approach.
+
+**JSON Schema**
+
+```json
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "definitions": {
+        "Object": {
+            "type": "object",
+            "properties": {"id": {"type": "string"}},
+            "required": ["id"]
+        },
+        "Volume": {
+            "type": "object",
+            "properties": {
+                "is_mounted": {"type": "boolean"},
+                "name": {"type": "string"},
+                "device-path": {"type": "string"},
+                "file-system-type": {"type": "string"},
+                "total-allocation-units": {"type": "number"},
+                "sectors-per-allocation-unit": {"type": "number"},
+                "bytes-per-sector": {"type": "number"},
+                "actual-available-allocation-units": {"type": "number"},
+                "creation-time": {"type": "string"},
+                "serial-number": {"type": "string"},
+                "extensions": {
+                    "type": "array",
+                    "items": {"oneOf": [
+                        {"$ref": "#/definitions/UnixVolumeExtension"},
+                        {"$ref": "#/definitions/WindowsVolumeExtension"}
+                    ]}
+                }
+            },
+            "allOf": [{"$ref": "#/definitions/Object"}]
+        },
+        "UnixVolumeExtension": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "pattern": "^UnixVolumeExtension$"
+                },
+                "mount-point": {"type": "string"},
+                "options": {"type": "string"}
+            },
+            "required": ["type"],
+            "additionalProperties": false
+        },
+        "WindowsVolumeExtension": {
+            "type": "object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "pattern": "^WindowsVolumeExtension$"
+                },
+                "drive-letter": {"type": "string"},
+                "drive-type": {"type": "string"}
+            },
+            "required": ["type"],
+            "additionalProperties": false
+        }
+    },
+    "type": "object",
+    "properties": {"Volume": {"$ref": "#/definitions/Volume"}},
+    "additionalProperties": false
+}
+
+```
+
+**Example Instance**
+
+```json
+{
+   "Volume": {"id":"object-1",
+              "is_mounted":false,
+              "device-name":"disk1",
+              "serial-number":"12345FFA",
+              "extensions":[{"type":"WindowsVolumeExtension",
+                             "drive-letter":"c"}]}
+}
+```
