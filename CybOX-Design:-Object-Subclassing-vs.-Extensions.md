@@ -153,3 +153,11 @@ While we feel that this approach is a substantial improvement over the existing 
 
 There are also a few important open questions around extensions:
 
+* Extension management - how should extensions be managed?
+    * Should they be defined as part of an Object schema, e.g., all File extensions would live in the File Object schema? 
+    * Should they be defined separately and imported by their respective Object schema, e.g., the `ntfs_file_extension.json` would be imported by `file.json`?
+* Base Object/Extension versioning - how should base Objects and extensions be versioned?
+    * Should extensions be versioned separately from Base Objects?
+         * If so, does updating an extension necessitate an update to the version of the Base Object?
+* How should mutually exclusive extensions be handled?
+    * Should it be done at a schema/structural level, or at a documentation level? 
