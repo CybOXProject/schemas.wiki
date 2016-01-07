@@ -105,6 +105,8 @@ Given this approach, the CybOX Object Hierarchy would look like the following. N
 * Socket Address
 * **System**
     * *Windows System Extension*
+* **Thread**
+    * *Windows Thread Extension*
 * URI
 * URL History
 * User Session
@@ -122,4 +124,7 @@ Given this approach, the CybOX Object Hierarchy would look like the following. N
 * Windows Mailslot
 * Windows Network Share
 * Windows Registry Key
-* 
+* Windows System Restore
+* Windows Task
+* Windows Waitable Timer
+* X509 Certificate
