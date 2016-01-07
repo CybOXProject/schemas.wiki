@@ -35,23 +35,23 @@ Accordingly, the key principles of the extension-based approach are the followin
 
 #### Object Hierarchy
 
-Given this approach, the CybOX Object Hierarchy would look like the following. Note that this also incorporates some of the proposed refactoring around the [File](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Refactoring) and [Address](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-Address-Object-Refactoring) Object, as well as some changes to address the existing inconsistencies in the class-based design along with those documented in the issue tracker.
+Given this approach, the CybOX Object Hierarchy would look like the following. Note that this also incorporates some of the proposed refactoring around the [File](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Refactoring) and [Address](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-Address-Object-Refactoring) Object, as well as some changes to address the existing inconsistencies in the class-based design along with those documented in the [issue tracker](https://github.com/CybOXProject/schemas/milestones/Version%203.0). Extensions are italicized; new or modified Objects are highlighted in bold.
 
 * API
 * ARP Cache
 * AS
-* Account
+* **Account**
     * *User Account Extension*
     * *Computer Account Extension*
     * *Unix Account Extension*
     * *Unix User Account Extension*
     * *Windows User Account Extension*
-* IP Address
-* IPv6 Address
-* IPv4 Address
-* MAC Address
-* Email Address
-* File
+* **IP Address**
+* **IPv6 Address**
+* **IPv4 Address**
+* **MAC Address**
+* **Email Address**
+* **File**
     * *File Metadata Extension*
     * *EXT3 File Extension*
     * *NTFS File Extension*
@@ -68,22 +68,44 @@ Given this approach, the CybOX Object Hierarchy would look like the following. N
 * DNS Query
 * DNS Response
 * DNS Record
-* Device
+* **Device**
     * *Disk Device Extension*
 * Disk Partition
 * Domain Name
 * Email Message
 * GUI Dialogbox
 * GUI Window
-* HTTP Request
-* HTTP Response
+* **HTTP Request**
+* **HTTP Response**
 * Mutex
     * *Windows Mutex Extension*
 * Network Connection
 * Network Flow
 * Network Packet
-* Network Route Entry
+* **Network Route Entry**
     * *Unix Network Route Entry Extension*
     * *Windows Network Route Entry Extension*
 * Network Route
+* Network Socket
+* Network Subnet
+* **Pipe**
+    * *Unix Pipe Extension*
+    * *Windows Pipe Extension*
+* **Process**
+    * *Unix Process Extension*
+    * *Windows Process Extension*
+* Product
+* SMS Message
+* **Semaphore**
+    * *Windows Semaphore Extension*
+* Socket Address
+* **System**
+    * **Windows System Extension**
+* URI
+* URL History
+* User Session
+* **Volume**
+    * *Unix Volume Extension*
+    * *Windows Volume Extension*
+* Windows Critical Section
 
