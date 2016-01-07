@@ -68,8 +68,8 @@ Given this approach, the CybOX Object Hierarchy would look like the following. N
 * Code
 * Custom
 * DNS Cache
-* DNS Query
-* DNS Response
+* **DNS Query**
+* **DNS Response**
 * DNS Record
 * **Device**
     * *Disk Device Extension*
