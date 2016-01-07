@@ -167,7 +167,7 @@ There are also a few important open questions around extensions:
 
 As an example, here's how the Volume Object and its extensions would be defined using this approach.
 
-**JSON Schema**
+**[JSON Schema](http://cyboxproject.github.io/cybox3.0/json/volume.json)**
 
 ```json
 {
@@ -196,7 +196,8 @@ As an example, here's how the Volume Object and its extensions would be defined 
                     "items": {"oneOf": [
                         {"$ref": "#/definitions/UnixVolumeExtension"},
                         {"$ref": "#/definitions/WindowsVolumeExtension"}
-                    ]}
+                    ]},
+                    "maxItems": 1
                 }
             },
             "allOf": [{"$ref": "#/definitions/Object"}]
@@ -232,10 +233,9 @@ As an example, here's how the Volume Object and its extensions would be defined 
     "properties": {"Volume": {"$ref": "#/definitions/Volume"}},
     "additionalProperties": false
 }
-
 ```
 
-**Example Instance**
+**[Example Instance](http://cyboxproject.github.io/cybox3.0/json/volume_instance.json)**
 
 ```json
 {
