@@ -30,9 +30,10 @@ The key principles of the extension-based approach are the following:
 
 #### Object Model
 
-Another important aspect of this approach is the refactoring the existing CybOX Object model into one where a single "base" Object is defined for each type of Object that we wish to characterize in CybOX. Each such "base" Object may have 0-N extensions, for defining properties that may be specific to an implementation, platform, or domain:
+Another important aspect of this approach is the refactoring the existing CybOX Object model into one where a single "base" Object is defined for each type of Object that we wish to characterize in CybOX. Each such "base" Object will have its default set of properties and may have 0-N extensions, for defining properties that may be specific to an implementation, platform, or domain:
 
 * Object
+    * *Properties*
     * *Extensions* [0-N]
 
 #### Object Hierarchy
