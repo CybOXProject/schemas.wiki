@@ -175,7 +175,7 @@ We propose the following notional (still a work in progress!) set of Object rela
 The upside of this approach is two-fold:
 
 * It makes the expression of relationships between Objects much more consistent (one way of doing things)
-* It reduces the dependencies in the CybOX Objects, making them easier to manage and update in the future
+* It reduces the dependencies between the CybOX Objects, making them easier to manage and update in the future
 
 However, there are downsides as well:
  * This would move the semantics that exist between certain Object relationships from the Objects themselves into Object Relationships, potentially leading to loss of accuracy in relationship expression. However, this is something that can likely be resolved through proper naming of Object Relationships and additional documentation.
