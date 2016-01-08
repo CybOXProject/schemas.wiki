@@ -38,7 +38,7 @@ Another important aspect of this approach is the refactoring the existing CybOX 
 
 #### Object Hierarchy
 
-Given this approach, the CybOX Object Hierarchy would look like the following. Note that this also incorporates some of the proposed refactoring around the [File](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Refactoring) and [Address](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-Address-Object-Refactoring) Object, as well as some changes to address the existing inconsistencies in the class-based design along with those documented in the [issue tracker](https://github.com/CybOXProject/schemas/milestones/Version%203.0). Extensions are italicized; new or modified Objects are highlighted in bold.
+Given this approach, the CybOX Object Hierarchy would notionally look like the following. Note that this also incorporates some of the proposed refactoring around the [File](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Refactoring) and [Address](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-Address-Object-Refactoring) Object, as well as some changes to address the existing inconsistencies in the class-based design along with those documented in the [issue tracker](https://github.com/CybOXProject/schemas/milestones/Version%203.0). Extensions are italicized; new or modified Objects are highlighted in bold.
 
 * API
 * ARP Cache
