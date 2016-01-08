@@ -1,11 +1,11 @@
 ### Issue Description
 
-One of the biggest existing issues with CybOX that leads to multiple ways of producing semantically identical content is with regards to the inconsistent design around how CybOX Objects are related. What this boils down to that there are two different ways that CybOX Objects can be related - directly inside of another Object, or via an explicit Object Relationship. 
+One of the biggest existing issues with CybOX that leads to multiple ways of producing semantically identical content is with regards to the inconsistent design around how CybOX Objects are related. What this boils down to that there are two different ways that CybOX Objects can be related - directly inside of another Object, or via an explicit [Object Relationship](http://stixproject.github.io/data-model/1.2/cybox/RelatedObjectType/). 
 
 To help illustrate, here are examples of existing implementations of each approach:
 
 * Direct embedding: For characterizing the partitions that exist on a disk, the [Disk Object](http://cybox.mitre.org/language/version2.1/xsddocs/objects/Disk_Object.html) imports and uses the [Disk Partition Object](http://cybox.mitre.org/language/version2.1/xsddocs/objects/Disk_Partition_Object.html) in its `Partition_List` field.
-* Object relationships: Using the [Process Object](http://cybox.mitre.org/language/version2.1/xsddocs/objects/Process_Object.html) to characterize processes that were spawned by or parents of an existing process, one must an Object Relationship with values of `Child_Of` and `Parent_Of`, respectively. There is no field with an embedded Object for this purpose.
+* Object relationships: Using the [Process Object](http://cybox.mitre.org/language/version2.1/xsddocs/objects/Process_Object.html) to characterize processes that were spawned by or parents of an existing process, one must use an Object Relationship with values of `Child_Of` and `Parent_Of`, respectively. There is no field with an embedded Object for this purpose.
 
 #### Example
 
