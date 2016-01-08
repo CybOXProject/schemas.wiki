@@ -46,7 +46,7 @@ User B is more familiar with CybOX Object Relationships, and seeing that the `Pa
 
 #### Scope
 
-Given that Object Relationships can be defined for ANY Object, this issue is really scoped around the CybOX Objects that embed other Objects. Accordingly, the diagram below helps illustrate this (as of CybOX v2.1) - each dashed arrow (- -  - >) represents an Object that embeds another in one of its fields.
+Given that Object Relationships can be defined for ANY Object, this issue is really scoped around the CybOX Objects that embed other Objects. Accordingly, the diagram below helps illustrate this (as of CybOX v2.1) - each dashed arrow (- -  - >) represents an Object that embeds (i.e., has a dependency on) another in one of its fields.
 
 ![Embedded CybOX Objects](http://cyboxproject.github.io/cybox3.0/cybox_object_imports.png)
 
