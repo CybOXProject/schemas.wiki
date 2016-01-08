@@ -165,7 +165,7 @@ There are also a few important open questions around extensions:
     * Should it be done at a schema/structural level, or at a specification/documentation level (or both)?
     * **Comments**: looking at the example below, it appears likely that they could be handled at the JSON schema level, although this entails a dependency between the base Object and its extensions. 
 * How would extensions work with patterning?
-   * **Comments**: Given the proposed 'flattened' approach to referencing Object properties with a single string, it's likely that extensions can be handled in a similar way, e.g. `File/EXT3FileExtension/inode`.
+   * **Comments**: given the proposed 'flattened' approach to referencing Object properties with a single string, it's likely that extensions can be handled in a similar way, e.g. `File/EXT3FileExtension/inode`.
 
 #### Example
 
