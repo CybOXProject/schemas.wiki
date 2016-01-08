@@ -1,6 +1,6 @@
 ### Issue Description
 
-One of the biggest existing issues with CybOX that leads to multiple ways of producing semantically identical content is with regards to the inconsistent design around how CybOX Objects are related. What this boils down to that there are two different ways that CybOX Objects can be related - directly inside of another Object, or via an explicit [Object Relationship](http://stixproject.github.io/data-model/1.2/cybox/RelatedObjectType/). 
+One of the biggest existing issues with CybOX that leads to multiple ways of producing semantically identical content is with regards to the inconsistent design around how CybOX Objects are related. What this boils down to that there are two different ways that CybOX Objects can be related - directly inside of another Object (in a field of that Object), or via an explicit [Object Relationship](http://stixproject.github.io/data-model/1.2/cybox/RelatedObjectType/). 
 
 To help illustrate, here are examples of existing implementations of each approach:
 
@@ -28,7 +28,7 @@ User A chooses to use the embedded Disk Partition Object via the `Partition_List
 
 ##### User B - object relationships
 
-User B is more familiar with CybOX Object Relationships, and seeing that the `Partition_List` field is optional, choose to use an Object Relationship (with a "Contains" value), which is completely valid per the CybOX schema.
+User B is more familiar with CybOX Object Relationships, and seeing that the `Partition_List` field is optional, chooses to use an Object Relationship (with a "Contains" value), which is completely valid per the CybOX schema.
 
 ```xml
 <Disk>
@@ -46,7 +46,7 @@ User B is more familiar with CybOX Object Relationships, and seeing that the `Pa
 
 #### Scope
 
-Given that Object Relationships can be defined for ANY Object, this issue is really scoped around the CybOX Objects that embed other Objects. Accordingly, the diagram below helps illustrate this (as of CybOX v2.1) - each dashed arrow (- -  - >) represents an Object that embeds (i.e., has a dependency on) another in one of its fields.
+Given that Object Relationships can be defined for ANY Object, this issue is really scoped around the CybOX Objects that embed other Objects. Accordingly, the diagram below helps illustrate the embedded Object hierarchy (as of CybOX v2.1) - each dashed arrow (- -  - >) represents an Object that embeds (i.e., has a dependency on) another in one of its fields.
 
 ![Embedded CybOX Objects](http://cyboxproject.github.io/cybox3.0/cybox_object_imports.png)
 
