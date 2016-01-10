@@ -105,7 +105,7 @@ The table below provides more detail about each embedded object:
 
 ### Possible Refactoring
 
-Given that explicit relationships between CybOX are one of its key components, the most reasonable approach would be to remove *all* embedded Objects and allowing for relationship expression solely through Object Relationships. While this would be a significant departure from the current CybOX implementation, it would allow for the most consistent representation of relationships between CybOX Objects.
+Given that explicit relationships between CybOX Objects are one of its key components, the most reasonable approach would be to remove *all* embedded Objects and allowing for relationship expression solely through Object Relationships. While this would be a significant departure from the current CybOX implementation, it would allow for the most consistent representation of relationships between CybOX Objects.
 
 ### Object-Relationship Driven Approach
 
