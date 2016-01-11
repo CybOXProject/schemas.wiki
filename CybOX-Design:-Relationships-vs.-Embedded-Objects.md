@@ -115,6 +115,10 @@ There are several key components to this approach, in the way of CybOX changes:
 * Defining new Object Relationships for expressing those relationships previously expressed with embedded Objects (for those that aren't capable of being expressed with the existing relationships vocabulary).
 * Due to the above changes with respect to embedded Objects, refactoring any Objects that were significantly altered due to their use of embedded Objects. For example, the Socket Address Object would need to be rethought.
 
+The upside of this approach is two-fold:
+
+* It makes the expression of relationships between Objects much more consistent (one way of doing things)
+* It reduces the dependencies between the CybOX Objects, making them easier to manage and update in the future
 
 #### New Relationships
 
@@ -172,12 +176,8 @@ We propose the following notional (still a work in progress!) set of Object rela
 
 #### Potential Downsides
 
-The upside of this approach is two-fold:
+There exist some downsides to this approach:
 
-* It makes the expression of relationships between Objects much more consistent (one way of doing things)
-* It reduces the dependencies between the CybOX Objects, making them easier to manage and update in the future
-
-However, there are downsides as well:
  * This would move the semantics that exist between certain Object relationships from the Objects themselves into Object Relationships, potentially leading to loss of accuracy in relationship expression. However, this is something that can likely be resolved through proper naming of Object Relationships and additional documentation.
  * This would place an additional burden on the CybOX content producer to understand how to construct relationships
  * This will substantially increase the size of the Object Relationship Vocabulary, also placing a burden on the content producer to understand which relationships are valid between which objects. However, this second issue is something that can likely be resolved through proper documentation. 
