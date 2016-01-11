@@ -36,6 +36,8 @@ Another important aspect of this approach is the refactoring the existing CybOX 
     * *Properties*
     * *Extensions* [0-N]
 
+**Note**: the Object model would include other fields that are currently present, such as Location and Description; these are not covered here for the sake of simplicity and provide focus to the concept of extensions.
+
 #### Object Hierarchy
 
 Given this approach, the CybOX Object Hierarchy would notionally look like the following. Note that this also incorporates some of the proposed refactoring around the [File](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Refactoring) and [Address](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-Address-Object-Refactoring) Object, as well as some changes to address the existing inconsistencies in the class-based design along with those documented in the [issue tracker](https://github.com/CybOXProject/schemas/milestones/Version%203.0). Extensions are italicized; new or modified Objects are highlighted in bold.
@@ -166,6 +168,8 @@ There are also a few important open questions around extensions:
     * **Comments**: looking at the example below, it appears likely that they could be handled at the JSON schema level, although this entails a dependency between the base Object and its extensions. 
 * How would extensions work with patterning?
    * **Comments**: given the proposed 'flattened' approach to referencing Object properties in a pattern with a single string, it's likely that extensions can be handled in a similar way, e.g. `File/EXT3FileExtension/inode`.
+* Should we allow for custom extensions (including those based on existing ones)?
+    * **Comments**: given that we support custom Objects given the existing approach, it would follow that we should support custom extensions as well.
 
 #### Example
 
