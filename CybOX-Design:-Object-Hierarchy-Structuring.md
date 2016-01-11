@@ -1,6 +1,6 @@
 ### Issue Description
 
-As currently designed, the CybOX Object hierarchy is defined around the ability to create subclasses of its various Objects, as outlined in the diagram below. Here, each arrow (-->) originating from an Object and going to another indicates that the Object at the end of the arrow is a subclass of its parent.
+As currently designed, the CybOX Object hierarchy is defined around the ability to create subclasses of its various Objects, as outlined in the diagram below. Here, each arrow (-->) originating from an Object and going to another indicates that the Object at the end of the arrow is a child of its parent.
 
 ![CybOX Object Subclasses](http://cyboxproject.github.io/cybox3.0/cybox_object_subclassing.png)
 
