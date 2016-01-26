@@ -10,7 +10,7 @@ The "green-field" approach is based on the principle of carrying over only the e
 
 |Object|Inclusion (Yes/No/Maybe)|Comments|
 |------|------------------------|--------|
-|Account|No|No known usage in CTI-stats or MAEC.|
+|Account|**Yes**|No known separate usage, but defined as the base class for the User Account Object.|
 |Address|**Yes**|Widely used, as reported in CTI-stats.|
 |API|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
 |Archive File|No|No known usage in CTI-stats or MAEC.|
@@ -60,3 +60,6 @@ The "green-field" approach is based on the principle of carrying over only the e
 |Unix Process|No|No known usage in CTI-stats or MAEC.|
 |Unix User Account|No|No known usage in CTI-stats or MAEC.|
 |Unix Volume|No|No known usage in CTI-stats or MAEC.|
+|URI|**Yes**|Widely used, as reported in CTI-stats.|
+|URL History|No|No known usage in CTI-stats or MAEC.|
+|User Account|**Yes**|No known separate usage, but defined as the base class of the Windows User Account Object.|
