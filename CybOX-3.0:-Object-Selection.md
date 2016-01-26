@@ -3,7 +3,9 @@
 The "green-field" approach is based on the principle of carrying over only the existing CybOX Objects that are:
 
 1. Known to be used today
-    1. Concrete, verifiable proof based on [CTI-stats](http://cyboxproject.github.io/cti-stats/) and [MAEC schemas and/or utilities](https://github.com/MAECProject/) 
+    1. Concrete, verifiable proof based on the two biggest users of CybOX today
+        1. [STIX, via CTI-stats](http://cyboxproject.github.io/cti-stats/)
+        1. [MAEC schemas and/or utilities](https://github.com/MAECProject/) 
 1. Free of major issues
 
 #### Object List
