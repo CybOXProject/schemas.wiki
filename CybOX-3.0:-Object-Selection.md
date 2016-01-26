@@ -1,6 +1,22 @@
-## CybOX Object Selection
+Given that CybOX 3.0 is a major release, we'd like to ensure that the Objects that make it into the release are viable and free of issues (as much as possible). Accordingly, this means that each Object from the CybOX 2.1 release that makes it into 3.0 may require significant refactoring (some of which has already been discussed, such as for the Address and File). 
 
-For the CybOX 3.0 release, there is a need to define the set of Objects that will be part of the minimum viable product (MVP). This is particularly crucial because we need to properly scope the CybOX 3.0 release if we hope to have the release in the mid-summer period; accordingly, determining the set of CybOX Objects that make it into this release is paramount. 
+Accordingly, there is a need to define the set of Objects that will be part of the minimum viable product (MVP). This is particularly crucial because we need to properly scope the CybOX 3.0 release if we hope to have the release in the mid-summer period; as such, determining the set of CybOX Objects that make it into this release is paramount. 
+
+### Work Product Implications
+
+Besides possible refactoring, each Object that makes it into CybOX 3.0 will require the following:
+
+1. A specification, with substantive documentation about the Object and its fields (more than currently exists in many cases)
+1. A JSON Schema serialization
+1. API support (specifics TBD)
+
+### Other Implications
+
+Besides this, there are additional implications that are associated with the set of CybOX Objects that are included in the 3.0 release, including:
+
+1. 
+
+
 
 ### "Existing Objects" Approach
 
