@@ -54,3 +54,9 @@ The "green-field" approach is based on the principle of carrying over only the e
 |SMS Message|No|No known usage in CTI-stats or MAEC.|
 |Socket Address|**Yes**|No known separate usage, but used as one of the key components of the Network Connection Object.|
 |System|**Yes**|Used in MAEC for defining the [system(s) on which malware analysis was performed](http://maecproject.github.io/data-model/4.1/maecPackage/AnalysisSystemType/), and also used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo).|
+|Unix File|No|No known usage in CTI-stats or MAEC.|
+|Unix Network Route|No|No known usage in CTI-stats or MAEC.|
+|Unix Pipe|No|No known usage in CTI-stats or MAEC.|
+|Unix Process|No|No known usage in CTI-stats or MAEC.|
+|Unix User Account|No|No known usage in CTI-stats or MAEC.|
+|Unix Volume|No|No known usage in CTI-stats or MAEC.|
