@@ -12,7 +12,7 @@ The "green-field" approach is based on the principle of carrying over only the e
 
 |Object|Inclusion (Yes/No/Maybe)|Comments|
 |------|------------------------|--------|
-|Account|**Yes**|No known separate usage, but defined as the base class for the User Account Object.|
+|Account|**Yes**|No known usage in CTI-stats or MAEC.|
 |Address|**Yes**|Widely used, as reported in CTI-stats.|
 |API|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
 |Archive File|No|No known usage in CTI-stats or MAEC.|
@@ -64,7 +64,7 @@ The "green-field" approach is based on the principle of carrying over only the e
 |Unix Volume|No|No known usage in CTI-stats or MAEC.|
 |URI|**Yes**|Widely used, as reported in CTI-stats.|
 |URL History|No|No known usage in CTI-stats or MAEC.|
-|User Account|**Yes**|No known separate usage, but defined as the base class of the Windows User Account Object.|
+|User Account|No|No known usage in CTI-stats or MAEC.|
 |User Session|No|No known usage in CTI-stats or MAEC; has [major issues](https://github.com/CybOXProject/schemas/issues/417).|
 |Volume|No|No known usage in CTI-stats or MAEC.|
 |WhoIS|**Yes**|Some known usage, as reported in CTI-stats.|
@@ -90,3 +90,19 @@ The "green-field" approach is based on the principle of carrying over only the e
 |Win Prefetch|No|No known usage in CTI-stats or MAEC.|
 |Win Process|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
 |Win Registry Key|**Yes**|Widely used, as reported in CTI-stats.|
+|Win Semaphore|No|No known usage in CTI-stats or MAEC.|
+|Win Service|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
+|Win System|No|No known usage in CTI-stats or MAEC.|
+|Win System Restore|No|No known usage in CTI-stats or MAEC.|
+|Win Task|No|No known usage in CTI-stats or MAEC.|
+|Win Thread|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
+|Win User Account|No|No known usage in CTI-stats or MAEC.|
+|Win Volume|No|No known usage in CTI-stats or MAEC.|
+|Win Waitable Timer|No|No known usage in CTI-stats or MAEC.|
+|X509 Certificate|No|No known usage in CTI-stats or MAEC.|
+
+**Totals**
+
+* Included Objects: 37
+* Possibly Included Objects: 2
+* Not Included Objects: 49
