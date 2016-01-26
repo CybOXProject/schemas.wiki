@@ -33,7 +33,7 @@ The "green-field" approach is based on the principle of carrying over only the e
 |Hostname|**Yes**|Some known usage, as reported in CTI-stats.|
 |HTTP Session|**Yes**|Some known usage, as reported in CTI-stats.|
 |Image File|No|No known usage in CTI-stats or MAEC.|
-|Library|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec)|
+|Library|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
 |Link|**Yes**|Some known usage, as reported in CTI-stats.|
 |Linux Package|No|No known usage in CTI-stats or MAEC.|
 |Memory|**Yes**|Some known usage, as reported in CTI-stats.|
@@ -41,3 +41,9 @@ The "green-field" approach is based on the principle of carrying over only the e
 |Network Connection|**Yes**|Some known usage, as reported in CTI-stats.|
 |Network Flow|No|No known usage in CTI-stats or MAEC|
 |Network Packet|No|No known usage in CTI-stats or MAEC; several [known issues](https://github.com/CybOXProject/schemas/issues?q=network+packet+is%3Aopen)|
+|Network Route Entry|No|No known usage in CTI-stats or MAEC.|
+|Network Route|No|No known usage in CTI-stats or MAEC.|
+|Network Socket|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
+|Network Subnet|No|No known usage in CTI-stats or MAEC.|
+|PDF File|**Yes**|Some known usage, as reported in CTI-stats.|
+|Pipe|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec).|
