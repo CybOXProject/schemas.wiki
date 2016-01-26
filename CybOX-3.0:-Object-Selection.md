@@ -69,3 +69,18 @@ The "green-field" approach is based on the principle of carrying over only the e
 |Win Computer Account|No|No known usage in CTI-stats or MAEC.|
 |Win Critical Section|No|No known usage in CTI-stats or MAEC.|
 |Win Driver|**Yes**|Used in several MAEC utilities, including [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
+|Win Event Log|No|No known usage in CTI-stats or MAEC.|
+|Win Event|No|No known usage in CTI-stats or MAEC.|
+|Win Executable File|No|Some known usage, as reported in CTI-stats.|
+|Win Filemapping|No|No known usage in CTI-stats or MAEC.|
+|Win File|No|No known usage in CTI-stats or MAEC.|
+|Win Handle|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
+|Win Hook|No|No known usage in CTI-stats or MAEC.|
+|Win Kernel Hook|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
+|Win Kernel|No|No known usage in CTI-stats or MAEC.|
+|Win Mailslot|No|No known usage in CTI-stats or MAEC.|
+|Win Hook|No|No known usage in CTI-stats or MAEC.|
+|Win Memory Page Region|No|No known usage in CTI-stats or MAEC.|
+|Win Mutex|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
+|Win Network Route Entry|No|No known usage in CTI-stats or MAEC.|
+|Win Network Share|**Yes**|Used in the [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec) utility.|
