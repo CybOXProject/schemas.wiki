@@ -1,6 +1,22 @@
+## CybOX Object Selection
+
+For the CybOX 3.0 release, there is a need to define the set of Objects that will be part of the minimum viable product (MVP). This is particularly crucial because we need to properly scope the CybOX 3.0 release if we hope to have the release in the mid-summer period; accordingly, determining the set of CybOX Objects that make it into this release is paramount. 
+
+### "Existing Objects" Approach
+
+The "Existing Objects" approach is based on the principle of carrying over ALL existing CybOX Objects, unless they have major issues identified for them AND are not being used by the community. 
+
+#### Object List
+
+Accordingly, this would entail carrying over everything except for the following currently identified Objects:
+
+1. Network Packet
+1. Network Flow
+1. User Session
+
 ### "Green-field" Approach
 
-The "green-field" approach is based on the principle of carrying over only the existing CybOX Objects that are:
+The "green-field" approach is more radical and is based on the principle of carrying over only the existing CybOX Objects that are:
 
 1. Known to be used today
     1. Concrete, verifiable proof based on the two biggest users of CybOX today
@@ -10,8 +26,8 @@ The "green-field" approach is based on the principle of carrying over only the e
 
 #### Object List
 
-|Object|Inclusion (Yes/No/Maybe)|Comments|
-|------|------------------------|--------|
+|Object|Inclusion|Comments|
+|------|---------|--------|
 |Account|**Yes**|No known usage in CTI-stats or MAEC.|
 |Address|**Yes**|Widely used, as reported in CTI-stats.|
 |API|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
