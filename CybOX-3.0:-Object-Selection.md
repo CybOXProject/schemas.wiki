@@ -3,7 +3,7 @@
 The "green-field" approach is based on the principle of carrying over only the existing CybOX Objects that are:
 
 1. Known to be used today
-    1. Based on [CTI-stats](http://cyboxproject.github.io/cti-stats/) and MAEC usage
+    1. Concrete, verifiable proof based on [CTI-stats](http://cyboxproject.github.io/cti-stats/) and MAEC schemas and/or utilities
 1. Free of major issues
 
 #### Object List
@@ -63,3 +63,5 @@ The "green-field" approach is based on the principle of carrying over only the e
 |URI|**Yes**|Widely used, as reported in CTI-stats.|
 |URL History|No|No known usage in CTI-stats or MAEC.|
 |User Account|**Yes**|No known separate usage, but defined as the base class of the Windows User Account Object.|
+|User Session|No|No known usage in CTI-stats or MAEC; has [major issues](https://github.com/CybOXProject/schemas/issues/417).|
+|Volume|No|
