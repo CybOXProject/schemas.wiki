@@ -47,3 +47,10 @@ The "green-field" approach is based on the principle of carrying over only the e
 |Network Subnet|No|No known usage in CTI-stats or MAEC.|
 |PDF File|**Yes**|Some known usage, as reported in CTI-stats.|
 |Pipe|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec).|
+|Port|**Yes**|Widely used, as reported in CTI-stats.|
+|Process|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec)|.
+|Product|No|No known usage in CTI-stats or MAEC.|
+|Semaphore|No|No known usage in CTI-stats or MAEC.|
+|SMS Message|No|No known usage in CTI-stats or MAEC.|
+|Socket Address|**Yes**|No known separate usage, but used as one of the key components of the Network Connection Object.|
+|System|**Yes**|Used in MAEC for defining the [system(s) on which malware analysis was performed](http://maecproject.github.io/data-model/4.1/maecPackage/AnalysisSystemType/), and also used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo).|
