@@ -88,3 +88,5 @@ The "green-field" approach is based on the principle of carrying over only the e
 |Win Network Share|**Yes**|Used in the [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec) utility.|
 |Win Pipe|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
 |Win Prefetch|No|No known usage in CTI-stats or MAEC.|
+|Win Process|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
+|Win Registry Key|**Yes**|Widely used, as reported in CTI-stats.|
