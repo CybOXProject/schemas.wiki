@@ -8,4 +8,5 @@ The "green-field" approach is based on the principle of carrying over only the e
 #### Object List
 
 |Object|Yes|No|Maybe|Comments|
+|------|---|--|-----|--------|
 |Account|---|x|---|No known usage as of CTI-stats|
