@@ -55,7 +55,7 @@ The "green-field" approach is more radical and is based on the principle of carr
 
 * (+) The Object set is much more constrained, making it more likely that we'll be able to refactor and tweak each Object as necessary.
 * (+) There will be less work required to create the JSON schemas, documentation, etc., simply based on the smaller number of Objects that are included.
-* (-) We don't have perfect visibility into the Objects that are being used, so there is a chance that we not include an Object that a community members needs.
+* (-) We don't have perfect visibility into the Objects that are being used, so there is a chance that we not include an Object that a community member needs.
 
 
 #### Object List
