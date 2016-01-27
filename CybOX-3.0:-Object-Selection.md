@@ -1,6 +1,6 @@
-Given that CybOX 3.0 is a major release, we'd like to ensure that the Objects that make it into the release are viable and free of issues (as much as possible). Accordingly, this means that each Object from the CybOX 2.1 release that makes it into 3.0 may require significant refactoring (some of which has already been discussed, such as for the Address and File). 
+Given that CybOX 3.0 is a major release, we'd like to ensure that the Objects that make it into the release are viable and free of issues (as much as possible). This means that each Object from the CybOX 2.1 release that makes it into 3.0 may require significant refactoring (some of which has already been discussed, such as for the Address and File). 
 
-Accordingly, there is a need to define the set of Objects that will be part of the minimum viable product (MVP). This is particularly crucial because we need to properly scope the CybOX 3.0 release if we hope to have the release in the mid-summer period; as such, determining the set of CybOX Objects that make it into this release is paramount. 
+Accordingly, there is a need to define the set of Objects that will be part of the minimum viable product (MVP). This is particularly crucial because we need to properly scope CybOX 3.0 if we hope to have the release in the mid-summer period; as such, determining the set of CybOX Objects that make it into this release is paramount. 
 
 ### Work Product Implications
 
@@ -14,8 +14,8 @@ Besides possible refactoring, each Object that makes it into CybOX 3.0 will requ
 
 Besides this, there are additional implications that are associated with the set of CybOX Objects that are included in the 3.0 release, including:
 
-1. 
-
+1. Notionally, each user that claims to support CybOX 3.0 must also support the entire Object set. Thus, a smaller set of Objects would make it easier to fully implement CybOX 3.0.
+1. Each Object may have its own set of semantics with regards to CybOX-based patterning (e.g., in STIX Indicators), which would need to be defined somewhere. 
 
 
 ### "Existing Objects" Approach
