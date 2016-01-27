@@ -30,6 +30,11 @@ Accordingly, this would entail carrying over everything except for the following
 1. Network Flow
 1. User Session
 
+**Totals**
+
+* Included Objects: 85
+* Not Included Objects: 3
+
 ### "Green-field" Approach
 
 The "green-field" approach is more radical and is based on the principle of carrying over only the existing CybOX Objects that are:
