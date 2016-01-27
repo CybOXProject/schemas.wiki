@@ -20,7 +20,7 @@ Besides this, there are additional implications that are associated with the set
 
 ### "Existing Objects" Approach
 
-The "Existing Objects" approach is based on the principle of carrying over ALL existing CybOX Objects, unless they have major issues identified for them AND are not being used by the community. 
+The "Existing Objects" approach is based on the principle of carrying over ALL existing CybOX Objects, unless they have major issues identified for them AND are not being used by the community (based on [CTI-stats]([STIX, via CTI-stats](http://cyboxproject.github.io/cti-stats/)). 
 
 #### Object List
 
