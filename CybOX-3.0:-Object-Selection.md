@@ -23,9 +23,9 @@ The "Existing Objects" approach is based on the principle of carrying over ALL e
 
 #### Pros/Cons
 
-(+) We don't have perfect visibility into the Objects that are being used, so it is much less likely that we not include an Object that a community members needs.
-(-) Odds are we won't be able to refactor and tweak each Object, based simply on the large number of Objects that are included. Accordingly, there will be some Objects with issues (known or unknown) that make it into the release.
-(-) This approach requires a much more significant amount of work for creating the JSON Schema, writing documentation, etc., based simply on the large number of Objects that are included.
+* (+) We don't have perfect visibility into the Objects that are being used, so it is much less likely that we not include an Object that a community members needs.
+* (-) Odds are we won't be able to refactor and tweak each Object, based simply on the large number of Objects that are included. Accordingly, there will be some Objects with issues (known or unknown) that make it into the release.
+* (-) This approach requires a much more significant amount of work for creating the JSON Schema, writing documentation, etc., based simply on the large number of Objects that are included.
 
 
 #### Object List
@@ -53,9 +53,9 @@ The "green-field" approach is more radical and is based on the principle of carr
 
 #### Pros/Cons
 
-(+) The Object set is much more constrained, making it more likely that we'll be able to refactor and tweak each Object as necessary.
-(+) There will be less work required to create the JSON schemas, documentation, etc., simply based on the smaller number of Objects that are included.
-(-) We don't have perfect visibility into the Objects that are being used, so there is a chance that we not include an Object that a community members needs.
+* (+) The Object set is much more constrained, making it more likely that we'll be able to refactor and tweak each Object as necessary.
+* (+) There will be less work required to create the JSON schemas, documentation, etc., simply based on the smaller number of Objects that are included.
+* (-) We don't have perfect visibility into the Objects that are being used, so there is a chance that we not include an Object that a community members needs.
 
 
 #### Object List
