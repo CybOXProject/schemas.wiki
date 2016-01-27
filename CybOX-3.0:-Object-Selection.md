@@ -51,6 +51,8 @@ The "green-field" approach is more radical and is based on the principle of carr
         1. [MAEC schemas and/or utilities](https://github.com/MAECProject/) 
 1. Free of major issues
 
+Also, it's important to note that if a group identifies an object that they really need and can contribute the time/effort to refactor it, we would be willing to include it as part of this approach.
+
 #### Pros/Cons
 
 * (+) The Object set is much more constrained, making it more likely that we'll be able to refactor and tweak each Object as necessary.
