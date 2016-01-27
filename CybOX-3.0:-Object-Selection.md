@@ -123,7 +123,7 @@ The "green-field" approach is more radical and is based on the principle of carr
 |Win Driver|**Yes**|Used in several MAEC utilities, including [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
 |Win Event Log|No|No known usage in CTI-stats or MAEC.|
 |Win Event|No|No known usage in CTI-stats or MAEC.|
-|Win Executable File|No|Some known usage, as reported in CTI-stats.|
+|Win Executable File|**Yes**|Some known usage, as reported in CTI-stats.|
 |Win Filemapping|No|No known usage in CTI-stats or MAEC.|
 |Win File|No|No known usage in CTI-stats or MAEC.|
 |Win Handle|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
@@ -153,6 +153,6 @@ The "green-field" approach is more radical and is based on the principle of carr
 
 **Totals**
 
-* Included Objects: 37
+* Included Objects: 38
 * Possibly Included Objects: 2
-* Not Included Objects: 49
+* Not Included Objects: 48
