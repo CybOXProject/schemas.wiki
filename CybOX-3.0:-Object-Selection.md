@@ -17,10 +17,16 @@ Besides this, there are additional implications that are associated with the set
 1. Notionally, each user that claims to support CybOX 3.0 must also support the entire Object set. Thus, a smaller set of Objects would make it easier to fully implement CybOX 3.0.
 1. Each Object may have its own set of semantics with regards to CybOX-based patterning (e.g., in STIX Indicators), which would need to be defined somewhere. 
 
-
 ### "Existing Objects" Approach
 
-The "Existing Objects" approach is based on the principle of carrying over ALL existing CybOX Objects, unless they have major issues identified for them AND are not being used by the community (based on [CTI-stats]([STIX, via CTI-stats](http://cyboxproject.github.io/cti-stats/)). 
+The "Existing Objects" approach is based on the principle of carrying over ALL existing CybOX Objects, unless they have major issues identified for them AND are not being used by the community (based on [CTI-stats]([STIX, via CTI-stats](http://cyboxproject.github.io/cti-stats/)).
+
+#### Pros/Cons
+
+(+) We don't have perfect visibility into the Objects that are being used, so it is much less likely that we not include an Object that a community members needs.
+(-) Odds are we won't be able to refactor and tweak each Object, based simply on the large number of Objects that are included. Accordingly, there will be some Objects with issues (known or unknown) that make it into the release.
+(-) This approach requires a much more significant amount of work for creating the JSON Schema, writing documentation, etc., based simply on the large number of Objects that are included.
+
 
 #### Object List
 
@@ -45,11 +51,18 @@ The "green-field" approach is more radical and is based on the principle of carr
         1. [MAEC schemas and/or utilities](https://github.com/MAECProject/) 
 1. Free of major issues
 
+#### Pros/Cons
+
+(+) The Object set is much more constrained, making it more likely that we'll be able to refactor and tweak each Object as necessary.
+(+) There will be less work required to create the JSON schemas, documentation, etc., simply based on the smaller number of Objects that are included.
+(-) We don't have perfect visibility into the Objects that are being used, so there is a chance that we not include an Object that a community members needs.
+
+
 #### Object List
 
 |Object|Inclusion|Comments|
 |------|---------|--------|
-|Account|**Yes**|No known usage in CTI-stats or MAEC.|
+|Account|No|No known usage in CTI-stats or MAEC.|
 |Address|**Yes**|Widely used, as reported in CTI-stats.|
 |API|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
 |Archive File|No|No known usage in CTI-stats or MAEC.|
