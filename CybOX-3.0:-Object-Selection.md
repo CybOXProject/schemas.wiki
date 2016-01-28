@@ -73,8 +73,8 @@ Also, it's important to note that if a group identifies an object that they real
 |AS|No|No known usage in CTI-stats or MAEC.|
 |Code|*Maybe*|Used in MAEC for capturing [code snippets](http://maecproject.github.io/data-model/4.1/maecBundle/AssociatedCodeType/) associated with a malware instance.|
 |Custom|*Maybe*|No known usage, but given the nature of the Object (as a custom set of key/value pairs), it would likely make sense to include.|
-|Device|No|No known usage in CTI-stats or MAEC.|
-|Disk Partition|No|No known usage in CTI-stats or MAEC.|
+|Device|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.|
+|Disk Partition|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.|
 |DNS Cache|No|No known usage in CTI-stats or MAEC.|
 |DNS Query|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
 |DNS Record|**Yes**|No known separate usage, but used as a key component of the DNS Query Object.|
@@ -116,8 +116,8 @@ Also, it's important to note that if a group identifies an object that they real
 |Unix Volume|No|No known usage in CTI-stats or MAEC.|
 |URI|**Yes**|Widely used, as reported in CTI-stats.|
 |URL History|No|No known usage in CTI-stats or MAEC.|
-|User Account|No|No known usage in CTI-stats or MAEC.|
-|User Session|No|No known usage in CTI-stats or MAEC; has [major issues](https://github.com/CybOXProject/schemas/issues/417).|
+|User Account|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.|
+|User Session|*Maybe*|No known usage in CTI-stats or MAEC; has [major issues](https://github.com/CybOXProject/schemas/issues/417). Requested for possible inclusion by COA WG.|
 |Volume|No|No known usage in CTI-stats or MAEC.|
 |WhoIS|**Yes**|Some known usage, as reported in CTI-stats.|
 |Win Computer Account|No|No known usage in CTI-stats or MAEC.|
@@ -156,5 +156,5 @@ Also, it's important to note that if a group identifies an object that they real
 **Totals**
 
 * Included Objects: 38
-* Possibly Included Objects: 2
-* Not Included Objects: 48
+* Possibly Included Objects: 6
+* Not Included Objects: 44
