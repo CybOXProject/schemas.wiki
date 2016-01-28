@@ -141,6 +141,11 @@ The goal of the hybrid approach is to relate CybOX Objects exclusively using Obj
     * Exceptions/corner cases would include places where the semantics of a relationship would be lost or degraded if defined solely through an Object Relationship. For instance, the Windows Task Object may have multiple task "items", each of which may generate an Email Message. It would be difficult to accurately relate multiple such Email Messages to their corresponding task item(s) without vastly complicating the Object Relationship structure.
 * Any new Objects defined in the future will follow this above pattern.
 
+The upside of this approach is two-fold:
+
+* It makes the expression of relationships between Objects much more consistent (one way of doing things)
+* It reduces the dependencies in the CybOX Objects, making them easier to manage and update in the future
+
 Accordingly, this would result in the following set of embedded Objects:
 
 ![Refactored Embedded Objects](http://cyboxproject.github.io/cybox3.0/cybox_object_imports_refactored.png)
@@ -179,11 +184,5 @@ We propose the following notional set of Object relationships to replace those e
 
 #### Potential Downsides
 
-The upside of this approach is two-fold:
-
-* It makes the expression of relationships between Objects much more consistent (one way of doing things)
-* It reduces the dependencies in the CybOX Objects, making them easier to manage and update in the future
-
-However, there are downsides as well:
  * This would place an additional burden on the CybOX content producer to understand how to construct relationships
  * This could substantially increase the size of the Object Relationship Vocabulary, also placing a burden on the content producer to understand which relationships are valid between which objects. However, this second issue is something that can likely be resolved through proper documentation. 
