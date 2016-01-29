@@ -1,6 +1,6 @@
-### Issue Description
-
 **Note**: this proposal was submitted by a community member. Many thanks for their submission!
+
+### Issue Description
 
 Currently, CybOX does not have a coherent model for representing network traffic, and has multiple objects to represent different aspects of network traffic, including Network_Connection, HTTP_Session, DNS_Query, Network_Flow, and Network_Packet. 
 
