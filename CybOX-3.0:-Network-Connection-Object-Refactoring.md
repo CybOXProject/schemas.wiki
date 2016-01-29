@@ -4,10 +4,10 @@ Currently, CybOX does not have a coherent model for representing network traffic
 
 Even with these various objects, CybOX currently cannot represent common network connection use cases. For example, the Network_Connection object does not include UDP (stateless network connections), and is not designed to represent tunneling (one network connection contained within another). Furthermore, elements in the Socket_Address and Network_Flow objects are could be represented more effectively as properties of the Network_Connection object.
 
-### Proposed Solution
+### Proposed Refactoring
 Define a high-level Network Connection object with a set of shared properties for traits common to most network connections, and additional property packages for specific protocols and log types. In addition, elements currently in the Socket_Address, Network_Flow, HTTP_Session, and possibly DNS_Query objects could instead be represented as properties of the Network_Connection object.
 
-#### Shared Network Connection Properties
+#### Basic Network Connection Properties
 Basic, common characteristics of network connections that should be part of the Network_Connection Object are defined in the table below.
 
 |Field|Comments/Examples|
@@ -26,3 +26,8 @@ Basic, common characteristics of network connections that should be part of the 
 |Tx_Packets|n/a|
 |Rx_Packets|n/a|
 |History|Dd|
+
+#### Proposed Model
+
+As with the File Object refactoring, the high-level model for the updated Network Connection is based on having a base set of properties with extension points for additional classes of properties.
+
