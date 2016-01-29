@@ -63,4 +63,4 @@ Given the above proposal, the Network Connection could subsume some of the field
 |Byte_Count|Deprecated; replaced with Tx_Bytes + Rx_Bytes from Network Connection|
 |Packet_Count|Deprecated; replaced with Tx_Packets + Rx_Packets from Network Connection|
 |Src_Autonomous_System|Deprecated; replaced with Source_ASN from Network Connection|
-|Dest_Autonomous_System|Deprecated; replaced with Destination_ASN from Network Connection}
+|Dest_Autonomous_System|Deprecated; replaced with Destination_ASN from Network Connection|
