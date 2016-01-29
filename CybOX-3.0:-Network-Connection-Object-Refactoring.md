@@ -69,3 +69,47 @@ Accordingly:
 
 * The Network Flow object will be used to represent elements that relate to specific network logging tools such as SiLK and IPFIX.
 * To avoid inconsistency and confusion, the application layer information should be represented in one location, preferably as part of the Network Connection object, not in the Network_Flow object. This includes fields such as `SiLKRecordType:Flow_Application`.
+
+#### Examples
+
+##### Example 1 - Netstat Output
+
+A simple use case is representing output of the netstat command.
+
+```json
+{
+"id": " Network-Connection-1", "type": Network_Connection, "basic": {
+             "service": "tcp",
+           },
+"port": { },
+"state":{ }
+"src":"5354",
+"dst":"80"
+"overall_state": "established",
+}, {
+}, {
+"id": "IP_SRC",
+"type": "IP_Address",
+"IPv4": "127.0.0.1"
+"id": "IP_DST",
+"type": "IP_Address",
+"IPv4": "192.168.1.34"
+}
+...
+{
+    "id": "example:relationship-1",
+    "type": "network-ip",
+    "from": "Network-Connection-1",
+    "to": "IP_SRC",
+    "relationship_nature": {
+       "value": "Source"
+    }
+}, {
+"id": "example:relationship-2",
+"type": "network-ip",
+}
+"from": "Network-Connection-1",
+"to": "IP_DST",
+"relationship_nature": {
+   "value": "Destination"
+```
