@@ -44,3 +44,23 @@ Employing the proposed extension model, any network protocol can be added to Cyb
 
 ##### Ramifications for Socket Address Object
 To enable the Network Connection object to fulfill all current and future use cases, it is necessary to eliminate the Socket Address object. Instead, the elements currently represented in the Socket Address object would be extensions of or related to the Network Connection object. Specifically, the source and destination ports would be extended properties, and the source and destination IP addresses would be related objects. Examples of this in JSON are provided later in this document. Currently in CybOX, only the Network Connection and Netflow objects make use of the Socket Address object.
+
+##### Ramifications for Network Flow Object
+Given the above proposal, the Network Connection could subsume some of the fields that currently exist on the Network Flow object, as outlined in the below table. 
+
+|Network Flow Field|Comments|
+|------------------|--------|
+|Start_Time|Deprecated; replaced with Start_Time from Network Connection|
+|End_Time|Deprecated; replaced with End_Time from Network Connection|
+|Flow_Start_Milliseconds|Deprecated; replaced with Start_Time from Network Connection|
+|Flow_End_Milliseconds|Deprecated; replaced with End_Time from Network Connection|
+|Octet_Total_Count|Deprecated; replaced with Tx_Bytes + Rx_Bytes from Network Connection|
+|Packet_Total_Count|Deprecated; replaced with Tx_Packets + Rx_Packets from Network Connection|
+|Reverse_Octet_Total_Count|Deprecated; replaced with Rx_Bytes from Network Connection|
+|Reverse_Packet_Total_Count|Deprecated; replaced with Rx_Packets from Network Connection|
+|Src_Country_Code|Deprecated; replaced with Source_Country_Code from Network Connection|
+|Dest_Country_Code|Deprecated; replaced with Destination_Country_Code from Network Connection|
+|Byte_Count|Deprecated; replaced with Tx_Bytes + Rx_Bytes from Network Connection|
+|Packet_Count|Deprecated; replaced with Tx_Packets + Rx_Packets from Network Connection|
+|Src_Autonomous_System|Deprecated; replaced with Source_ASN from Network Connection|
+|Dest_Autonomous_System|Deprecated; replaced with Destination_ASN from Network Connection}
