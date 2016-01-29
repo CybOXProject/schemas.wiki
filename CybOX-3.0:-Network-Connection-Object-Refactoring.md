@@ -32,3 +32,9 @@ Basic, common characteristics of network connections that should be part of the 
 As with the [File Object refactoring](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Refactoring), the high-level model for the updated Network Connection is based on having a base set of properties with extension points for additional classes of properties.
 
 ![Network Connection Model](http://cyboxproject.github.io/cybox3.0/network_connection_refactoring.png)
+
+##### Network/Transport Properties
+Depending on the protocol used, properties could be included for both source and destination of the network connection. Currently, the object in CybOX for this is Socket_Address, which includes address and port. Instead, the IP addresses and ports of a network connection could be represented directly as properties of the Network_Connection object. Future expansion of CybOX could use extensions to represent Virtual Private Network protocols that use layer 2 (data link), layer 3 (network), and/or layer 4 (transport).
+
+##### Additional Extensions
+Instead of the existing “Layer7_Connections” field within the Network_Connection object, extensions could be used to represent specific application protocols such as HTTP. Such extensions could replace the separate existing HTTP_Session object. Additional extensions could include logging formats such as Netflow, Silk, and IPFIX to incorporate those currently covered in the Network_Flow object.
