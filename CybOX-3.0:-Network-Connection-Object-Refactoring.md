@@ -29,5 +29,6 @@ Basic, common characteristics of network connections that should be part of the 
 
 #### Proposed Model
 
-As with the File Object refactoring, the high-level model for the updated Network Connection is based on having a base set of properties with extension points for additional classes of properties.
+As with the [File Object refactoring](https://github.com/CybOXProject/schemas/wiki/CybOX-3.0:-File-Object-Refactoring), the high-level model for the updated Network Connection is based on having a base set of properties with extension points for additional classes of properties.
 
+![Network Connection Model](http://cyboxproject.github.io/cybox3.0/network_connection_refactoring.png)
