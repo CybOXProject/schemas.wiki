@@ -64,3 +64,8 @@ Given the above proposal, the Network Connection could subsume some of the field
 |Packet_Count|Deprecated; replaced with Tx_Packets + Rx_Packets from Network Connection|
 |Src_Autonomous_System|Deprecated; replaced with Source_ASN from Network Connection|
 |Dest_Autonomous_System|Deprecated; replaced with Destination_ASN from Network Connection|
+
+Accordingly:
+
+* The Network Flow object will be used to represent elements that relate to specific network logging tools such as SiLK and IPFIX.
+* To avoid inconsistency and confusion, the application layer information should be represented in one location, preferably as part of the Network Connection object, not in the Network_Flow object. This includes fields such as `SiLKRecordType:Flow_Application`.
