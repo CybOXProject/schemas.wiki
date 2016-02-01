@@ -108,14 +108,14 @@ A simple use case is representing the output of the netstat command.
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_SRC",
-            "relationship_value": "Source"
+            "relationship_value": "source"
         },
         {
             "id": "example:relationship-2",
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_DST",
-            "relationship_value": "Destination"
+            "relationship_value": "destination"
         }
     ]
 }
@@ -168,14 +168,14 @@ Another common use case is representing a TCP/IP connection.
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_SRC",
-            "relationship_value": "Source"
+            "relationship_value": "source"
         },
         {
             "id": "example:relationship-2",
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_DST",
-            "relationship_value": "Destination"
+            "relationship_value": "destination"
         }
     ]
 }
@@ -224,14 +224,14 @@ Another common use case is representing a UDP connection.
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_SRC",
-            "relationship_value": "Source"
+            "relationship_value": "source"
         },
         {
             "id": "example:relationship-2",
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_DST",
-            "relationship_value": "Destination"
+            "relationship_value": "destination"
         }
     ]
 }
@@ -276,14 +276,14 @@ Another common use case is representing an ICMP (ping) connection.
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_SRC",
-            "relationship_value": "Source"
+            "relationship_value": "source"
         },
         {
             "id": "example:relationship-2",
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_DST",
-            "relationship_value": "Destination"
+            "relationship_value": "destination"
         }
     ]
 }
@@ -351,22 +351,30 @@ The Network Connection object could contain an SSL object, which could in turn c
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_SRC",
-            "relationship_value": "Source"
+            "relationship_value": "source"
         },
         {
             "id": "example:relationship-2",
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_DST",
-            "relationship_value": "Destination"
+            "relationship_value": "destination"
         },
         {
             "id": "example:relationship-3",
             "type": "relationship",
             "from": "Network-Connection-1",
             "to": "x509-certificate-1",
-            "relationship_value": "Uses"
+            "relationship_value": "uses"
         }
     ]
 }
 ```
+
+##### Example 6 - Tunneling Connection
+
+In order to represent tunneling such as PPTP or Teredo network activities in CybOX, there are several encapsulated objects.
+
+![Network Connection Encapsulation](http://cyboxproject.github.io/cybox3.0/network_connection_encapsulation.png)
+
+Each network connection can be represented as an individual object, and any encapsulation can be represented using a “contains” relationship.
