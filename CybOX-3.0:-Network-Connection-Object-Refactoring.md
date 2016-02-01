@@ -82,7 +82,7 @@ A simple use case is representing the output of the netstat command.
 {
     "objects": [
         {
-            "id": "Network-Connection-1",
+            "id": "object--1",
             "type": "NetworkConnection",
             "basic": {"service": "tcp"},
             "port": {
@@ -92,29 +92,29 @@ A simple use case is representing the output of the netstat command.
             "state": {"overall_state": "established"}
         },
         {
-            "id": "IP_SRC",
+            "id": "object--2",
             "type": "IPAddress",
             "IPv4": "127.0.0.1"
         },
         {
-            "id": "IP_DST",
+            "id": "object--3",
             "type": "IPAddress",
             "IPv4": "192.168.1.34"
         }
     ],
     "relationships": [
         {
-            "id": "example:relationship-1",
+            "id": "relationship--1",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "IP_SRC",
+            "from": "object--1",
+            "to": "object--2",
             "relationship_value": "source"
         },
         {
-            "id": "example:relationship-2",
+            "id": "relationship--2",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "IP_DST",
+            "from": "object--1",
+            "to": "object--3",
             "relationship_value": "destination"
         }
     ]
@@ -129,7 +129,7 @@ Another common use case is representing a TCP/IP connection.
 {
     "objects": [
         {
-            "id": "Network-Connection-1",
+            "id": "object--1",
             "type": "NetworkConnection",
             "basic": {
                 "service": "tcp",
@@ -152,29 +152,29 @@ Another common use case is representing a TCP/IP connection.
             }
         },
         {
-            "id": "IP_SRC",
+            "id": "object--2",
             "type": "IPAddress",
             "IPv4": "172.16.12.34"
         },
         {
-            "id": "IP_DST",
+            "id": "object--3",
             "type": "IPAddress",
             "IPv4": "192.168.1.34"
         }
     ],
     "relationships": [
         {
-            "id": "example:relationship-1",
+            "id": "relationship--1",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "IP_SRC",
+            "from": "object--1",
+            "to": "object--2",
             "relationship_value": "source"
         },
         {
-            "id": "example:relationship-2",
+            "id": "relationship--2",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "IP_DST",
+            "from": "object--1",
+            "to": "object--3",
             "relationship_value": "destination"
         }
     ]
@@ -189,7 +189,7 @@ Another common use case is representing a UDP connection.
 {
     "objects": [
         {
-            "id": "Network-Connection-1",
+            "id": "object--1",
             "type": "NetworkConnection",
             "basic": {
                 "service": "udp",
@@ -208,29 +208,29 @@ Another common use case is representing a UDP connection.
             }
         },
         {
-            "id": "IP_SRC",
+            "id": "object--2",
             "type": "IPAddress",
             "IPv4": "172.16.12.34"
         },
         {
-            "id": "IP_DST",
+            "id": "object--3",
             "type": "IPAddress",
             "IPv4": "192.168.1.34"
         }
     ],
     "relationships": [
         {
-            "id": "example:relationship-1",
+            "id": "relationship--1",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "IP_SRC",
+            "from": "object--1",
+            "to": "object--2",
             "relationship_value": "source"
         },
         {
-            "id": "example:relationship-2",
+            "id": "relationship--2",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "IP_DST",
+            "from": "object--1",
+            "to": "object--3",
             "relationship_value": "destination"
         }
     ]
@@ -245,7 +245,7 @@ Another common use case is representing an ICMP (ping) connection.
 {
     "objects": [
         {
-            "id": "Network-Connection-1",
+            "id": "object--1",
             "type": "NetworkConnection",
             "basic": {
                 "service": "icmp",
@@ -260,29 +260,29 @@ Another common use case is representing an ICMP (ping) connection.
             }
         },
         {
-            "id": "IP_SRC",
+            "id": "object--2",
             "type": "IPAddress",
             "IPv4": "172.16.12.34"
         },
         {
-            "id": "IP_DST",
+            "id": "object--3",
             "type": "IPAddress",
             "IPv4": "192.168.1.34"
         }
     ],
     "relationships": [
         {
-            "id": "example:relationship-1",
+            "id": "relationship--1",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "IP_SRC",
+            "from": "object--1",
+            "to": "object--2",
             "relationship_value": "source"
         },
         {
-            "id": "example:relationship-2",
+            "id": "relationship--2",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "IP_DST",
+            "from": "object--1",
+            "to": "object--3",
             "relationship_value": "destination"
         }
     ]
@@ -297,7 +297,7 @@ The Network Connection object could contain an SSL object, which could in turn c
 {
     "objects": [
         {
-            "id": "Network-Connection-1",
+            "id": "object-1",
             "type": "NetworkConnection",
             "basic": {
                 "service": "tcp",
@@ -329,17 +329,17 @@ The Network Connection object could contain an SSL object, which could in turn c
             }]
         },
         {
-            "id": "IP_SRC",
+            "id": "object--2",
             "type": "IPAddress",
             "IPv4": "172.16.12.34"
         },
         {
-            "id": "IP_DST",
+            "id": "object--3",
             "type": "IPAddress",
             "IPv4": "192.168.1.34"
         },
         {
-            "id": "x509-certificate-1",
+            "id": "object--4",
             "type": "x509Certificate",
             "version": 3,
             "serial_number": 1
@@ -347,24 +347,24 @@ The Network Connection object could contain an SSL object, which could in turn c
     ],
     "relationships": [
         {
-            "id": "example:relationship-1",
+            "id": "relationship--1",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "IP_SRC",
+            "from": "object--1",
+            "to": "object--2",
             "relationship_value": "source"
         },
         {
-            "id": "example:relationship-2",
+            "id": "relationship--2",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "IP_DST",
+            "from": "object--1",
+            "to": "object--3",
             "relationship_value": "destination"
         },
         {
-            "id": "example:relationship-3",
+            "id": "relationship--3",
             "type": "relationship",
-            "from": "Network-Connection-1",
-            "to": "x509-certificate-1",
+            "from": "object--1",
+            "to": "object--4",
             "relationship_value": "uses"
         }
     ]
