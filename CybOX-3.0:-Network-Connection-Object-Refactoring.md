@@ -236,3 +236,55 @@ Another common use case is representing a UDP connection.
     ]
 }
 ```
+
+##### Example 4 - ICMP Connection
+
+Another common use case is representing an ICMP (ping) connection.
+
+```json
+{
+    "objects": [
+        {
+            "id": "Network-Connection-1",
+            "type": "NetworkConnection",
+            "basic": {
+                "service": "icmp",
+                "start_time": "Jan 4, 2015 10:00",
+                "end_time": "Jan 4, 2015 10:15",
+                "tx_bytes": 57,
+                "rx_bytes": 567
+            },
+            "packet": {
+                "tx_packets": 1,
+                "rx_packets": 1
+            }
+        },
+        {
+            "id": "IP_SRC",
+            "type": "IPAddress",
+            "IPv4": "172.16.12.34"
+        },
+        {
+            "id": "IP_DST",
+            "type": "IPAddress",
+            "IPv4": "192.168.1.34"
+        }
+    ],
+    "relationships": [
+        {
+            "id": "example:relationship-1",
+            "type": "relationship",
+            "from": "Network-Connection-1",
+            "to": "IP_SRC",
+            "relationship_value": "Source"
+        },
+        {
+            "id": "example:relationship-2",
+            "type": "relationship",
+            "from": "Network-Connection-1",
+            "to": "IP_DST",
+            "relationship_value": "Destination"
+        }
+    ]
+}
+```
