@@ -378,3 +378,102 @@ In order to represent tunneling such as PPTP or Teredo network activities in Cyb
 ![Network Connection Encapsulation](http://cyboxproject.github.io/cybox3.0/network_connection_encapsulation.png)
 
 Each network connection can be represented as an individual object, and any encapsulation can be represented using a “contains” relationship.
+
+```json
+{
+    "objects": [
+        {
+            "id": "object--1",
+            "type": "NetworkConnection",
+            "basic": {
+                "service": "PPTP",
+                "start_time": "Jan 4, 2015 10:00",
+                "end_time": "Jan 4, 2015 10:15",
+                "tx_bytes": 35779,
+                "rx_bytes": 935750
+            },
+            "port": {
+                "src": "2487",
+                "dst": "1723"
+            },
+            "state": {
+                "connection_state": "sf",
+                "overall_state": "established"
+            }
+        },
+        {
+            "id": "object--2",
+            "type": "NetworkConnection",
+            "basic": {
+                "service": "tcp",
+                "start_time": "Jan 4, 2015 10:01",
+                "end_time": "Jan 4, 2015 10:14"
+            },
+            "port": {
+                "src": "24678",
+                "dst": "80"
+            },
+            "state": {
+                "connection_state": "sf",
+                "overall_state": "established"
+            },
+            "packet": {
+                "tx_packets": 14356,
+                "rx_packets": 14356
+            }
+        },
+        {
+            "id": "object--3",
+            "type": "IPAddress",
+            "IPv4": "172.16.12.34"
+        },
+        {
+            "id": "object--4",
+            "type": "IPAddress",
+            "IPv4": "192.168.1.34"
+        },
+        {
+            "id": "object--5",
+            "type": "IPAddress",
+            "IPv4": "192.168.1.54"
+        }
+    ],
+    "relationships": [
+        {
+            "id": "relationship--1",
+            "type": "relationship",
+            "from": "object--1",
+            "to": "object--3",
+            "relationship_value": "source"
+        },
+        {
+            "id": "relationship--2",
+            "type": "relationship",
+            "from": "object--1",
+            "to": "object--4",
+            "relationship_value": "destination"
+        },
+        {
+            "id": "relationship--3",
+            "type": "relationship",
+            "from": "object--2",
+            "to": "object--3",
+            "relationship_value": "source"
+        },
+        {
+            "id": "relationship--4",
+            "type": "relationship",
+            "from": "object--2",
+            "to": "object--5",
+            "relationship_value": "destination"
+        },
+        {
+            "id": "relationship--5",
+            "type": "relationship",
+            "from": "object--1",
+            "to": "object--2",
+            "relationship_value": "contains"
+        }
+    ]
+}
+```
