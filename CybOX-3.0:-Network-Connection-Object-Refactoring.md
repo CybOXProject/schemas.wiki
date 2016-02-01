@@ -52,20 +52,20 @@ Given the above proposal, the Network Connection could subsume some of the field
 
 |Network Flow Field|Comments|
 |------------------|--------|
-|Start_Time|Deprecated; replaced with Start_Time from Network Connection|
-|End_Time|Deprecated; replaced with End_Time from Network Connection|
-|Flow_Start_Milliseconds|Deprecated; replaced with Start_Time from Network Connection|
-|Flow_End_Milliseconds|Deprecated; replaced with End_Time from Network Connection|
-|Octet_Total_Count|Deprecated; replaced with Tx_Bytes + Rx_Bytes from Network Connection|
-|Packet_Total_Count|Deprecated; replaced with Tx_Packets + Rx_Packets from Network Connection|
-|Reverse_Octet_Total_Count|Deprecated; replaced with Rx_Bytes from Network Connection|
-|Reverse_Packet_Total_Count|Deprecated; replaced with Rx_Packets from Network Connection|
-|Src_Country_Code|Deprecated; replaced with Source_Country_Code from Network Connection|
-|Dest_Country_Code|Deprecated; replaced with Destination_Country_Code from Network Connection|
-|Byte_Count|Deprecated; replaced with Tx_Bytes + Rx_Bytes from Network Connection|
-|Packet_Count|Deprecated; replaced with Tx_Packets + Rx_Packets from Network Connection|
-|Src_Autonomous_System|Deprecated; replaced with Source_ASN from Network Connection|
-|Dest_Autonomous_System|Deprecated; replaced with Destination_ASN from Network Connection|
+|`Start_Time`|Deprecated; replaced with Start_Time from Network Connection|
+|`End_Time`|Deprecated; replaced with End_Time from Network Connection|
+|`Flow_Start_Milliseconds`|Deprecated; replaced with Start_Time from Network Connection|
+|`Flow_End_Milliseconds`|Deprecated; replaced with End_Time from Network Connection|
+|`Octet_Total_Count`|Deprecated; replaced with Tx_Bytes + Rx_Bytes from Network Connection|
+|`Packet_Total_Count`|Deprecated; replaced with Tx_Packets + Rx_Packets from Network Connection|
+|`Reverse_Octet_Total_Count`|Deprecated; replaced with Rx_Bytes from Network Connection|
+|`Reverse_Packet_Total_Count`|Deprecated; replaced with Rx_Packets from Network Connection|
+|`Src_Country_Code`|Deprecated; replaced with Source_Country_Code from Network Connection|
+|`Dest_Country_Code`|Deprecated; replaced with Destination_Country_Code from Network Connection|
+|`Byte_Count`|Deprecated; replaced with Tx_Bytes + Rx_Bytes from Network Connection|
+|`Packet_Count`|Deprecated; replaced with Tx_Packets + Rx_Packets from Network Connection|
+|`Src_Autonomous_System`|Deprecated; replaced with Source_ASN from Network Connection|
+|`Dest_Autonomous_System`|Deprecated; replaced with Destination_ASN from Network Connection|
 
 Accordingly:
 
