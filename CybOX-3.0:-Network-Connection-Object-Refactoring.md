@@ -14,20 +14,20 @@ Basic, common characteristics of network connections that should be part of the 
 
 |Field|Comments/Examples|
 |-----|--------|
-|Start_Time|Replaces Creation_Time|
-|End_Time|n/a|
-|Service|TCP4, TCP6, UDP4, Teredo|
-|Connection_State|SF, etc.|
-|Source_ASN|n/a|
-|Destination_ASN|n/a|
-|Source_Country_Code|n/a|
-|Destination_Country_Code|n/a|
-|Overall_State|ESTABLISHED, LISTENING, CLOSED, UNKNOWN, etc.|
-|Tx_Bytes|n/a|
-|Rx_Bytes|n/a|
-|Tx_Packets|n/a|
-|Rx_Packets|n/a|
-|History|Dd|
+|`Start_Time`|Replaces Creation_Time|
+|`End_Time`|n/a|
+|`Service`|TCP4, TCP6, UDP4, Teredo|
+|`Connection_State`|SF, etc.|
+|`Source_ASN`|n/a|
+|`Destination_ASN`|n/a|
+|`Source_Country_Code`|n/a|
+|`Destination_Country_Code`|n/a|
+|`Overall_State`|ESTABLISHED, LISTENING, CLOSED, UNKNOWN, etc.|
+|`Tx_Bytes`|n/a|
+|`Rx_Bytes`|n/a|
+|`Tx_Packets`|n/a|
+|`Rx_Packets`|n/a|
+|`History`|Dd|
 
 #### Proposed Model
 
