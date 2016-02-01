@@ -288,3 +288,85 @@ Another common use case is representing an ICMP (ping) connection.
     ]
 }
 ```
+
+##### Example 5 - SSL Connection
+
+The Network Connection object could contain an SSL object, which could in turn contain any application protocol, e.g., HTTP, FTP, etc.
+
+```json
+{
+    "objects": [
+        {
+            "id": "Network-Connection-1",
+            "type": "NetworkConnection",
+            "basic": {
+                "service": "tcp",
+                "start_time": "Jan 4, 2015 10:00",
+                "end_time": "Jan 4, 2015 10:15",
+                "tx_bytes": 45779,
+                "rx_bytes": 1035750
+            },
+            "port": {
+                "src": "24678",
+                "dst": "8080"
+            },
+            "state": {
+                "connection_state": "sf",
+                "overall_state": "established"
+            },
+            "packet": {
+                "tx_packets": 24356,
+                "rx_packets": 6243
+            },
+            "extensions": [{
+                "type": "HTTPSession",
+                "version": "HTTP/1.1",
+                "domain_name": "www.mitre.org",
+                "http_client_request": "index.html",
+                "http_method": "GET",
+                "status_code": 200,
+                "reason_phrase": "OK"
+            }]
+        },
+        {
+            "id": "IP_SRC",
+            "type": "IPAddress",
+            "IPv4": "172.16.12.34"
+        },
+        {
+            "id": "IP_DST",
+            "type": "IPAddress",
+            "IPv4": "192.168.1.34"
+        },
+        {
+            "id": "x509-certificate-1",
+            "type": "x509Certificate",
+            "version": 3,
+            "serial_number": 1
+        }
+    ],
+    "relationships": [
+        {
+            "id": "example:relationship-1",
+            "type": "relationship",
+            "from": "Network-Connection-1",
+            "to": "IP_SRC",
+            "relationship_value": "Source"
+        },
+        {
+            "id": "example:relationship-2",
+            "type": "relationship",
+            "from": "Network-Connection-1",
+            "to": "IP_DST",
+            "relationship_value": "Destination"
+        },
+        {
+            "id": "example:relationship-3",
+            "type": "relationship",
+            "from": "Network-Connection-1",
+            "to": "x509-certificate-1",
+            "relationship_value": "Uses"
+        }
+    ]
+}
+```
