@@ -76,14 +76,14 @@ Accordingly:
 
 ##### Example 1 - Netstat Output
 
-A simple use case is representing output of the netstat command.
+A simple use case is representing the output of the netstat command.
 
 ```json
 {
     "objects": [
         {
             "id": "Network-Connection-1",
-            "type": "Network_Connection",
+            "type": "NetworkConnection",
             "basic": {"service": "tcp"},
             "port": {
                 "src": "5354",
@@ -93,29 +93,89 @@ A simple use case is representing output of the netstat command.
         },
         {
             "id": "IP_SRC",
-            "type": "IP_Address",
+            "type": "IPAddress",
             "IPv4": "127.0.0.1"
         },
         {
             "id": "IP_DST",
-            "type": "IP_Address",
+            "type": "IPAddress",
             "IPv4": "192.168.1.34"
         }
     ],
     "relationships": [
         {
             "id": "example:relationship-1",
-            "type": "network-ip",
+            "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_SRC",
-            "relationship_nature": {"value": "Source"}
+            "relationship_value": "Source"
         },
         {
             "id": "example:relationship-2",
-            "type": "network-ip",
+            "type": "relationship",
             "from": "Network-Connection-1",
             "to": "IP_DST",
-            "relationship_nature": {"value": "Destination"}
+            "relationship_value": "Destination"
+        }
+    ]
+}
+```
+
+##### Example 2 - TCP/IP Connection
+
+Another common use case is representing a TCP/IP connection.
+
+```json
+{
+    "objects": [
+        {
+            "id": "Network-Connection-1",
+            "type": "NetworkConnection",
+            "basic": {
+                "service": "tcp",
+                "start_time": "Jan 4, 2015 10:00",
+                "end_time": "Jan 4, 2015 10:15",
+                "tx_bytes": 35779,
+                "rx_bytes": 935750
+            },
+            "state": {
+                "connection_state": "sf",
+                "overall_state": "established"
+            },
+            "port": {
+                "src": "24678",
+                "dst": "80"
+            },
+            "packet": {
+                "tx_packets": 14356,
+                "rx_packets": 14326
+            }
+        },
+        {
+            "id": "IP_SRC",
+            "type": "IPAddress",
+            "IPv4": "172.16.12.34"
+        },
+        {
+            "id": "IP_DST",
+            "type": "IPAddress",
+            "IPv4": "192.168.1.34"
+        }
+    ],
+    "relationships": [
+        {
+            "id": "example:relationship-1",
+            "type": "relationship",
+            "from": "Network-Connection-1",
+            "to": "IP_SRC",
+            "relationship_value": "Source"
+        },
+        {
+            "id": "example:relationship-2",
+            "type": "relationship",
+            "from": "Network-Connection-1",
+            "to": "IP_DST",
+            "relationship_value": "Destination"
         }
     ]
 }
