@@ -80,38 +80,43 @@ A simple use case is representing output of the netstat command.
 
 ```json
 {
-"id": " Network-Connection-1", "type": Network_Connection, "basic": {
-             "service": "tcp",
-           },
-"port": { },
-"state":{ }
-"src":"5354",
-"dst":"80"
-"overall_state": "established",
-}, {
-}, {
-"id": "IP_SRC",
-"type": "IP_Address",
-"IPv4": "127.0.0.1"
-"id": "IP_DST",
-"type": "IP_Address",
-"IPv4": "192.168.1.34"
+    "objects": [
+        {
+            "id": "Network-Connection-1",
+            "type": "Network_Connection",
+            "basic": {"service": "tcp"},
+            "port": {
+                "src": "5354",
+                "dst": "80"
+            },
+            "state": {"overall_state": "established"}
+        },
+        {
+            "id": "IP_SRC",
+            "type": "IP_Address",
+            "IPv4": "127.0.0.1"
+        },
+        {
+            "id": "IP_DST",
+            "type": "IP_Address",
+            "IPv4": "192.168.1.34"
+        }
+    ],
+    "relationships": [
+        {
+            "id": "example:relationship-1",
+            "type": "network-ip",
+            "from": "Network-Connection-1",
+            "to": "IP_SRC",
+            "relationship_nature": {"value": "Source"}
+        },
+        {
+            "id": "example:relationship-2",
+            "type": "network-ip",
+            "from": "Network-Connection-1",
+            "to": "IP_DST",
+            "relationship_nature": {"value": "Destination"}
+        }
+    ]
 }
-...
-{
-    "id": "example:relationship-1",
-    "type": "network-ip",
-    "from": "Network-Connection-1",
-    "to": "IP_SRC",
-    "relationship_nature": {
-       "value": "Source"
-    }
-}, {
-"id": "example:relationship-2",
-"type": "network-ip",
-}
-"from": "Network-Connection-1",
-"to": "IP_DST",
-"relationship_nature": {
-   "value": "Destination"
 ```
