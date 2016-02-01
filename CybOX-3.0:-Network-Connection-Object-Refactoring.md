@@ -7,7 +7,7 @@ Currently, CybOX does not have a coherent model for representing network traffic
 Even with these various objects, CybOX currently cannot represent common network connection use cases. For example, the Network_Connection object does not include UDP (stateless network connections), and is not designed to represent tunneling (one network connection contained within another). Furthermore, elements in the Socket_Address and Network_Flow objects are could be represented more effectively as properties of the Network_Connection object.
 
 ### Proposed Refactoring
-Define a high-level Network Connection object with a set of shared properties for traits common to most network connections, and additional property packages for specific protocols and log types. In addition, elements currently in the Socket_Address, Network_Flow, HTTP_Session, and possibly DNS_Query objects could instead be represented as properties of the Network_Connection object.
+Define a high-level Network Connection object with a set of shared properties for traits common to most network connections, and additional property packages for specific protocols and log types. In addition, elements currently in the Socket_Address, Network_Flow, HTTP_Session, and possibly DNS_Query objects could instead be represented as extensions of the Network_Connection object.
 
 #### Basic Network Connection Properties
 Basic, common characteristics of network connections that should be part of the Network_Connection Object are defined in the table below.
@@ -39,7 +39,7 @@ As with the [File Object refactoring](https://github.com/CybOXProject/schemas/wi
 Depending on the protocol used, properties could be included for both source and destination of the network connection. Currently, the object in CybOX for this is Socket_Address, which includes address and port. Instead, the IP addresses and ports of a network connection could be represented directly as properties of the Network_Connection object. Future expansion of CybOX could use extensions to represent Virtual Private Network protocols that use layer 2 (data link), layer 3 (network), and/or layer 4 (transport).
 
 ##### Additional Extensions
-Instead of the existing “Layer7_Connections” field within the Network Connection object, extensions could be used to represent specific application protocols such as HTTP. Such extensions could replace the separate existing HTTP_Session object. Additional extensions could include logging formats such as Netflow, Silk, and IPFIX to incorporate those currently covered in the Network_Flow object.
+Instead of the existing “Layer7_Connections” field within the Network Connection object, extensions could be used to represent specific application protocols such as HTTP. Such extensions could replace the separate existing layer 7 objects, such as HTTP Session. Additional extensions could include logging formats such as Netflow, Silk, and IPFIX to incorporate those currently covered in the Network_Flow object.
 
 ##### Benefits and Implications
 Employing the proposed extension model, any network protocol can be added to CybOX without having to update the Network Connection object to specifically represent additional protocols. Rather than specifying Layer7 Connections within the Network Connection object, CybOX can define encapsulated objects independently and then connect them to a Network Connection via a relationship. Furthermore, it would be possible to represent SSL/TLS independently, without being concerned with the duality of its operation at both layer 5 (session) and layer 6 (presentation). An added advantage of this approach is that application protocols defined in CybOX such as DNS Query can inherit general characteristics from the base Network Connection object such as Start_Time (instead of Date_Ran) and Service (instead of Service_Used).
@@ -50,7 +50,7 @@ To enable the Network Connection object to fulfill all current and future use ca
 ##### Ramifications for Network Flow Object
 Given the above proposal, the Network Connection could subsume some of the fields that currently exist on the Network Flow object, as outlined in the below table. 
 
-|Network Flow Field|Comments|
+|Network Flow Field|Comments/Changes|
 |------------------|--------|
 |`Start_Time`|Deprecated; replaced with Start_Time from Network Connection|
 |`End_Time`|Deprecated; replaced with End_Time from Network Connection|
@@ -70,7 +70,7 @@ Given the above proposal, the Network Connection could subsume some of the field
 Accordingly:
 
 * The Network Flow object will be used to represent elements that relate to specific network logging tools such as SiLK and IPFIX.
-* To avoid inconsistency and confusion, the application layer information should be represented in one location, preferably as part of the Network Connection object, not in the Network_Flow object. This includes fields such as `SiLKRecordType:Flow_Application`.
+* To avoid inconsistency and confusion, the application layer information should be represented in one location, preferably as part of the Network Connection object, not in the Network Flow object. This includes fields such as `SiLKRecordType:Flow_Application`.
 
 #### Examples
 
