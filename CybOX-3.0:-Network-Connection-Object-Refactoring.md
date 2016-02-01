@@ -12,22 +12,22 @@ Define a high-level Network Connection object with a set of shared properties fo
 #### Basic Network Connection Properties
 Basic, common characteristics of network connections that should be part of the Network_Connection Object are defined in the table below.
 
-|Field|Comments/Examples|
-|-----|--------|
-|`Start_Time`|Replaces Creation_Time|
-|`End_Time`|n/a|
-|`Service`|TCP4, TCP6, UDP4, Teredo|
-|`Connection_State`|SF, etc.|
-|`Source_ASN`|n/a|
-|`Destination_ASN`|n/a|
-|`Source_Country_Code`|n/a|
-|`Destination_Country_Code`|n/a|
-|`Overall_State`|ESTABLISHED, LISTENING, CLOSED, UNKNOWN, etc.|
-|`Tx_Bytes`|n/a|
-|`Rx_Bytes`|n/a|
-|`Tx_Packets`|n/a|
-|`Rx_Packets`|n/a|
-|`History`|Dd|
+|Field|Datatype|Multiplicity|Comments/Examples|
+|-----|--------|------------|-----------------|
+|`Start_Time`|string|0..1|Replaces Creation_Time|
+|`End_Time`|string|0..1|n/a|
+|`Service`|string|0..1|TCP4, TCP6, UDP4, Teredo|
+|`Connection_State`|string|0..1|SF, etc.|
+|`Source_ASN`|number|0..1|n/a|
+|`Destination_ASN`|number|0..1|n/a|
+|`Source_Country_Code`|string|0..1|n/a|
+|`Destination_Country_Code`|string|0..1|n/a|
+|`Overall_State`|string|0..1|ESTABLISHED, LISTENING, CLOSED, UNKNOWN, etc.|
+|`Tx_Bytes`|number|0..1|n/a|
+|`Rx_Bytes`|number|0..1|n/a|
+|`Tx_Packets`|number|0..1|n/a|
+|`Rx_Packets`|number|0..1|n/a|
+|`History`|string|0..1|Dd|
 
 #### Proposed Model
 
