@@ -180,3 +180,59 @@ Another common use case is representing a TCP/IP connection.
     ]
 }
 ```
+
+##### Example 3 - UDP Connection
+
+Another common use case is representing a UDP connection.
+
+```json
+{
+    "objects": [
+        {
+            "id": "Network-Connection-1",
+            "type": "NetworkConnection",
+            "basic": {
+                "service": "udp",
+                "start_time": "Jan 4, 2015 10:00",
+                "end_time": "Jan 4, 2015 10:15",
+                "tx_bytes": 357,
+                "rx_bytes": 9357
+            },
+            "port": {
+                "src": "24678",
+                "dst": "53"
+            },
+            "packet": {
+                "tx_packets": 3,
+                "rx_packets": 52
+            }
+        },
+        {
+            "id": "IP_SRC",
+            "type": "IPAddress",
+            "IPv4": "172.16.12.34"
+        },
+        {
+            "id": "IP_DST",
+            "type": "IPAddress",
+            "IPv4": "192.168.1.34"
+        }
+    ],
+    "relationships": [
+        {
+            "id": "example:relationship-1",
+            "type": "relationship",
+            "from": "Network-Connection-1",
+            "to": "IP_SRC",
+            "relationship_value": "Source"
+        },
+        {
+            "id": "example:relationship-2",
+            "type": "relationship",
+            "from": "Network-Connection-1",
+            "to": "IP_DST",
+            "relationship_value": "Destination"
+        }
+    ]
+}
+```
