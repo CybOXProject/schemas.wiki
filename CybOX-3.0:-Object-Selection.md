@@ -63,7 +63,7 @@ Also, it's important to note that if a group identifies an object that they real
 #### Object List
 
 |Object|Inclusion|Comments|UML Classes/Enums|
-|------|---------|--------|-----------------|
+|------|---------|--------|-------|
 |Account|No|No known usage in CTI-stats or MAEC.| 3/2 |
 |Address|**Yes**|Widely used, as reported in CTI-stats.| 1/1 |
 |API|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 1/0 |
