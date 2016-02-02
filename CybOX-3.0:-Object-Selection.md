@@ -151,7 +151,7 @@ Also, it's important to note that if a group identifies an object that they real
 |Win User Account|No|No known usage in CTI-stats or MAEC.|
 |Win Volume|No|No known usage in CTI-stats or MAEC.|
 |Win Waitable Timer|No|No known usage in CTI-stats or MAEC.|
-|X509 Certificate|No|No known usage in CTI-stats or MAEC.|
+|X509 Certificate|*Maybe*|No known usage in CTI-stats or MAEC; however, it is supported in the [X509 to CybOX](https://github.com/CybOXProject/x509-to-cybox) utility,|
 
 **Totals**
 
