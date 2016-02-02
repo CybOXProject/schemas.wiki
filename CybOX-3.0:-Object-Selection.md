@@ -62,96 +62,95 @@ Also, it's important to note that if a group identifies an object that they real
 
 #### Object List
 
-|Object|Inclusion|Comments|
-|------|---------|--------|
-|Account|No|No known usage in CTI-stats or MAEC.|
-|Address|**Yes**|Widely used, as reported in CTI-stats.|
-|API|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
-|Archive File|No|No known usage in CTI-stats or MAEC.|
-|ARPCache|No|No known usage in CTI-stats or MAEC.|
-|Artifact|**Yes**|Some known usage, as reported in CTI-stats.|
-|AS|No|No known usage in CTI-stats or MAEC.|
-|Code|*Maybe*|Used in MAEC for capturing [code snippets](http://maecproject.github.io/data-model/4.1/maecBundle/AssociatedCodeType/) associated with a malware instance.|
-|Custom|*Maybe*|No known usage, but given the nature of the Object (as a custom set of key/value pairs), it would likely make sense to include.|
-|Device|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.|
-|Disk Partition|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.|
-|DNS Cache|No|No known usage in CTI-stats or MAEC.|
-|DNS Query|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
-|DNS Record|**Yes**|No known separate usage, but used as a key component of the DNS Query Object.|
-|Domain Name|**Yes**|Widely used, as reported in CTI-stats.|
-|Email Message|**Yes**|Widely used, as reported in CTI-stats.|
-|File|**Yes**|Widely used, as reported in CTI-stats.|
-|GUI Dialog Box|No|No known usage in CTI-stats or MAEC.|
-|GUI Window|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
-|GUI|**Yes**|No known separate usage, but defined as the parent class of the GUI Window (and Dialog Box) Objects.|
-|Hostname|**Yes**|Some known usage, as reported in CTI-stats.|
-|HTTP Session|**Yes**|Some known usage, as reported in CTI-stats.|
-|Image File|No|No known usage in CTI-stats or MAEC.|
-|Library|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
-|Link|**Yes**|Some known usage, as reported in CTI-stats.|
-|Linux Package|No|No known usage in CTI-stats or MAEC.|
-|Memory|**Yes**|Some known usage, as reported in CTI-stats.|
-|Mutex|**Yes**|Widely used, as reported in CTI-stats.|
-|Network Connection|**Yes**|Some known usage, as reported in CTI-stats.|
-|Network Flow|No|No known usage in CTI-stats or MAEC|
-|Network Packet|No|No known usage in CTI-stats or MAEC; several [known issues](https://github.com/CybOXProject/schemas/issues?q=network+packet+is%3Aopen)|
-|Network Route Entry|No|No known usage in CTI-stats or MAEC.|
-|Network Route|No|No known usage in CTI-stats or MAEC.|
-|Network Socket|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
-|Network Subnet|No|No known usage in CTI-stats or MAEC.|
-|PDF File|**Yes**|Some known usage, as reported in CTI-stats.|
-|Pipe|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec).|
-|Port|**Yes**|Widely used, as reported in CTI-stats.|
-|Process|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec)|.
-|Product|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.|
-|Semaphore|No|No known usage in CTI-stats or MAEC.|
-|SMS Message|No|No known usage in CTI-stats or MAEC.|
-|Socket Address|**Yes**|No known separate usage, but used as one of the key components of the Network Connection Object.|
-|System|**Yes**|Used in MAEC for defining the [system(s) on which malware analysis was performed](http://maecproject.github.io/data-model/4.1/maecPackage/AnalysisSystemType/), and also used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo).|
-|Unix File|No|No known usage in CTI-stats or MAEC.|
-|Unix Network Route|No|No known usage in CTI-stats or MAEC.|
-|Unix Pipe|No|No known usage in CTI-stats or MAEC.|
-|Unix Process|No|No known usage in CTI-stats or MAEC.|
-|Unix User Account|No|No known usage in CTI-stats or MAEC.|
-|Unix Volume|No|No known usage in CTI-stats or MAEC.|
-|URI|**Yes**|Widely used, as reported in CTI-stats.|
-|URL History|No|No known usage in CTI-stats or MAEC.|
-|User Account|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.|
-|User Session|*Maybe*|No known usage in CTI-stats or MAEC; has [major issues](https://github.com/CybOXProject/schemas/issues/417). Requested for possible inclusion by COA WG.|
-|Volume|No|No known usage in CTI-stats or MAEC.|
-|WhoIS|**Yes**|Some known usage, as reported in CTI-stats.|
-|Win Computer Account|No|No known usage in CTI-stats or MAEC.|
-|Win Critical Section|No|No known usage in CTI-stats or MAEC.|
-|Win Driver|**Yes**|Used in several MAEC utilities, including [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
-|Win Event Log|No|No known usage in CTI-stats or MAEC.|
-|Win Event|No|No known usage in CTI-stats or MAEC.|
-|Win Executable File|**Yes**|Some known usage, as reported in CTI-stats.|
-|Win Filemapping|No|No known usage in CTI-stats or MAEC.|
-|Win File|No|No known usage in CTI-stats or MAEC.|
-|Win Handle|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
-|Win Hook|No|No known usage in CTI-stats or MAEC.|
-|Win Kernel Hook|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
-|Win Kernel|No|No known usage in CTI-stats or MAEC.|
-|Win Mailslot|No|No known usage in CTI-stats or MAEC.|
-|Win Hook|No|No known usage in CTI-stats or MAEC.|
-|Win Memory Page Region|No|No known usage in CTI-stats or MAEC.|
-|Win Mutex|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
-|Win Network Route Entry|No|No known usage in CTI-stats or MAEC.|
-|Win Network Share|**Yes**|Used in the [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec) utility.|
-|Win Pipe|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
-|Win Prefetch|No|No known usage in CTI-stats or MAEC.|
-|Win Process|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
-|Win Registry Key|**Yes**|Widely used, as reported in CTI-stats.|
-|Win Semaphore|No|No known usage in CTI-stats or MAEC.|
-|Win Service|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).|
-|Win System|No|No known usage in CTI-stats or MAEC.|
-|Win System Restore|No|No known usage in CTI-stats or MAEC.|
-|Win Task|No|No known usage in CTI-stats or MAEC.|
-|Win Thread|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.|
-|Win User Account|No|No known usage in CTI-stats or MAEC.|
-|Win Volume|No|No known usage in CTI-stats or MAEC.|
-|Win Waitable Timer|No|No known usage in CTI-stats or MAEC.|
-|X509 Certificate|*Maybe*|No known usage in CTI-stats or MAEC; however, it is supported in the [X509 to CybOX](https://github.com/CybOXProject/x509-to-cybox) utility,|
+|Object|Inclusion|Comments|UML Classes/Enums|
+|------|---------|--------|-----------------|
+|Account|No|No known usage in CTI-stats or MAEC.| 3/2 |
+|Address|**Yes**|Widely used, as reported in CTI-stats.| 1/1 |
+|API|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 1/0 |
+|Archive File|No|No known usage in CTI-stats or MAEC.| 2/1 |
+|ARPCache|No|No known usage in CTI-stats or MAEC.| 3/1 |
+|Artifact|**Yes**|Some known usage, as reported in CTI-stats.| 6/1 |
+|AS|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|Code|*Maybe*|Used in MAEC for capturing [code snippets](http://maecproject.github.io/data-model/4.1/maecBundle/AssociatedCodeType/) associated with a malware instance.| 7/4 |
+|Custom|*Maybe*|No known usage, but given the nature of the Object (as a custom set of key/value pairs), it would likely make sense to include.| 1/0 |
+|Device|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.| 1/0 |
+|Disk Partition|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.| 2/1 |
+|DNS Cache|No|No known usage in CTI-stats or MAEC.| 2/0 |
+|DNS Query|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 4/1 |
+|DNS Record|**Yes**|No known separate usage, but used as a key component of the DNS Query Object.| 1/0 |
+|Domain Name|**Yes**|Widely used, as reported in CTI-stats.| 1/1 |
+|Email Message|**Yes**|Widely used, as reported in CTI-stats.| 9/0 |
+|File|**Yes**|Widely used, as reported in CTI-stats.| 11/2 |
+|GUI Dialog Box|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|GUI Window|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 1/0 |
+|GUI|**Yes**|No known separate usage, but defined as the parent class of the GUI Window (and Dialog Box) Objects.| 1/0 |
+|Hostname|**Yes**|Some known usage, as reported in CTI-stats.| 1/0 |
+|HTTP Session|**Yes**|Some known usage, as reported in CTI-stats.| 13/1 |
+|Image File|No|No known usage in CTI-stats or MAEC.| 2/1 |
+|Library|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).| 2/1 |
+|Link|**Yes**|Some known usage, as reported in CTI-stats.| 1/0 |
+|Linux Package|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|Memory|**Yes**|Some known usage, as reported in CTI-stats.| 2/1 |
+|Mutex|**Yes**|Widely used, as reported in CTI-stats.| 1/0 |
+|Network Connection|**Yes**|Some known usage, as reported in CTI-stats.| 4/3 |
+|Network Flow|No|No known usage in CTI-stats or MAEC| 48/7 |
+|Network Packet|No|No known usage in CTI-stats or MAEC; several [known issues](https://github.com/CybOXProject/schemas/issues?q=network+packet+is%3Aopen)| 92/14 |
+|Network Route Entry|No|No known usage in CTI-stats or MAEC.| 3/1 |
+|Network Route|No|No known usage in CTI-stats or MAEC.| 2/0 |
+|Network Socket|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 6/4 |
+|Network Subnet|No|No known usage in CTI-stats or MAEC.| 2/0 |
+|PDF File|**Yes**|Some known usage, as reported in CTI-stats.| 20/2 |
+|Pipe|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec).| 1/0 |
+|Port|**Yes**|Widely used, as reported in CTI-stats.| 1/0 |
+|Process|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec)| 7/0 |
+|Product|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.| 1/0 |
+|Semaphore|No|No known usage in CTI-stats or MAEC.| 1/0 | 
+|SMS Message|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|Socket Address|**Yes**|No known separate usage, but used as one of the key components of the Network Connection Object.| 1/0 |
+|System|**Yes**|Used in MAEC for defining the [system(s) on which malware analysis was performed](http://maecproject.github.io/data-model/4.1/maecPackage/AnalysisSystemType/), and also used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo).| 11/2 |
+|Unix File|No|No known usage in CTI-stats or MAEC.| 3/1 |
+|Unix Network Route|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|Unix Pipe|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|Unix Process|No|No known usage in CTI-stats or MAEC.| 4/1 |
+|Unix User Account|No|No known usage in CTI-stats or MAEC.| 3/0 |
+|Unix Volume|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|URI|**Yes**|Widely used, as reported in CTI-stats.| 1/1 |
+|URL History|No|No known usage in CTI-stats or MAEC.| 2/0 |
+|User Account|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.| 5/0 |
+|User Session|*Maybe*|No known usage in CTI-stats or MAEC; has [major issues](https://github.com/CybOXProject/schemas/issues/417). Requested for possible inclusion by COA WG.| 1/0 |
+|Volume|No|No known usage in CTI-stats or MAEC.| 4/1 |
+|WhoIS|**Yes**|Some known usage, as reported in CTI-stats.| 9/3 |
+|Win Computer Account|No|No known usage in CTI-stats or MAEC.| 5/0 |
+|Win Critical Section|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|Win Driver|**Yes**|Used in several MAEC utilities, including [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).| 3/0 |
+|Win Event Log|No|No known usage in CTI-stats or MAEC.| 2/0 |
+|Win Event|No|No known usage in CTI-stats or MAEC.| 2/1 |
+|Win Executable File|**Yes**|Some known usage, as reported in CTI-stats.| 28/3 |
+|Win Filemapping|No|No known usage in CTI-stats or MAEC.| 3/2 |
+|Win File|No|No known usage in CTI-stats or MAEC.| 5/1 |
+|Win Handle|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 3/1 |
+|Win Hook|No|No known usage in CTI-stats or MAEC.| 2/1 |
+|Win Kernel Hook|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).| 2/1 |
+|Win Kernel|No|No known usage in CTI-stats or MAEC.| 5/0 |
+|Win Mailslot|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|Win Memory Page Region|No|No known usage in CTI-stats or MAEC.| 4/2 |
+|Win Mutex|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).| 1/0 |
+|Win Network Route Entry|No|No known usage in CTI-stats or MAEC.| 3/2 |
+|Win Network Share|**Yes**|Used in the [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec) utility.| 3/1 |
+|Win Pipe|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 1/0 |
+|Win Prefetch|No|No known usage in CTI-stats or MAEC.| 4/0 |
+|Win Process|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).| 3/0 |
+|Win Registry Key|**Yes**|Widely used, as reported in CTI-stats.| 6/2 |
+|Win Semaphore|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|Win Service|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).| 5/3 |
+|Win System|No|No known usage in CTI-stats or MAEC.| 3/0 |
+|Win System Restore|No|No known usage in CTI-stats or MAEC.| 3/1 |
+|Win Task|No|No known usage in CTI-stats or MAEC.| 14/6 |
+|Win Thread|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 2/1 |
+|Win User Account|No|No known usage in CTI-stats or MAEC.| 3/0 |
+|Win Volume|No|No known usage in CTI-stats or MAEC.| 4/2 |
+|Win Waitable Timer|No|No known usage in CTI-stats or MAEC.| 2/1 |
+|X509 Certificate|*Maybe*|No known usage in CTI-stats or MAEC; however, it is supported in the [X509 to CybOX](https://github.com/CybOXProject/x509-to-cybox) utility| 8/0 |
 
 **Totals**
 
