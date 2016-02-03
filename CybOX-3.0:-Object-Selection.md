@@ -63,14 +63,14 @@ Also, it's important to note that if a group identifies an object that they real
 #### Object List
 
 |Object|Inclusion|Comments|UML Classes/Enums|
-|------|---------|--------|-------|
+|------|---------|--------|-----------------|
 |Account|No|No known usage in CTI-stats or MAEC.| 3/2 |
 |Address|**Yes**|Widely used, as reported in CTI-stats.| 1/1 |
 |API|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 1/0 |
 |Archive File|No|No known usage in CTI-stats or MAEC.| 2/1 |
 |ARPCache|No|No known usage in CTI-stats or MAEC.| 3/1 |
 |Artifact|**Yes**|Some known usage, as reported in CTI-stats.| 6/1 |
-|AS|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|AS|*Maybe*|No known usage in CTI-stats or MAEC; however, it may be necessary for the refactored Network Connection Object (Source_ASN/Destination_ASN).| 1/0 |
 |Code|*Maybe*|Used in MAEC for capturing [code snippets](http://maecproject.github.io/data-model/4.1/maecBundle/AssociatedCodeType/) associated with a malware instance.| 7/4 |
 |Custom|*Maybe*|No known usage, but given the nature of the Object (as a custom set of key/value pairs), it would likely make sense to include.| 1/0 |
 |Device|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.| 1/0 |
