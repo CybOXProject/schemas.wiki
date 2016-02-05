@@ -105,7 +105,7 @@ Also, it's important to note that if a group identifies an object that they real
 |Process|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec)| 7/0 |
 |Product|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.| 1/0 |
 |Semaphore|No|No known usage in CTI-stats or MAEC.| 1/0 | 
-|SMS Message|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|SMS Message|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by community members.| 1/0|
 |Socket Address|**Yes**|No known separate usage, but used as one of the key components of the Network Connection Object.| 1/0 |
 |System|**Yes**|Used in MAEC for defining the [system(s) on which malware analysis was performed](http://maecproject.github.io/data-model/4.1/maecPackage/AnalysisSystemType/), and also used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo).| 11/2 |
 |Unix File|No|No known usage in CTI-stats or MAEC.| 3/1 |
@@ -155,5 +155,5 @@ Also, it's important to note that if a group identifies an object that they real
 **Totals**
 
 * Included Objects: 38
-* Possibly Included Objects: 7
-* Not Included Objects: 43
+* Possibly Included Objects: 8
+* Not Included Objects: 42
