@@ -301,7 +301,7 @@ The Network Connection object could contain an SSL object, which could in turn c
             "start_time": "Jan 4, 2015 10:00",
             "end_time": "Jan 4, 2015 10:15",
             "initiator_bytes": 45779,
-            "responder_bytes": 1035750
+            "responder_bytes": 1035750,
             "extended-properties": {
                 "port": {
                     "src": "24678",
