@@ -301,7 +301,7 @@ One of the key advantages of this new structure is that it provides a great deal
                            {"mime-type":"vnd.microsoft.portable-executable"},
                           "EXT3FileExtension":
                            {"inode":"34483923"},
-                          "PEBinaryFileExtension",
+                          "PEBinaryFileExtension":
                            {"exports":[{"name":"foo_app"}]}}
 }
 
