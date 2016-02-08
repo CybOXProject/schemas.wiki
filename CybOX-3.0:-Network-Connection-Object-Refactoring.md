@@ -193,7 +193,7 @@ Another common use case is representing a UDP connection.
             "start_time": "Jan 4, 2015 10:00",
             "end_time": "Jan 4, 2015 10:15",
             "initiator_bytes": 357,
-            "responder_bytes": 9357
+            "responder_bytes": 9357,
             "extended-properties": {
                 "port": {
                     "src": "24678",
@@ -245,16 +245,16 @@ Another common use case is representing an ICMP (ping) connection.
         {
             "id": "object--1",
             "type": "NetworkConnection",
-            "basic": {
-                "service": "icmp",
-                "start_time": "Jan 4, 2015 10:00",
-                "end_time": "Jan 4, 2015 10:15",
-                "tx_bytes": 57,
-                "rx_bytes": 567
-            },
-            "packet": {
-                "tx_packets": 1,
-                "rx_packets": 1
+            "service": "icmp",
+            "start_time": "Jan 4, 2015 10:00",
+            "end_time": "Jan 4, 2015 10:15",
+            "initiator_bytes": 57,
+            "responder_bytes": 567,
+            "extended-properties": {
+                "packet": {
+                    "tx_packets": 1,
+                    "rx_packets": 1
+                }
             }
         },
         {
