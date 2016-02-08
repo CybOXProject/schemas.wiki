@@ -382,41 +382,41 @@ Each network connection can be represented as an individual object, and any enca
         {
             "id": "object--1",
             "type": "NetworkConnection",
-            "basic": {
-                "service": "PPTP",
-                "start_time": "Jan 4, 2015 10:00",
-                "end_time": "Jan 4, 2015 10:15",
-                "tx_bytes": 35779,
-                "rx_bytes": 935750
-            },
-            "port": {
-                "src": "2487",
-                "dst": "1723"
-            },
-            "state": {
-                "connection_state": "sf",
-                "overall_state": "established"
+            "service": "PPTP",
+            "start_time": "Jan 4, 2015 10:00",
+            "end_time": "Jan 4, 2015 10:15",
+            "initiator_bytes": 35779,
+            "responder_bytes": 935750,
+            "extended-properties": {
+                "port": {
+                    "src": "2487",
+                    "dst": "1723"
+                },
+                "state": {
+                    "connection_state": "sf",
+                    "overall_state": "established"
+                }
             }
         },
         {
             "id": "object--2",
             "type": "NetworkConnection",
-            "basic": {
-                "service": "tcp",
-                "start_time": "Jan 4, 2015 10:01",
-                "end_time": "Jan 4, 2015 10:14"
-            },
-            "port": {
-                "src": "24678",
-                "dst": "80"
-            },
-            "state": {
-                "connection_state": "sf",
-                "overall_state": "established"
-            },
-            "packet": {
-                "tx_packets": 14356,
-                "rx_packets": 14356
+            "service": "tcp",
+            "start_time": "Jan 4, 2015 10:01",
+            "end_time": "Jan 4, 2015 10:14",
+            "extended-properties": {
+                "port": {
+                   "src": "24678",
+                   "dst": "80"
+                },
+                "state": {
+                   "connection_state": "sf",
+                   "overall_state": "established"
+               },
+               "packet": {
+                   "tx_packets": 14356,
+                   "rx_packets": 14356
+               }
             }
         },
         {
