@@ -33,7 +33,7 @@ As with the [File Object refactoring](https://github.com/CybOXProject/schemas/wi
 
 ![Network Connection Model](http://cyboxproject.github.io/cybox3.0/network_connection_refactoring.png)
 
-##### Network/Transport Properties
+##### Network/Transport Extensions
 Depending on the protocol used, properties could be included for both source and destination of the network connection. Currently, the object in CybOX for this is Socket_Address, which includes address and port. Instead, the IP addresses and ports of a network connection could be represented directly as properties of the Network_Connection object. Future expansion of CybOX could use extensions to represent Virtual Private Network protocols that use layer 2 (data link), layer 3 (network), and/or layer 4 (transport).
 
 ##### Additional Extensions
@@ -82,12 +82,13 @@ A simple use case is representing the output of the netstat command.
         {
             "id": "object--1",
             "type": "NetworkConnection",
-            "basic": {"service": "tcp"},
-            "port": {
-                "src": "5354",
-                "dst": "80"
+            "service": "tcp",
+            "extended-properties": {
+                "port": {"src": "5354",
+                         "dst": "80"}
+                "state": {"overall_state": "established"}
             },
-            "state": {"overall_state": "established"}
+
         },
         {
             "id": "object--2",
