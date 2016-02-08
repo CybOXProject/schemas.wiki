@@ -85,7 +85,7 @@ A simple use case is representing the output of the netstat command.
             "service": "tcp",
             "extended-properties": {
                 "port": {"src": "5354",
-                         "dst": "80"}
+                         "dst": "80"},
                 "state": {"overall_state": "established"}
             }
         },
@@ -147,6 +147,7 @@ Another common use case is representing a TCP/IP connection.
                     "tx_packets": 14356,
                     "rx_packets": 14326
                 }
+            }
         },
         {
             "id": "object--2",
