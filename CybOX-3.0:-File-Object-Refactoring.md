@@ -196,11 +196,10 @@ The list of default extensions below is still TBD - the following are intended p
 
 ##### FileMetadataExtension
 
-A default extension point for capturing general classes of file metadata. A sub-class of the `ExtendedFileProperties` class.
+A default extension point for capturing general classes of file metadata. A sub-class of the `ExtendedFileProperties` class. MUST be specified using a key named "FileMetadataExtension".
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'FileMetadataExtension'|
 |mime-type|string|0-1|The MIME type name specified for the file, e.g., "msword". This value MUST be one of the values found in the IANA media type registry (http://www.iana.org/assignments/media-types/media-types.xhtml).|
 |magic-number|string|0-1|The hexadecimal constant ("magic number") associated with a specific file format that corresponds to the file, if applicable.|
 |has-mismatch|boolean|0-1|Indicates that there is a mismatch between one or more stated and reported properties of the file. For example, a mismatch between the MIME type of the file its file extension.|
@@ -216,20 +215,18 @@ A default extension point for capturing general classes of file metadata. A sub-
 
 ##### EXT3FileExtension
 
-A default extension point for capturing properties specific to the storage of the file on the EXT3 file system. A sub-class of the `ExtendedFileProperties` class.
+A default extension point for capturing properties specific to the storage of the file on the EXT3 file system. A sub-class of the `ExtendedFileProperties` class. MUST be specified using a key named "EXT3FileExtension".
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'EXT3FileExtension'|
 |inode|string|0-1|The index node (inode) value assigned to the file (usually an integer).|
 
 ##### NTFSFileExtension
 
-A default extension point for capturing properties specific to the storage of the file on the NTFS file system. A sub-class of the `ExtendedFileProperties` class.
+A default extension point for capturing properties specific to the storage of the file on the NTFS file system. A sub-class of the `ExtendedFileProperties` class. MUST be specified using a key named "NTFSFileExtension".
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
-|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'NTFSFileExtension'|
 |sid|string|0-1|The security ID (SID) value assigned to the file.|
 |alternate_data_stream|AlternateDataStream|0-N|An NTFS alternate data stream that exists for the file.|
 
@@ -239,35 +236,19 @@ Specifies the properties associated with NTFS alternate data streams. Contains t
 
 ##### ImageFileExtension
 
-A default extension point for capturing image file specific metadata that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [ImageFileObject](http://stixproject.github.io/data-model/1.2/ImageFileObj/ImageFileObjectType/).
-
-|Field|Type|Multiplicity|Description|
-|-----|----|------------|-----------|
-|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'ImageFileExtension'|
+A default extension point for capturing image file specific metadata that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [ImageFileObject](http://stixproject.github.io/data-model/1.2/ImageFileObj/ImageFileObjectType/). MUST be specified using a key named "ImageFileExtension".
 
 ##### PDFFileExtension
 
-A default extension point for capturing PDF file specific metadata that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [PDFFileObject](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFFileObjectType/).
-
-|Field|Type|Multiplicity|Description|
-|-----|----|------------|-----------|
-|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'PDFFileExtension'|
+A default extension point for capturing PDF file specific metadata that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [PDFFileObject](http://stixproject.github.io/data-model/1.2/PDFFileObj/PDFFileObjectType/). MUST be specified using a key named "PDFFileExtension".
 
 ##### ArchiveFileExtension
 
-A default extension point for capturing archive file specific metadata that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [ArchiveFileObject](http://stixproject.github.io/data-model/1.2/ArchiveFileObj/ArchiveFileObjectType/).
-
-|Field|Type|Multiplicity|Description|
-|-----|----|------------|-----------|
-|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'ArchiveFileExtension'|
+A default extension point for capturing archive file specific metadata that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [ArchiveFileObject](http://stixproject.github.io/data-model/1.2/ArchiveFileObj/ArchiveFileObjectType/). MUST be specified using a key named "ArchiveFileExtension".
 
 ##### PEBinaryFileExtension
 
-A default extension point for capturing PE-binary specific properties that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [WindowsExecutableFileObject](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/WindowsExecutableFileObjectType/).
-
-|Field|Type|Multiplicity|Description|
-|-----|----|------------|-----------|
-|type|string|1|Specifies the type of this set of extended properties; required and MUST be set to 'PEBinaryFileExtension'|
+A default extension point for capturing PE-binary specific properties that may be associated with the file. An extension of the `ExtendedFileProperties` class, which otherwise contains the same properties as the existing [WindowsExecutableFileObject](http://stixproject.github.io/data-model/1.2/WinExecutableFileObj/WindowsExecutableFileObjectType/). MUST be specified using a key named "PEBinaryFileExtension".
 
 #### Examples
 
@@ -316,12 +297,12 @@ One of the key advantages of this new structure is that it provides a great deal
                             "file-name": "foo.exe",
                             "file-path": {"delimiter":"/", 
                                           "components":["usr","tmp"]}},
-  "extended-properties": [{"type":"FileMetadataExtension",
-                           "mime-type":"vnd.microsoft.portable-executable"},
-                          {"type":"EXT3FileExtension",
-                           "inode":"34483923"},
-                          {"type":"PEBinaryFileExtension",
-                           "exports":[{"name":"foo_app"}]}]
+  "extended-properties": {"FileMetadataExtension":
+                           {"mime-type":"vnd.microsoft.portable-executable"},
+                          "EXT3FileExtension":
+                           {"inode":"34483923"},
+                          "PEBinaryFileExtension",
+                           {"exports":[{"name":"foo_app"}]}}
 }
 
 ```
