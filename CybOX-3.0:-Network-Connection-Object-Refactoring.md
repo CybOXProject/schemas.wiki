@@ -21,8 +21,8 @@ Basic, common characteristics of network connections that should be part of the 
 |`Source_ASN`|number|0..1|n/a|
 |`Destination_ASN`|number|0..1|n/a|
 |`Overall_State`|string|0..1|ESTABLISHED, LISTENING, CLOSED, UNKNOWN, etc.|
-|`Tx_Bytes`|number|0..1|n/a|
-|`Rx_Bytes`|number|0..1|n/a|
+|`Initiator_Bytes`|number|0..1|n/a|
+|`Responder_Bytes`|number|0..1|n/a|
 |`Tx_Packets`|number|0..1|n/a|
 |`Rx_Packets`|number|0..1|n/a|
 |`History`|string|0..1|Dd|
@@ -130,25 +130,25 @@ Another common use case is representing a TCP/IP connection.
         {
             "id": "object--1",
             "type": "NetworkConnection",
-            "basic": {
-                "service": "tcp",
-                "start_time": "Jan 4, 2015 10:00",
-                "end_time": "Jan 4, 2015 10:15",
-                "tx_bytes": 35779,
-                "rx_bytes": 935750
+             "service": "tcp",
+             "start_time": "Jan 4, 2015 10:00",
+             "end_time": "Jan 4, 2015 10:15",
+             "initiator_bytes": 35779,
+             "responder_bytes": 935750
             },
-            "state": {
-                "connection_state": "sf",
-                "overall_state": "established"
-            },
-            "port": {
-                "src": "24678",
-                "dst": "80"
-            },
-            "packet": {
-                "tx_packets": 14356,
-                "rx_packets": 14326
-            }
+            "extended-properites": {
+                "state": {
+                    "connection_state": "sf",
+                    "overall_state": "established"
+                 },
+                "port": {
+                    "src": "24678",
+                    "dst": "80"
+                },
+                "packet": {
+                    "tx_packets": 14356,
+                    "rx_packets": 14326
+                }
         },
         {
             "id": "object--2",
