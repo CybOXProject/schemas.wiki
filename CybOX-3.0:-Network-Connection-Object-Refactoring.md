@@ -87,8 +87,7 @@ A simple use case is representing the output of the netstat command.
                 "port": {"src": "5354",
                          "dst": "80"}
                 "state": {"overall_state": "established"}
-            },
-
+            }
         },
         {
             "id": "object--2",
@@ -134,9 +133,8 @@ Another common use case is representing a TCP/IP connection.
              "start_time": "Jan 4, 2015 10:00",
              "end_time": "Jan 4, 2015 10:15",
              "initiator_bytes": 35779,
-             "responder_bytes": 935750
-            },
-            "extended-properites": {
+             "responder_bytes": 935750,
+             "extended-properties": {
                 "state": {
                     "connection_state": "sf",
                     "overall_state": "established"
