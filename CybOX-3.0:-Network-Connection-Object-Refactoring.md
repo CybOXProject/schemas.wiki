@@ -20,8 +20,6 @@ Basic, common characteristics of network connections that should be part of the 
 |`Connection_State`|string|0..1|SF, etc.|
 |`Source_ASN`|number|0..1|n/a|
 |`Destination_ASN`|number|0..1|n/a|
-|`Source_Country_Code`|string|0..1|n/a|
-|`Destination_Country_Code`|string|0..1|n/a|
 |`Overall_State`|string|0..1|ESTABLISHED, LISTENING, CLOSED, UNKNOWN, etc.|
 |`Tx_Bytes`|number|0..1|n/a|
 |`Rx_Bytes`|number|0..1|n/a|
