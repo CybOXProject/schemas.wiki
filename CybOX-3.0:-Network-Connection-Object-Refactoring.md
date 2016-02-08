@@ -129,24 +129,24 @@ Another common use case is representing a TCP/IP connection.
         {
             "id": "object--1",
             "type": "NetworkConnection",
-             "service": "tcp",
-             "start_time": "Jan 4, 2015 10:00",
-             "end_time": "Jan 4, 2015 10:15",
-             "initiator_bytes": 35779,
-             "responder_bytes": 935750,
-             "extended-properties": {
-                "state": {
-                    "connection_state": "sf",
-                    "overall_state": "established"
+            "service": "tcp",
+            "start_time": "Jan 4, 2015 10:00",
+            "end_time": "Jan 4, 2015 10:15",
+            "initiator_bytes": 35779,
+            "responder_bytes": 935750,
+            "extended-properties": {
+                 "state": {
+                     "connection_state": "sf",
+                     "overall_state": "established"
+                  },
+                 "port": {
+                     "src": "24678",
+                     "dst": "80"
                  },
-                "port": {
-                    "src": "24678",
-                    "dst": "80"
-                },
-                "packet": {
-                    "tx_packets": 14356,
-                    "rx_packets": 14326
-                }
+                 "packet": {
+                     "tx_packets": 14356,
+                     "rx_packets": 14326
+                 }
             }
         },
         {
@@ -189,20 +189,20 @@ Another common use case is representing a UDP connection.
         {
             "id": "object--1",
             "type": "NetworkConnection",
-            "basic": {
-                "service": "udp",
-                "start_time": "Jan 4, 2015 10:00",
-                "end_time": "Jan 4, 2015 10:15",
-                "tx_bytes": 357,
-                "rx_bytes": 9357
-            },
-            "port": {
-                "src": "24678",
-                "dst": "53"
-            },
-            "packet": {
-                "tx_packets": 3,
-                "rx_packets": 52
+            "service": "udp",
+            "start_time": "Jan 4, 2015 10:00",
+            "end_time": "Jan 4, 2015 10:15",
+            "initiator_bytes": 357,
+            "responder_bytes": 9357
+            "extended-properties": {
+                "port": {
+                    "src": "24678",
+                    "dst": "53"
+                },
+                "packet": {
+                    "tx_packets": 3,
+                    "rx_packets": 52
+                }
             }
         },
         {
