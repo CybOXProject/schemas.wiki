@@ -297,34 +297,33 @@ The Network Connection object could contain an SSL object, which could in turn c
         {
             "id": "object-1",
             "type": "NetworkConnection",
-            "basic": {
-                "service": "tcp",
-                "start_time": "Jan 4, 2015 10:00",
-                "end_time": "Jan 4, 2015 10:15",
-                "tx_bytes": 45779,
-                "rx_bytes": 1035750
-            },
-            "port": {
-                "src": "24678",
-                "dst": "8080"
-            },
-            "state": {
-                "connection_state": "sf",
-                "overall_state": "established"
-            },
-            "packet": {
-                "tx_packets": 24356,
-                "rx_packets": 6243
-            },
-            "extensions": [{
-                "type": "HTTPSession",
-                "version": "HTTP/1.1",
-                "domain_name": "www.mitre.org",
-                "http_client_request": "index.html",
-                "http_method": "GET",
-                "status_code": 200,
-                "reason_phrase": "OK"
-            }]
+            "service": "tcp",
+            "start_time": "Jan 4, 2015 10:00",
+            "end_time": "Jan 4, 2015 10:15",
+            "initiator_bytes": 45779,
+            "responder_bytes": 1035750
+            "extended-properties": {
+                "port": {
+                    "src": "24678",
+                    "dst": "8080"
+                },
+                "state": {
+                    "connection_state": "sf",
+                    "overall_state": "established"
+                },
+                "packet": {
+                    "tx_packets": 24356,
+                    "rx_packets": 6243
+                },
+                "HTTPSession": {
+                    "version": "HTTP/1.1",
+                    "domain_name": "www.mitre.org",
+                    "http_client_request": "index.html",
+                    "http_method": "GET",
+                    "status_code": 200,
+                    "reason_phrase": "OK"
+                }
+            }
         },
         {
             "id": "object--2",
