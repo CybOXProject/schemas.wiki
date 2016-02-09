@@ -98,7 +98,7 @@ cases by collapsing these fields into a single one:
 
 To make it easier to deal with file names on different operating systems, we believe that it may make sense to have a special type that breaks up the file name/path into a list of delimited components:
 
-**FileName**
+**FilePath**
 
 |Field|Datatype|Description|
 |-----|--------|-----------|
