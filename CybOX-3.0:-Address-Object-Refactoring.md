@@ -57,30 +57,10 @@ Based on the requirements for characterizing network addresses derived from the 
 
 * IPv4 Addresses
 * IPv6 Addresses
-* IPv4 OR IPv6 Addresses
 * MAC Addresses
 * Email Addresses
 
-#### IP Address Object
-A general IP address object that supports capturing either IPv4 or IPv6 addresses and netmasks. 
-
-*Notional Implementation*
-
-**IPAddressObject**
-
-|Field Name|Type|Description|
-|----|----|-----------|
-|type|string|The mandatory type of the object; fixed to "ipaddress-object".|
-|ip_address|string|A single IPv4 or IPv6 address value.|
-
-##### Examples
-
-```json
-{
-    "type": "ipaddress-object",
-    "ip_address" : {"FE80:0000:0000:0000:0202:B3FF:FE1E:8329/128"}
-}
-```
+There is also a need in certain Objects to capture either IPv4 or IPv6 addresses. However, given the refactoring of relationships between Objects to be represented via separate entities versus embedded Objects, there is no longer a need for a separate Object to capture this.
 
 #### IPv4 Address Object
 Supports capturing ONLY IPv4 addresses and netmasks. 
