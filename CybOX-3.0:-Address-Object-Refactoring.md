@@ -91,7 +91,7 @@ Supports capturing ONLY IPv4 addresses and netmasks.
 
 |Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
-|type|string|The mandatory type of the object; fixed to "ipv4address-object".|
+|type|string|The mandatory type of the object; fixed to "ipv4address-object".|n/a|
 |ip_address|string|A single IPv4 address value.|CIDR OR IP address (implicit /32 CIDR block)|
 
 ##### Examples
@@ -112,7 +112,7 @@ Supports capturing ONLY IPv6 addresses and netmasks.
 
 |Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
-|type|string|The mandatory type of the object; fixed to "ipv6address-object".|
+|type|string|The mandatory type of the object; fixed to "ipv6address-object".|n/a|
 |ipv6_address|string|A single IPv6 address value.|CIDR OR IP Address (implicit /128 CIDR block)|
 
 ##### Examples
