@@ -67,7 +67,7 @@ Also, it's important to note that if a group identifies an object that they real
 |Account|No|No known usage in CTI-stats or MAEC.| 3/2 |
 |Address|**Yes**|Widely used, as reported in CTI-stats.| 1/1 |
 |API|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 1/0 |
-|Archive File|No|No known usage in CTI-stats or MAEC.| 2/1 |
+|Archive File|**Yes**|No known usage in CTI-stats or MAEC; however, will likely be included as part of the refactored File Object.| 2/1 |
 |ARPCache|No|No known usage in CTI-stats or MAEC.| 3/1 |
 |Artifact|**Yes**|Some known usage, as reported in CTI-stats.| 6/1 |
 |AS|*Maybe*|No known usage in CTI-stats or MAEC; however, it may be necessary for the refactored Network Connection Object (Source_ASN/Destination_ASN).| 1/0 |
@@ -86,7 +86,7 @@ Also, it's important to note that if a group identifies an object that they real
 |GUI|**Yes**|No known separate usage, but defined as the parent class of the GUI Window (and Dialog Box) Objects.| 1/0 |
 |Hostname|**Yes**|Some known usage, as reported in CTI-stats.| 1/0 |
 |HTTP Session|**Yes**|Some known usage, as reported in CTI-stats.| 13/1 |
-|Image File|No|No known usage in CTI-stats or MAEC.| 2/1 |
+|Image File|**Yes**|No known usage in CTI-stats or MAEC; however, will likely be included as part of the refactored File Object.| 2/1 |
 |Library|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).| 2/1 |
 |Link|**Yes**|Some known usage, as reported in CTI-stats.| 1/0 |
 |Linux Package|No|No known usage in CTI-stats or MAEC.| 1/0 |
@@ -104,7 +104,7 @@ Also, it's important to note that if a group identifies an object that they real
 |Port|**Yes**|Widely used, as reported in CTI-stats.| 1/0 |
 |Process|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec)| 7/0 |
 |Product|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by COA WG.| 1/0 |
-|Semaphore|No|No known usage in CTI-stats or MAEC.| 1/0 | 
+|Semaphore|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by a community member.| 1/0 | 
 |SMS Message|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by community members.| 1/0|
 |Socket Address|**Yes**|No known separate usage, but used as one of the key components of the Network Connection Object.| 1/0 |
 |System|**Yes**|Used in MAEC for defining the [system(s) on which malware analysis was performed](http://maecproject.github.io/data-model/4.1/maecPackage/AnalysisSystemType/), and also used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo).| 11/2 |
@@ -141,7 +141,7 @@ Also, it's important to note that if a group identifies an object that they real
 |Win Prefetch|No|No known usage in CTI-stats or MAEC.| 4/0 |
 |Win Process|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).| 3/0 |
 |Win Registry Key|**Yes**|Widely used, as reported in CTI-stats.| 6/2 |
-|Win Semaphore|No|No known usage in CTI-stats or MAEC.| 1/0 |
+|Win Semaphore|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by a community member.| 1/0 |
 |Win Service|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).| 5/3 |
 |Win System|No|No known usage in CTI-stats or MAEC.| 3/0 |
 |Win System Restore|No|No known usage in CTI-stats or MAEC.| 3/1 |
@@ -154,6 +154,6 @@ Also, it's important to note that if a group identifies an object that they real
 
 **Totals**
 
-* Included Objects: 38
-* Possibly Included Objects: 8
-* Not Included Objects: 42
+* Included Objects: 40
+* Possibly Included Objects: 10
+* Not Included Objects: 38
