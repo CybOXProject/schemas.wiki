@@ -99,7 +99,7 @@ Supports capturing ONLY IPv4 addresses and netmasks.
 ```json
 {
     "type": "ipv4address-object",
-    "ipv4_address" : "192.168.1.1/32"
+    "ip_address" : "192.168.1.1/32"
 }
 ```
 
@@ -113,14 +113,14 @@ Supports capturing ONLY IPv6 addresses and netmasks.
 |Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
 |type|string|The mandatory type of the object; fixed to "ipv6address-object".|n/a|
-|ipv6_address|string|A single IPv6 address value.|CIDR OR IP Address (implicit /128 CIDR block)|
+|ip_address|string|A single IPv6 address value.|CIDR OR IP Address (implicit /128 CIDR block)|
 
 ##### Examples
 
 ```json
 {
     "type": "ipv6address-object",
-    "ipv6_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329/128"
+    "ip_address" : "FE80:0000:0000:0000:0202:B3FF:FE1E:8329/128"
 }
 ```
 
