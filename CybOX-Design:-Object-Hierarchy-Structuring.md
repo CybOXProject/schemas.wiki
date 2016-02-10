@@ -202,13 +202,13 @@ As an example, here's how the Volume Object and its extensions could be defined 
                 "actual-available-allocation-units": {"type": "number"},
                 "creation-time": {"type": "string"},
                 "serial-number": {"type": "string"},
-                "extensions": {
-                    "type": "array",
-                    "items": {"oneOf": [
-                        {"$ref": "#/definitions/UnixVolumeExtension"},
-                        {"$ref": "#/definitions/WindowsVolumeExtension"}
-                    ]},
-                    "maxItems": 1
+                "extended-properties": {
+                    "type": "object",
+                    "properties": {
+                        "UnixVolumeExtension": {"$ref": "#/definitions/UnixVolumeExtension"},
+                        "WindowsVolumeExtension": {"$ref": "#/definitions/WindowsVolumeExtension"}
+                    },
+                    "additionalProperties": false
                 }
             },
             "allOf": [{"$ref": "#/definitions/Object"}]
@@ -216,45 +216,35 @@ As an example, here's how the Volume Object and its extensions could be defined 
         "UnixVolumeExtension": {
             "type": "object",
             "properties": {
-                "type": {
-                    "type": "string",
-                    "pattern": "^UnixVolumeExtension$"
-                },
                 "mount-point": {"type": "string"},
                 "options": {"type": "string"}
             },
-            "required": ["type"],
             "additionalProperties": false
         },
         "WindowsVolumeExtension": {
             "type": "object",
             "properties": {
-                "type": {
-                    "type": "string",
-                    "pattern": "^WindowsVolumeExtension$"
-                },
                 "drive-letter": {"type": "string"},
                 "drive-type": {"type": "string"}
             },
-            "required": ["type"],
             "additionalProperties": false
         }
     },
-    "type": "object",
-    "properties": {"Volume": {"$ref": "#/definitions/Volume"}},
-    "additionalProperties": false
+    "properties":{"Volume":{"$ref": "#/definitions/Volume"}}
 }
 ```
 
 **[Example Instance](http://cyboxproject.github.io/cybox3.0/json/volume_instance.json)**
 
 ```json
-{
-   "Volume": {"id":"object-1",
-              "is_mounted":false,
-              "device-name":"disk1",
-              "serial-number":"12345FFA",
-              "extensions":[{"type":"WindowsVolumeExtension",
-                             "drive-letter":"c"}]}
-}
+{"Volume": {
+    "id": "object-1",
+    "is_mounted": false,
+    "device-name": "disk1",
+    "serial-number": "12345FFA",
+    "extended-properties": {
+        "WindowsVolumeExtension": {"drive-letter": "c"},
+        "UnixVolumeExtension": {"mount-point": "/ext/tst"}
+    }
+}}
 ```
