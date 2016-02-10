@@ -143,7 +143,7 @@ Also, it's important to note that if a group identifies an object that they real
 |Win Registry Key|**Yes**|Widely used, as reported in CTI-stats.| 6/2 |
 |Win Semaphore|*Maybe*|No known usage in CTI-stats or MAEC. Requested for possible inclusion by a community member.| 1/0 |
 |Win Service|**Yes**|Used in several MAEC utilities, including the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo), [Anubis to MAEC](https://github.com/MAECProject/anubis-to-maec), and [ThreatExpert to MAEC](https://github.com/MAECProject/threatexpert-to-maec).| 5/3 |
-|Win System|No|No known usage in CTI-stats or MAEC.| 3/0 |
+|Win System|**Yes**|No known usage in CTI-stats or MAEC; however, likely to be included as part of the broader device/system refactoring.| 3/0 |
 |Win System Restore|No|No known usage in CTI-stats or MAEC.| 3/1 |
 |Win Task|No|No known usage in CTI-stats or MAEC.| 14/6 |
 |Win Thread|**Yes**|Used in the [Cuckoo Sandbox MAEC output module](https://github.com/MAECProject/cuckoo); no known use elsewhere.| 2/1 |
@@ -154,6 +154,6 @@ Also, it's important to note that if a group identifies an object that they real
 
 **Totals**
 
-* Included Objects: 40
+* Included Objects: 41
 * Possibly Included Objects: 10
-* Not Included Objects: 38
+* Not Included Objects: 37
