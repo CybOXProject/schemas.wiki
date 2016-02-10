@@ -57,8 +57,8 @@ Information about connection state could be represented as an extension of the N
 
 |Field|Datatype|Multiplicity|Comments/Examples|
 |-----|--------|------------|-----------------|
-|connection_state|string|0..1|The number of transmitted packets.|
-|overall_state|string|0..1|The number of received packets.|
+|connection_state|string|0..1|The connection state with regards to the service/protocol specified in the service field.|
+|overall_state|string|0..1|The overall state of the connection.|
 
 ##### Network/Transport Extensions
 Depending on the protocol used, properties could be included for both source and destination of the network connection. Future expansion of CybOX could use extensions to represent Virtual Private Network protocols that use layer 2 (data link), layer 3 (network), and/or layer 4 (transport).
