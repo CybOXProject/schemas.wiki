@@ -39,8 +39,8 @@ The ports of a network connection could be represented as an extension of the Ne
 
 |Field|Datatype|Multiplicity|Comments/Examples|
 |-----|--------|------------|-----------------|
-|src|number|0..1|The source port for the network connection.|
-|dst|number|0..1|The destination port for the network connection.|
+|`src`|number|0..1|The source port for the network connection.|
+|`dst`|number|0..1|The destination port for the network connection.|
 
 ##### Packet Extension
 
@@ -48,8 +48,8 @@ Statistics about transmitted/received packets could be represented as an extensi
 
 |Field|Datatype|Multiplicity|Comments/Examples|
 |-----|--------|------------|-----------------|
-|tx_packets|number|0..1|The number of transmitted packets.|
-|rx_packets|number|0..1|The number of received packets.|
+|`tx_packets`|number|0..1|The number of transmitted packets.|
+|`rx_packets`|number|0..1|The number of received packets.|
 
 ##### Connection State Extension
 
@@ -57,8 +57,8 @@ Information about connection state could be represented as an extension of the N
 
 |Field|Datatype|Multiplicity|Comments/Examples|
 |-----|--------|------------|-----------------|
-|connection_state|string|0..1|The connection state with regards to the service/protocol specified in the service field.|
-|overall_state|string|0..1|The overall state of the connection.|
+|`connection_state`|string|0..1|The connection state with regards to the service/protocol specified in the service field.|
+|`overall_state`|string|0..1|The overall state of the connection.|
 
 ##### Network/Transport Extensions
 Depending on the protocol used, properties could be included for both source and destination of the network connection. Future expansion of CybOX could use extensions to represent Virtual Private Network protocols that use layer 2 (data link), layer 3 (network), and/or layer 4 (transport).
