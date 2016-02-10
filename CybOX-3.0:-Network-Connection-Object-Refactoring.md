@@ -33,8 +33,35 @@ As with the [File Object refactoring](https://github.com/CybOXProject/schemas/wi
 
 ![Network Connection Model](http://cyboxproject.github.io/cybox3.0/network_connection_refactoring.png)
 
+##### Port Extension
+
+The ports of a network connection could be represented as an extension of the Network_Connection object.
+
+|Field|Datatype|Multiplicity|Comments/Examples|
+|-----|--------|------------|-----------------|
+|src|number|0..1|The source port for the network connection.|
+|dst|number|0..1|The destination port for the network connection.|
+
+##### Packet Extension
+
+Statistics about transmitted/received packets could be represented as an extension of the Network_Connection object.
+
+|Field|Datatype|Multiplicity|Comments/Examples|
+|-----|--------|------------|-----------------|
+|tx_packets|number|0..1|The number of transmitted packets.|
+|rx_packets|number|0..1|The number of received packets.|
+
+##### Connection State Extension
+
+Information about connection state could be represented as an extension of the Network_Connection object.
+
+|Field|Datatype|Multiplicity|Comments/Examples|
+|-----|--------|------------|-----------------|
+|connection_state|string|0..1|The number of transmitted packets.|
+|overall_state|string|0..1|The number of received packets.|
+
 ##### Network/Transport Extensions
-Depending on the protocol used, properties could be included for both source and destination of the network connection. Currently, the object in CybOX for this is Socket_Address, which includes address and port. Instead, the IP addresses and ports of a network connection could be represented directly as properties of the Network_Connection object. Future expansion of CybOX could use extensions to represent Virtual Private Network protocols that use layer 2 (data link), layer 3 (network), and/or layer 4 (transport).
+Depending on the protocol used, properties could be included for both source and destination of the network connection. Future expansion of CybOX could use extensions to represent Virtual Private Network protocols that use layer 2 (data link), layer 3 (network), and/or layer 4 (transport).
 
 ##### Additional Extensions
 Instead of the existing “Layer7_Connections” field within the Network Connection object, extensions could be used to represent specific application protocols such as HTTP. Such extensions could replace the separate existing layer 7 objects, such as HTTP Session. Additional extensions could include logging formats such as Netflow, Silk, and IPFIX to incorporate those currently covered in the Network_Flow object.
