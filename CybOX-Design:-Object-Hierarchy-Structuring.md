@@ -176,7 +176,7 @@ There are also a few important open questions around extensions:
 As an example, here's how the Volume Object and its extensions could be defined using this approach. Note that this make a number of assumptions:
 
 * For the extensions, there is no inheritance from a base ObjectExtension object, since this would conflict with the use of the `additionalProperties` statement, allowing any arbitrary content to be embedded in the Object.
-* Mutual exclusion of the extensions is handled directly in the base Volume Object, necessitating a dependency between them.
+* Mutual exclusion of extensions is handled at the specification level and not JSON schema level.
 
 **[JSON Schema](http://cyboxproject.github.io/cybox3.0/json/volume.json)**
 
