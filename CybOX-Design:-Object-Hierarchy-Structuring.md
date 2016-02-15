@@ -194,29 +194,22 @@ As an example, here's how the Volume Object and its extensions could be defined 
             "properties": {
                 "is_mounted": {"type": "boolean"},
                 "name": {"type": "string"},
-                "device-path": {"type": "string"},
-                "file-system-type": {"type": "string"},
-                "total-allocation-units": {"type": "number"},
-                "sectors-per-allocation-unit": {"type": "number"},
-                "bytes-per-sector": {"type": "number"},
-                "actual-available-allocation-units": {"type": "number"},
-                "creation-time": {"type": "string"},
-                "serial-number": {"type": "string"},
-                "extended-properties": {
-                    "type": "object",
-                    "properties": {
-                        "UnixVolumeExtension": {"$ref": "#/definitions/UnixVolumeExtension"},
-                        "WindowsVolumeExtension": {"$ref": "#/definitions/WindowsVolumeExtension"}
-                    },
-                    "additionalProperties": false
-                }
+                "device_path": {"type": "string"},
+                "file_system_type": {"type": "string"},
+                "total_allocation_units": {"type": "number"},
+                "sectors_per_allocation_unit": {"type": "number"},
+                "bytes_per_sector": {"type": "number"},
+                "actual_available_allocation_units": {"type": "number"},
+                "creation_time": {"type": "string"},
+                "serial_number": {"type": "string"},
+                "extended_properties": {"type": "object"}
             },
             "allOf": [{"$ref": "#/definitions/Object"}]
         },
         "UnixVolumeExtension": {
             "type": "object",
             "properties": {
-                "mount-point": {"type": "string"},
+                "mount_point": {"type": "string"},
                 "options": {"type": "string"}
             },
             "additionalProperties": false
@@ -224,13 +217,13 @@ As an example, here's how the Volume Object and its extensions could be defined 
         "WindowsVolumeExtension": {
             "type": "object",
             "properties": {
-                "drive-letter": {"type": "string"},
-                "drive-type": {"type": "string"}
+                "drive_letter": {"type": "string"},
+                "drive_type": {"type": "string"}
             },
             "additionalProperties": false
         }
     },
-    "properties":{"Volume":{"$ref": "#/definitions/Volume"}}
+    "properties": {"Volume": {"$ref": "#/definitions/Volume"}}
 }
 ```
 
@@ -240,11 +233,12 @@ As an example, here's how the Volume Object and its extensions could be defined 
 {"Volume": {
     "id": "object-1",
     "is_mounted": false,
-    "device-name": "disk1",
-    "serial-number": "12345FFA",
-    "extended-properties": {
-        "WindowsVolumeExtension": {"drive-letter": "c"},
-        "UnixVolumeExtension": {"mount-point": "/ext/tst"}
+    "device_name": "disk1",
+    "serial_number": "12345FFA",
+    "extended_properties": {
+        "WindowsVolumeExtension": {"drive_letter": "c"},
+        "UnixVolumeExtension": {"mount_point": "/ext/tst"},
+        "CustomExtension":{"foo":"bar"}
     }
 }}
 ```
