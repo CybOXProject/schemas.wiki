@@ -113,7 +113,7 @@ Supports capturing ONLY MAC addresses.
 
 |Field Name|Type|Description|Accepted Syntax|
 |----|----|-----------|---------------|
-|mac_address|string|A single MAC address value.|MAC-48 (hyphen delimited)|
+|mac_address|string|A single MAC address value.|EUI-48 (hyphen delimited)|
 
 ##### Examples
 
