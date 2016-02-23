@@ -213,9 +213,9 @@ A default extension point for capturing general classes of file metadata. A sub-
 |magic/extension|A mismatch between the magic number reported for the file and its file extension. For example, if the reported magic number (as captured in the `magic-number` property) for the file is '25504446', indicating a PDF file, and the file extension (as captured in the `file-name` property) is 'txt'.|
 |magic/type|A mismatch between the reported MIME type and magic number for the file. For example, if the reported MIME type (as captured in the `mime-type` property) for the file is 'JPEG' and the reported magic number is '424D' (as captured in the `magic-number` property, indicating a bitmap file). 
 
-##### EXT3FileExtension
+##### UFSFileExtension
 
-A default extension point for capturing properties specific to the storage of the file on the EXT3 file system. A sub-class of the `ExtendedFileProperties` class. MUST be specified using a key named "EXT3FileExtension".
+A default extension point for capturing properties specific to the storage of the file on the UFS file system and its derivatives. A sub-class of the `ExtendedFileProperties` class. MUST be specified using a key named "UFSFileExtension".
 
 |Field|Type|Multiplicity|Description|
 |-----|----|------------|-----------|
@@ -260,8 +260,10 @@ The majority (~80%) of file characterization involves capturing the most basic, 
 
 ```json
 { 
-  "hashes" : [{"type":"md5",
-               "hash-value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
+  "type" : "file-object",
+  "hashes" : [{"type":"hash",
+               "hash_type":"md5",
+               "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537
 }
 
@@ -273,12 +275,14 @@ Besides the basic identifying properties, those relating to the storage of a fil
 
 ```json
 { 
-  "hashes" : [{"type":"md5",
-               "hash-value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
+  "type":"file-object",
+  "hashes" : [{"type" : "hash",
+               "hash_type":"md5",
+               "hash_value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537,
-  "file-system-properties":{"is-directory":false,
-                            "file-name": "test.dll",
-                            "file-path": {"delimiter":"\\", 
+  "file_system_properties":{"is_directory":false,
+                            "file_name": "test.dll",
+                            "file_path": {"delimiter":"\\", 
                                           "components":["C:","windows"]}}
 }
 
@@ -290,16 +294,18 @@ One of the key advantages of this new structure is that it provides a great deal
 
 ```json
 { 
-  "hashes" : [{"type":"md5",
-               "hash-value":"3773a88f65a5e780c8dff9cdc3a056f3"}],
+  "type":"file_object",
+  "hashes" : [{"type" : "hash",
+               "hash_type" : "md5",
+               "hash_value" : "3773a88f65a5e780c8dff9cdc3a056f3"}],
   "size" : 25537,
-  "file-system-properties":{"is-directory":false,
-                            "file-name": "foo.exe",
-                            "file-path": {"delimiter":"/", 
+  "file_system_properties":{"is_directory":false,
+                            "file_name": "foo.exe",
+                            "file_path": {"delimiter":"/", 
                                           "components":["usr","tmp"]}},
   "extended-properties": {"FileMetadataExtension":
                            {"mime-type":"vnd.microsoft.portable-executable"},
-                          "EXT3FileExtension":
+                          "UFSFileExtension":
                            {"inode":"34483923"},
                           "PEBinaryFileExtension":
                            {"exports":[{"name":"foo_app"}]}}
