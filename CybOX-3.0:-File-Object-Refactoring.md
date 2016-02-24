@@ -303,7 +303,7 @@ One of the key advantages of this new structure is that it provides a great deal
                             "file_name": "foo.exe",
                             "file_path": {"delimiter":"/", 
                                           "components":["usr","tmp"]}},
-  "extended-properties": {"FileMetadataExtension":
+  "extended_properties": {"FileMetadataExtension":
                            {"mime-type":"vnd.microsoft.portable-executable"},
                           "UFSFileExtension":
                            {"inode":"34483923"},
