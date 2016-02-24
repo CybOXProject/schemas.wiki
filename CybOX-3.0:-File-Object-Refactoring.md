@@ -294,7 +294,7 @@ One of the key advantages of this new structure is that it provides a great deal
 
 ```json
 { 
-  "type":"file_object",
+  "type":"file-object",
   "hashes" : [{"type" : "hash",
                "hash_type" : "md5",
                "hash_value" : "3773a88f65a5e780c8dff9cdc3a056f3"}],
